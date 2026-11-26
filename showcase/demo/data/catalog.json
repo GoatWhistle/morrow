@@ -1,0 +1,234 @@
+[
+  {
+    "id": "kaspersky",
+    "name": {
+      "ru": "Kaspersky Total Security для бизнеса",
+      "en": "Kaspersky Total Security for Business"
+    },
+    "vendor": "Kaspersky",
+    "category": "security",
+    "description": {
+      "ru": "Защита рабочих устройств, корпоративной почты и интернет-шлюзов. Лицензия зависит от числа узлов и типа покупки.",
+      "en": "Protect work devices, corporate email and internet gateways. Licensing depends on the number of nodes and whether the purchase is new or a renewal."
+    },
+    "url": "https://store.softline.ru/kaspersky/kaspersky-total-security-dlya-biznesa/",
+    "image": "./data/kaspersky.webp",
+    "versions": [
+      {
+        "id": "new",
+        "label": {
+          "ru": "Первичная лицензия",
+          "en": "New license"
+        },
+        "detail": {
+          "ru": "Для коммерческой организации. Первая покупка на 20–24 узла, срок один год.",
+          "en": "First purchase for a commercial organization covering 20–24 nodes for one year."
+        },
+        "sku": "KL4869RANFS"
+      },
+      {
+        "id": "renewal",
+        "label": {
+          "ru": "Продление",
+          "en": "Renewal"
+        },
+        "detail": {
+          "ru": "Для коммерческой организации с действующей лицензией. Продление на один год для 20–24 узлов.",
+          "en": "One-year renewal for a commercial organization with an existing license covering 20–24 nodes."
+        },
+        "sku": "KL4869RANFR"
+      }
+    ]
+  },
+  {
+    "id": "r7",
+    "name": {
+      "ru": "Р7-Офис для юридических лиц",
+      "en": "R7-Office for organizations"
+    },
+    "vendor": "Р7",
+    "category": "office",
+    "description": {
+      "ru": "Редакторы документов, таблиц и презентаций для организаций и ИП. Цена по запросу.",
+      "en": "Document, spreadsheet and presentation editors for organizations and sole proprietors. Pricing is available on request."
+    },
+    "url": "https://store.softline.ru/novcommtech/r7-office/",
+    "image": "./data/r7.webp",
+    "versions": [
+      {
+        "id": "desktop",
+        "label": {
+          "ru": "Десктопная версия",
+          "en": "Desktop edition"
+        },
+        "detail": {
+          "ru": "Редакторы устанавливаются на рабочие компьютеры. Лицензия оформляется по числу пользователей.",
+          "en": "Editors run on work computers. Licensing is per user."
+        }
+      },
+      {
+        "id": "server",
+        "label": {
+          "ru": "Серверная и десктопная версии",
+          "en": "Server and desktop bundle"
+        },
+        "detail": {
+          "ru": "Сотрудники могут вместе редактировать документы в браузере и хранить их на сервере компании. Лицензия оформляется по числу пользователей.",
+          "en": "Employees can edit documents together in a browser and keep files on company servers. Licensing is per user."
+        }
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "name": {
+      "ru": "Microsoft Office для дома и бизнеса 2024",
+      "en": "Microsoft Office Home & Business 2024"
+    },
+    "vendor": "Microsoft",
+    "category": "office",
+    "description": {
+      "ru": "Word, Excel, PowerPoint, Outlook и OneNote для дома и малого бизнеса.",
+      "en": "Word, Excel, PowerPoint, Outlook and OneNote for home and small business."
+    },
+    "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+    "image": "./data/office.webp",
+    "versions": [
+      {
+        "id": "perpetual",
+        "label": {
+          "ru": "Бессрочная лицензия",
+          "en": "Perpetual license"
+        },
+        "detail": {
+          "ru": "Разовая покупка электронной лицензии для одного компьютера.",
+          "en": "One-time purchase of a digital license for one computer."
+        },
+        "sku": "EP2-06605"
+      }
+    ]
+  },
+  {
+    "id": "drweb",
+    "name": {
+      "ru": "Dr.Web Security Space",
+      "en": "Dr.Web Security Space"
+    },
+    "vendor": "Dr.Web",
+    "category": "security",
+    "description": {
+      "ru": "Антивирус для компьютера с проверкой веб-страниц, защитой файлов и родительским контролем.",
+      "en": "PC security with web scanning, file protection and parental controls."
+    },
+    "url": "https://store.softline.ru/drweb/drweb-security-space/",
+    "image": "./data/drweb.webp",
+    "versions": [
+      {
+        "id": "new",
+        "label": {
+          "ru": "Первичная лицензия",
+          "en": "New license"
+        },
+        "detail": {
+          "ru": "Комплексная защита одного компьютера на один год.",
+          "en": "One year of comprehensive protection for one PC."
+        },
+        "sku": "LHW-BK-12M-1-A3"
+      },
+      {
+        "id": "renewal",
+        "label": {
+          "ru": "Продление",
+          "en": "Renewal"
+        },
+        "detail": {
+          "ru": "Продление комплексной защиты одного компьютера на один год.",
+          "en": "One-year renewal of comprehensive protection for one PC."
+        },
+        "sku": "LHW-BK-12M-1-B3"
+      }
+    ]
+  },
+  {
+    "id": "vk",
+    "name": {
+      "ru": "VK WorkSpace Базовый",
+      "en": "VK WorkSpace Basic"
+    },
+    "vendor": "VK Tech",
+    "category": "office",
+    "description": {
+      "ru": "Корпоративная почта, видеозвонки и совместное редактирование документов для команд до 300 человек.",
+      "en": "Business email, video calls and shared document editing for teams of up to 300 people."
+    },
+    "url": "https://store.softline.ru/vkworkspace/vk-workspace-cifrovaia-sreda-dlia-sovmestnoi-raboty-tarif-bazovy/",
+    "image": "./data/vk.webp",
+    "versions": [
+      {
+        "id": "monthly",
+        "label": {
+          "ru": "На месяц",
+          "en": "Monthly"
+        },
+        "detail": {
+          "ru": "Доступ к базовому тарифу на один месяц.",
+          "en": "One month of access to the Basic plan."
+        },
+        "sku": "V3-WSP-S-BLS-BAS-M"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ru": "На год",
+          "en": "Annual"
+        },
+        "detail": {
+          "ru": "Доступ к базовому тарифу на один год.",
+          "en": "One year of access to the Basic plan."
+        },
+        "sku": "V3-WSP-S-BLS-BAS-Y"
+      }
+    ]
+  },
+  {
+    "id": "yandex",
+    "name": {
+      "ru": "Яндекс 360 для бизнеса",
+      "en": "Yandex 360 for Business"
+    },
+    "vendor": "Yandex",
+    "category": "office",
+    "description": {
+      "ru": "Почта, календарь, облачное хранилище и совместная работа с документами для команды.",
+      "en": "Email, calendars, cloud storage and shared document editing for teams."
+    },
+    "url": "https://store.softline.ru/yandex/yandeks-360/",
+    "image": "./data/yandex.webp",
+    "versions": [
+      {
+        "id": "tracker",
+        "label": {
+          "ru": "Минимальный + Яндекс Трекер",
+          "en": "Minimal + Yandex Tracker"
+        },
+        "detail": {
+          "ru": "Одна учётная запись на месяц с доступом к Яндекс Трекеру.",
+          "en": "One account for one month with access to Yandex Tracker."
+        },
+        "sku": "YA360-MIN-TRACK-M"
+      },
+      {
+        "id": "security",
+        "label": {
+          "ru": "Корпоративный + Безопасность",
+          "en": "Corporate + Security"
+        },
+        "detail": {
+          "ru": "Доступ к тарифу «Корпоративный + Безопасность» для одной учётной записи на месяц.",
+          "en": "One account for one month on the Corporate + Security plan."
+        },
+        "sku": "YA360-CORP-SEC-M"
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Softline Store · Morrow</title><link rel="icon" href="store-art/logo-xs.svg"><link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="shop-home.css"><link rel="stylesheet" href="dialog.css"><link rel="stylesheet" href="item-page.css"><link rel="stylesheet" href="chat-ui.css"><link rel="stylesheet" href="workspace.css"><script type="module" src="store.js"></script></head>
+<body>
+<a class="skip" href="#catalog"></a>
+<div id="shop-shell">
+<header id="store-header" class="shop-container">
+<div class="utility-row"><a href="#home"><img src="store-art/logo.svg" width="188" height="32" alt="Softline"></a><span class="city"><i data-store-icon="map-marker"></i><span data-label="city"></span></span><nav class="utility-links" id="utility-links"></nav></div>
+<div class="shopping-row"><a class="small-brand" href="#home"><img src="store-art/logo-xs.svg" width="22" height="22" alt="Softline"></a><a class="catalog-button" href="#catalog"><i data-store-icon="menu"></i><span data-label="catalog"></span></a><form class="store-search" id="search-form" role="search"><input type="search" id="query" autocomplete="off"><button type="submit" id="search-submit"><i data-store-icon="store-search"></i></button></form><div class="contacts"><a href="tel:88002000860">8 (800) 200-08-60</a><a href="mailto:sales.r@softline.com">sales.r@softline.com</a></div><nav id="services"></nav><button type="button" id="mobile-menu" aria-expanded="false" aria-controls="mobile-links"><i data-store-icon="menu"></i></button></div>
+<nav class="topic-row" id="topics"></nav><nav class="mobile-topics" id="mobile-topics"></nav><nav id="mobile-links" hidden></nav>
+</header>
+<main id="shop-main">
+<section id="store-home">
+<h1 class="sr-only">Softline Store</h1><div class="campaigns"><div class="campaign-pair" id="campaign-pair"></div><button class="round prev" data-shift="-1" type="button"><i data-store-icon="chevron-left"></i></button><button class="round next" data-shift="1" type="button"><i data-store-icon="chevron-left"></i></button></div>
+<section class="popular-section shop-container"><h2 data-label="popular"></h2><div class="popular-row" id="popular-row"></div><button class="round prev" type="button" data-popular="-1"><i data-store-icon="chevron-left"></i></button><button class="round next" type="button" data-popular="1"><i data-store-icon="chevron-left"></i></button></section>
+</section>
+<section class="catalog shop-container" id="catalog" tabindex="-1"><div class="crumb-line"><a href="#home" data-label="catalog"></a><span>→</span><span id="crumb-cat"></span><button type="button" id="ask-hero"><img data-brand="agent" alt=""><span data-label="help"></span><i data-store-icon="chevron-left"></i></button></div>
+<h2 id="catalog-title"></h2><div class="category-chips" id="categories"></div>
+<div class="store-grid"><aside class="filters"><div class="filter-heading"><h3 data-label="filters"></h3><button type="button" data-reset data-label="reset"></button></div><details open><summary data-label="vendor"></summary><input id="vendor-search" type="search"><div id="vendors"></div></details></aside><div class="shelf"><div class="shelf-tools"><label class="sort"><b data-label="sort"></b><select id="sort"></select></label><span id="count" role="status" aria-live="polite"></span></div><div class="products" id="products"></div></div></div></section></main>
+<section id="product-page" hidden></section>
+<footer class="shop-footer shop-container"><a href="#home"><img src="store-art/logo.svg" alt="Softline" width="188" height="32"></a><div><span data-label="prototype"></span><a class="system-link" href="../"></a><button class="bare" id="language"></button><button class="bare" id="theme"></button></div></footer>
+<a class="feedback-tab" href="https://store.softline.ru/contacts/" data-label="feedback"></a><nav id="mobile-bar"></nav><aside class="store-note" id="store-note"><span data-label="notice"></span><button id="acknowledge" type="button">OK</button></aside>
+</div>
+<button type="button" class="launcher" id="launcher" aria-haspopup="dialog"><img data-brand="agent" alt=""><span>Morrow</span></button>
+<dialog id="chat" class="chat-dialog" aria-labelledby="chat-title"><div class="chat-header"><img data-brand="agent" alt=""><div><h2 id="chat-title">Morrow</h2><span id="chat-status"></span></div><button type="button" id="reset-chat" class="bare icon-only"></button><button type="button" id="close-chat" class="bare icon-only"></button></div><div class="transcript" id="transcript" tabindex="0" role="log" aria-live="polite"></div><div id="replies"></div><form id="compose"><label for="draft" id="draft-label" class="sr-only"></label><input id="draft" maxlength="500" autocomplete="off" required><button class="send" type="submit" id="send"></button></form></dialog>
+</body></html>

@@ -1,0 +1,105 @@
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+2116;
+}
+:root {
+  color-scheme: light;
+  --canvas: #f7f7f6;
+  --surface: #ffffff;
+  --subtle: #f0f1f3;
+  --ink: #171a20;
+  --muted: #555c65;
+  --line: #ced1d5;
+  --action: #a50f2d;
+  --on-action: #ffffff;
+  --focus: #a50f2d;
+  --highlight: #fae7eb;
+  --success: #176044;
+  --danger: #ab2535;
+  --warning: #795114;
+  --scroll-track: #f0f1f3;
+  --scroll-thumb: #767d86;
+  --scroll-active: #545d69;
+  --selection-bg: #f3c1ce;
+  --selection-ink: #34131b;
+  --caret: #a50f2d;
+  --brand: #a50f2d;
+  --silver: #81868d;
+  --night: #181b20;
+  --blush: #ffb3c4;
+  --font: Inter, Arial, sans-serif;
+  --mono: Consolas, "Liberation Mono", monospace;
+  --type-display: clamp(38px,4.6vw,80px);
+  --type-title: clamp(26px,2.4vw,42px);
+  --type-body: 16px;
+  --type-label: 13px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+  --shadow: 0 12px 42px rgb(18 21 25 / 14%);
+  --fast: 160ms;
+  --panel: 260ms;
+  --exit: 140ms;
+  --ease: cubic-bezier(.23,1,.32,1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #15181d;
+  --surface: #20242b;
+  --subtle: #2b3038;
+  --ink: #f9f9f7;
+  --muted: #b9bec6;
+  --line: #4a515b;
+  --action: #ff99b0;
+  --on-action: #32111b;
+  --focus: #ff99b0;
+  --highlight: #402631;
+  --success: #94d7b6;
+  --danger: #ffa3aa;
+  --warning: #edc781;
+  --scroll-track: #282d34;
+  --scroll-thumb: #939ba6;
+  --scroll-active: #bac2cc;
+  --selection-bg: #743447;
+  --selection-ink: #ffffff;
+  --caret: #ff99b0;
+  --shadow: 0 12px 42px rgb(0 0 0 / 36%);
+}
+@media(prefers-reduced-motion:reduce) {
+  :root {--fast: 0ms; --panel: 0ms; --exit: 0ms}
+}
+* {scrollbar-color:var(--scroll-thumb) var(--scroll-track);scrollbar-width:auto}
+html {scrollbar-gutter:stable}
+::selection {background:var(--selection-bg);color:var(--selection-ink)}
+:where(input,textarea,[contenteditable=true]) {caret-color:var(--caret)}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+:where(button,select,summary,a[href]) {cursor:pointer}
+:where(button:disabled,input:disabled) {cursor:not-allowed}
+@supports not (scrollbar-color:auto) {
+  ::-webkit-scrollbar {width:12px;height:12px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner {background:var(--scroll-track)}
+  ::-webkit-scrollbar-thumb {border:3px solid var(--scroll-track);border-radius:10px;background:var(--scroll-thumb)}
+  ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active {background:var(--scroll-active)}
+}
+@media(forced-colors:active) {
+  * {scrollbar-color:auto}
+  :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible {outline-color:Highlight}
+  ::selection {background:Highlight;color:HighlightText}
+}

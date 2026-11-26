@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Morrow">
+    <style>@media(prefers-color-scheme:dark){[fill="#A50F2D"]{fill:#FF829D}[fill="#81868D"]{fill:#B7BCC4}[fill="#FFFFFF"]{fill:#181B20}}</style><path class="fold first" fill="#A50F2D" d="M3 53V28L19 12Q21 10 24 10H35L17 28V53Z"/>
+    <path class="fold second" fill="#A50F2D" d="M23 53V28L39 12Q41 10 44 10H55L37 28V53Z"/>
+    <path class="fold third" fill="#81868D" d="M43 53V30L57 16V53Z"/>
+  </svg>

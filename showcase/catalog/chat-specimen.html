@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><base href="../demo/" target="_top"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morrow</title>
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../demo/store.css"><link rel="stylesheet" href="../demo/dialog.css"><link rel="stylesheet" href="../demo/chat-ui.css"><link rel="stylesheet" href="../catalog/chat-frame.css">
+<script type="module" src="../catalog/chat-specimen.js"></script></head><body>
+<main><dialog open id="chat" class="chat-dialog" aria-labelledby="chat-title">
+<div class="chat-header"><div><h2 id="chat-title"></h2><span id="chat-status"></span></div><button type="button" id="restart"></button></div>
+<div id="transcript" class="transcript" tabindex="0" role="region"><div class="chat-lines" id="messages" role="log" aria-live="polite"></div><div id="replies"></div></div>
+<form id="compose"><textarea id="draft" rows="2" disabled maxlength="500"></textarea><button id="send" type="submit" disabled></button></form><div class="chat-footnote"></div>
+</dialog></main></body></html>

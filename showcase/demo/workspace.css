@@ -1,0 +1,9 @@
+:root{--chat-width:clamp(344px,28vw,420px)}
+@media(max-width:800px){html{scrollbar-gutter:auto}}
+#shop-shell{container:shop / inline-size;min-width:0}
+body:has(#chat[open]:not(:modal)){overflow:auto}
+@media(min-width:1100px){
+ body.chat-open #shop-shell{margin-inline-end:var(--chat-width)}
+ body.chat-open #launcher{display:none}
+ body.chat-open .store-note{left:calc((100% - var(--chat-width)) / 2);width:min(845px,calc(100% - var(--chat-width) - 48px))}
+}

@@ -1,0 +1,7 @@
+html{scrollbar-gutter:auto}
+body{overflow:hidden;background:var(--surface)}
+#chat{position:relative;inset:auto;width:100%;border:0}
+#chat .transcript{padding-inline:16px;overscroll-behavior:auto}
+#chat .chat-header{padding:8px 14px;min-height:58px}
+#chat .chat-header #restart{height:44px;width:44px}
+#chat #replies:has(.chat-picker){margin-left:0}

@@ -1,0 +1,74 @@
+[
+  {
+    "format": "og",
+    "lang": "ru",
+    "width": 1200,
+    "height": 630,
+    "path": "docs/social/morrow-og-ru.png"
+  },
+  {
+    "format": "og",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "path": "docs/social/morrow-og-en.png"
+  },
+  {
+    "format": "square",
+    "lang": "ru",
+    "width": 1080,
+    "height": 1080,
+    "path": "docs/social/morrow-square-ru.png"
+  },
+  {
+    "format": "square",
+    "lang": "en",
+    "width": 1080,
+    "height": 1080,
+    "path": "docs/social/morrow-square-en.png"
+  },
+  {
+    "format": "portrait",
+    "lang": "ru",
+    "width": 1080,
+    "height": 1350,
+    "path": "docs/social/morrow-portrait-ru.png"
+  },
+  {
+    "format": "portrait",
+    "lang": "en",
+    "width": 1080,
+    "height": 1350,
+    "path": "docs/social/morrow-portrait-en.png"
+  },
+  {
+    "format": "story",
+    "lang": "ru",
+    "width": 1080,
+    "height": 1920,
+    "path": "docs/social/morrow-story-ru.png"
+  },
+  {
+    "format": "story",
+    "lang": "en",
+    "width": 1080,
+    "height": 1920,
+    "path": "docs/social/morrow-story-en.png"
+  },
+  {
+    "format": "banner",
+    "lang": "ru",
+    "theme": "light",
+    "width": 1600,
+    "height": 480,
+    "path": "docs/readme/banner.light.png"
+  },
+  {
+    "format": "banner",
+    "lang": "ru",
+    "theme": "dark",
+    "width": 1600,
+    "height": 480,
+    "path": "docs/readme/banner.dark.png"
+  }
+]
