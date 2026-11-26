@@ -2,8 +2,7 @@ const formats = {
   og: {width:1200, height:630},
   square: {width:1080, height:1080},
   portrait: {width:1080, height:1350},
-  story: {width:1080, height:1920},
-  banner: {width:1600, height:480}
+  story: {width:1080, height:1920}
 }
 
 const content = {
@@ -19,7 +18,6 @@ const content = {
     answer:"Продлеваем на год.",
     result:"Артикул для продления", term:"1 год", nodes:"20 узлов",
     audience:"Для компаний", company:"Коммерческая лицензия", brand:"Консультант по выбору ПО",
-    bannerTitle:"Помогает выбрать лицензию",
     home:"Условия покупки", closing:"Выбор лицензии", example:"Kaspersky Total Security для бизнеса"
   },
   en: {
@@ -34,7 +32,6 @@ const content = {
     answer:"Renewing for one year.",
     result:"Renewal order code", term:"1 year", nodes:"20 nodes",
     audience:"For businesses", company:"Commercial licence", brand:"Software licensing assistant",
-    bannerTitle:"Helps you choose a licence",
     home:"Purchase terms", closing:"Licence selection", example:"Kaspersky Total Security for Business"
   }
 }
@@ -64,11 +61,8 @@ function header(brand, copy, tone) {
 function bubble(label, copy, role) {
   return '<div class="speech '+role+'"><strong>'+label+'</strong><p>'+copy+'</p></div>'
 }
-function artwork(format, language, theme, brand) {
+function artwork(format, language, brand) {
   const c=content[language]
-  if(format==='banner'){
-    return '<main class="banner '+theme+'">'+wordmark(brand,theme)+'<h1>'+c.bannerTitle+'</h1>'+end(brand,theme)+'</main>'
-  }
   if(format==='og'){
     return '<main class="og">'+header(brand,c,'light')+'<section><h1>'+c.ogTitle+'</h1><p class="lead">'+c.ogText+'</p></section>'+sheet(c)+'</main>'
   }

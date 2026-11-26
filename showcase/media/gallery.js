@@ -6,14 +6,14 @@ const words={
     og:"Превью ссылки",square:"Квадратный пост",portrait:"Вертикальный пост",story:"История",
     themeLight:"Светлая тема",themeDark:"Тёмная тема",download:"Скачать PNG",original:"Открыть оригинал",
     covers:"Обложки README",manifest:"Список файлов (JSON)",light:"Светлая обложка",dark:"Тёмная обложка",
-    notice:"Обложка на русском языке", language:"Switch to English",nav:"Навигация"
+    language:"Switch to English",nav:"Навигация"
   },
   en:{
     title:"Publication assets",system:"Design system",market:"Demo",formats:"Publication format",
     og:"Link preview",square:"Square post",portrait:"Portrait post",story:"Story",
     themeLight:"Light theme",themeDark:"Dark theme",download:"Download PNG",original:"Open original",
     covers:"README covers",manifest:"Asset list (JSON)",light:"Light cover",dark:"Dark cover",
-    notice:"Russian-language cover",language:"Переключить на русский",nav:"Navigation"
+    language:"Переключить на русский",nav:"Navigation"
   }
 }
 const formats=[["og",1200,630],["square",1080,1080],["portrait",1080,1350],["story",1080,1920]]
@@ -48,12 +48,13 @@ function banners(copy){
     const figure=document.createElement("figure")
     const img=document.createElement("img")
     img.src="../../docs/readme/banner."+variant+".png"
-    img.alt=copy[variant]+" · "+copy.notice
-    img.width=1600
-    img.height=480
+    img.alt="Morrow"
+    img.dataset.tone=variant
+    img.width=880
+    img.height=200
     const caption=document.createElement("figcaption")
     const description=document.createElement("span")
-    description.textContent=copy[variant]+(lang()==="en"?" (RU)":"")
+    description.textContent=copy[variant]
     const download=document.createElement("a")
     download.href=img.src
     download.download=""

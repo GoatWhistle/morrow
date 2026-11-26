@@ -33,6 +33,8 @@ h2{font-size:clamp(23px,2.4vw,38px);font-weight:590}
 .readme{margin:42px 0 12px}
 #banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
 #banners img{display:block;width:100%;height:auto;border-radius:var(--radius-control);border:1px solid var(--line)}
+#banners img[data-tone=light]{background:#fff}
+#banners img[data-tone=dark]{background:#0d1117}
 figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px}
 figcaption a,footer a{text-decoration:underline;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);margin-top:24px}

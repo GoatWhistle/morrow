@@ -1,5 +1,6 @@
 const fs=require("node:fs")
 const path=require("node:path")
+const {pathToFileURL}=require("node:url")
 const {formats,artwork}=require("./src/campaign.cjs")
 
 const root=path.resolve(__dirname,"../..")
@@ -19,13 +20,27 @@ for(const subset of ["latin","cyrillic"]){
   }
 }
 
-async function render(browser,format,lang,theme) {
+async function renderBanner(browser,theme){
+  const scale=2
+  const page=await browser.newPage({deviceScaleFactor:scale})
+  try{
+    await page.goto(pathToFileURL(path.join(root,"presentation/readme/assets.html")).href)
+    await page.evaluate(value=>{document.documentElement.dataset.theme=value},theme)
+    const banner=page.locator('[data-asset="banner"]')
+    await banner.locator("img:visible").evaluate(img=>img.decode())
+    const {width,height}=await banner.boundingBox()
+    const name="docs/readme/banner."+theme+".png"
+    await banner.screenshot({path:path.join(root,name),omitBackground:true})
+    return {format:"banner",theme,width:width*scale,height:height*scale,path:name}
+  }finally{await page.close()}
+}
+
+async function render(browser,format,lang) {
   const viewport=formats[format]
-  const banner=format==="banner"
-  const name=banner?"docs/readme/banner."+theme+".png":"docs/social/morrow-"+format+"-"+lang+".png"
+  const name="docs/social/morrow-"+format+"-"+lang+".png"
   const page=await browser.newPage({viewport,deviceScaleFactor:1})
   try{
-    await page.setContent('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><style>'+faces.join("")+style+'</style></head><body>'+artwork(format,lang,theme,brand)+'</body></html>')
+    await page.setContent('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><style>'+faces.join("")+style+'</style></head><body>'+artwork(format,lang,brand)+'</body></html>')
     await page.evaluate(()=>document.fonts.ready)
     const exceeds=await page.locator('h1,h2,.mast,.conditions,.ticket,.sku-row,.wordmark,.agent,.speech,.result').evaluateAll(items=>items.filter(el=>{
       const box=el.getBoundingClientRect()
@@ -33,7 +48,7 @@ async function render(browser,format,lang,theme) {
     }).map(el=>el.className||el.tagName))
     if(exceeds.length)throw Error(name+" exceeds canvas at "+exceeds.join(", "))
     await page.screenshot({path:path.join(root,name)})
-    return {format,lang,theme:banner?theme:undefined,...viewport,path:name}
+    return {format,lang,...viewport,path:name}
   }finally{
     await page.close()
   }
@@ -47,7 +62,7 @@ async function run(){
     for(const format of ["og","square","portrait","story"]){
       manifest.push(...await Promise.all(["ru","en"].map(lang=>render(browser,format,lang))))
     }
-    manifest.push(...await Promise.all(["light","dark"].map(theme=>render(browser,"banner","ru",theme))))
+    manifest.push(...await Promise.all(["light","dark"].map(theme=>renderBanner(browser,theme))))
     fs.writeFileSync(path.join(root,"docs/social/manifest.json"),JSON.stringify(manifest,null,2)+"\n")
     console.log("Exported "+manifest.length+" Morrow images")
   }finally{

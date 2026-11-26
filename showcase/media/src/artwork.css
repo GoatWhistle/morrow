@@ -58,8 +58,3 @@ i{font-style:normal;color:#a50f2d}
 .result h2{font-size:48px;line-height:1.05;margin:20px 0}
 .result>strong{font-family:Mono,monospace;font-size:69px;letter-spacing:-.075em}
 .result .conditions{margin-top:20px;color:#535861}
-.banner{padding:56px 76px;background:#f3f2ee}
-.banner .wordmark{width:350px}
-.banner h1{position:absolute;bottom:63px;left:74px;font-size:108px;width:1070px}
-.banner .agent{position:absolute;right:55px;top:43px;width:345px;transform:rotate(5deg)}
-.banner.dark{background:#181b20;color:#f8f8f6}

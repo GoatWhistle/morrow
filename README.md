@@ -1,9 +1,9 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner.dark.png">
-  <img src="docs/readme/banner.light.png" width="960" alt="Morrow помогает выбрать лицензию">
-</picture>
-
-# Morrow
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner.dark.png">
+    <img src="docs/readme/banner.light.png" alt="Morrow" width="880" height="200">
+  </picture>
+</p>
 
 Консультант по выбору ПО для покупателей Softline Store. Когда покупатель знает название, Morrow уточняет условия лицензии. Когда известна только задача, консультант помогает выбрать продукт и редакцию. Выбранную позицию можно сверить с карточкой поставщика.
 
