@@ -1,6 +1,6 @@
 .terms {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--term-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--term-min)), 1fr));
   gap: var(--space-16);
 }
 
@@ -19,4 +19,20 @@
   font-weight: var(--weight-medium);
   font-variant-numeric: var(--font-numeric);
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 30rem) {
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .term {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    column-gap: var(--space-12);
+  }
+
+  .value {
+    text-align: end;
+  }
 }

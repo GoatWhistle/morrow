@@ -1,6 +1,6 @@
 {
   "title": "Workspace",
-  "description": "This screen is a placeholder. Replace it with the first product screen built from the same shared components.",
+  "description": "Check the API connection and preview local number and date formats.",
   "formats": {
     "title": "Locale formats",
     "description": "Numbers, amounts and dates follow the interface language.",

@@ -3,10 +3,7 @@ import { dirname, join, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { readTokenSources, TOKEN_FILES, type TokenSource } from "./tokenSources.ts"
 
-export const FONT_PACKAGES = [
-  "@fontsource-variable/inter",
-  "@fontsource-variable/jetbrains-mono",
-] as const
+const FONT_IMPORT = /^import\s+["'](@fontsource-variable\/[\w-]+)["']/gm
 
 export const THEMED_CONTRACT = [
   "--surface-base",
@@ -96,16 +93,24 @@ export function pickFontFaces(css: string): FontFaces {
   return { css: text, files }
 }
 
+export function fontPackages(frontendRoot: string): string[] {
+  const entry = readFileSync(join(frontendRoot, "src", "main.tsx"), "utf8")
+  const imports = Array.from(entry.matchAll(FONT_IMPORT), ([, name]) => name)
+  return [...new Set(imports.filter((name) => name !== undefined))]
+}
+
 function copyFonts(frontendRoot: string, target: string): string {
   const fontsDir = join(dirname(target), "fonts")
   mkdirSync(fontsDir, { recursive: true })
-  return FONT_PACKAGES.map((name) => {
-    const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
-    const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
-    for (const file of faces.files)
-      copyFileSync(join(packageDir, "files", file), join(fontsDir, file))
-    return faces.css
-  }).join("\n")
+  return fontPackages(frontendRoot)
+    .map((name) => {
+      const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
+      const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
+      for (const file of faces.files)
+        copyFileSync(join(packageDir, "files", file), join(fontsDir, file))
+      return faces.css
+    })
+    .join("\n")
 }
 
 export function tokenCss(frontendRoot: string): string {

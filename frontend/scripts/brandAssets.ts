@@ -6,7 +6,7 @@ import { ICO_SIZES, type Locale, MANIFEST, META_LOCALE, ogFile, RASTERS } from "
 import { buildIco, type PngImage } from "./brand/binary.ts"
 import { faviconSvg, paintedMark, readMark, readPalette } from "./brand/marks.ts"
 import { cardHtml, rasterHtml, tileHtml } from "./brand/pages.ts"
-import { FONT_PACKAGES, pickFontFaces } from "./exportTokens.ts"
+import { fontPackages, pickFontFaces } from "./exportTokens.ts"
 
 interface CommonWords {
   readonly app: { readonly name: string; readonly tagline: string }
@@ -24,14 +24,16 @@ function words(locale: Locale): CommonWords {
 }
 
 function fontFaces(): string {
-  return FONT_PACKAGES.map((name) => {
-    const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
-    const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
-    return faces.files.reduce((css, file) => {
-      const data = readFileSync(join(packageDir, "files", file)).toString("base64")
-      return css.replaceAll(`url("fonts/${file}")`, `url("data:font/woff2;base64,${data}")`)
-    }, faces.css)
-  }).join("\n")
+  return fontPackages(frontendRoot)
+    .map((name) => {
+      const packageDir = join(frontendRoot, "node_modules", ...name.split("/"))
+      const faces = pickFontFaces(readFileSync(join(packageDir, "index.css"), "utf8"))
+      return faces.files.reduce((css, file) => {
+        const data = readFileSync(join(packageDir, "files", file)).toString("base64")
+        return css.replaceAll(`url("fonts/${file}")`, `url("data:font/woff2;base64,${data}")`)
+      }, faces.css)
+    })
+    .join("\n")
 }
 
 function fontFamily(): string {

@@ -11,8 +11,8 @@ export function HomePage() {
     <div className={styles.page}>
       <PageHeader title={t("home:title")} description={t("home:description")} />
       <div className={styles.panels}>
-        <FormatSamples motionIndex={0} />
-        <HealthCard motionIndex={1} />
+        <HealthCard motionIndex={0} />
+        <FormatSamples motionIndex={1} />
         <Card as="div" motionIndex={2}>
           <EmptyState
             icon="empty"
