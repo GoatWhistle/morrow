@@ -1,0 +1,60 @@
+.offer {
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-8);
+  padding-block-end: var(--space-16);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.availability {
+  composes: labelText from "../../../shared/styles/compose.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+}
+
+.price {
+  color: var(--text-primary);
+  font-size: var(--font-size-heading);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--font-numeric);
+  line-height: var(--line-height-heading);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--term-min)), 1fr));
+  gap: var(--space-16);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.factLabel {
+  composes: secondaryText from "../../../shared/styles/compose.module.css";
+}
+
+.fact dd {
+  font-weight: var(--weight-medium);
+}
+
+.source {
+  composes: secondaryText from "../../../shared/styles/compose.module.css";
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding-block-start: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.link {
+  margin-inline-start: auto;
+}

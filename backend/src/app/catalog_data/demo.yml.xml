@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<yml_catalog date="2026-11-25 14:12">
+  <shop>
+    <name>store.softline.ru</name>
+    <categories>
+      <category id="1267">Почтовые клиенты</category>
+      <category id="222324">Российская коммуникационная платформа (Импортозамещение)</category>
+      <category id="650">Антивирусы для организаций</category>
+    </categories>
+    <offers>
+      <offer id="19579" group_id="16940" available="true">
+        <name>MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 50 пользователей</name>
+        <vendor>MDaemon Technologies, Ltd.</vendor>
+        <vendorCode />
+        <url>https://store.softline.ru/alt-n-technologies-ltd/-19579/</url>
+        <price>101171</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1267</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей: 50 • Минимальная покупка: от 1 шт.</description>
+        <group_id>16940</group_id>
+        <param name="К-во пользователей до">50</param>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="19590" group_id="16940" available="true">
+        <name>MDaemon Technologies, Ltd. MDaemon Messaging Server (продление подписки на обновления на 1 год), 50 пользователей</name>
+        <vendor>MDaemon Technologies, Ltd.</vendor>
+        <vendorCode />
+        <url>https://store.softline.ru/alt-n-technologies-ltd/-19590/</url>
+        <price>50585</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1267</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей: 50 • Минимальная покупка: от 1 шт.</description>
+        <group_id>16940</group_id>
+        <param name="К-во пользователей до">50</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Тип лицензии">Продление</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="19601" group_id="16940" available="true">
+        <name>MDaemon Technologies, Ltd. MDaemon Messaging Server (продление просроченной подписки на обновления на 1 год), 50</name>
+        <vendor>MDaemon Technologies, Ltd.</vendor>
+        <vendorCode />
+        <url>https://store.softline.ru/alt-n-technologies-ltd/-19601/</url>
+        <price>80937</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1267</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: продление • Тип клиента: юрлицо • К-во пользователей: 50 • Минимальная покупка: от 1 шт.</description>
+        <group_id>16940</group_id>
+        <param name="К-во пользователей до">50</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Тип лицензии">Продление</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="197365" group_id="14622" available="false">
+        <name>CommuniGate Systems CommuniGate Pro SMB Connect Promo OneServer (подписка Subscription на 1 год), 50 пользователей</name>
+        <vendor>АО «СБК»</vendor>
+        <vendorCode />
+        <url>https://store.softline.ru/communigate-systems/-197365/</url>
+        <price>0.00</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>222324</categoryId>
+        <description>Срок действия: 12 мес. • Тип лицензии: подписка • К-во пользователей: 50 • Минимальная покупка: от 1 шт.</description>
+        <group_id>14622</group_id>
+        <param name="Версия">другое или отсутствует</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Тип лицензии">Подписка</param>
+        <param name="К-во пользователей до">50</param>
+        <param name="Тип организации">Коммерческая</param>
+      </offer>
+      <offer id="4857" group_id="3935" available="true">
+        <name>Kaspersky Endpoint Security для бизнеса Расширенный лицензия Base на 1 год по количеству узлов</name>
+        <vendor>«Лаборатория Касперского»</vendor>
+        <vendorCode>KL4867RAQFS</vendorCode>
+        <url>https://store.softline.ru/kaspersky/kl4867laqfs-4857/</url>
+        <price>3940.20</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>650</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во узлов от 50 до 99</description>
+        <group_id>3935</group_id>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="К-во узлов">50</param>
+        <param name="К-во узлов">51</param>
+        <param name="К-во узлов">52</param>
+        <param name="К-во узлов">53</param>
+        <param name="К-во узлов">54</param>
+        <param name="К-во узлов">55</param>
+        <param name="К-во узлов">56</param>
+        <param name="К-во узлов">57</param>
+        <param name="К-во узлов">58</param>
+        <param name="К-во узлов">59</param>
+        <param name="К-во узлов">60</param>
+        <param name="К-во узлов">61</param>
+        <param name="К-во узлов">62</param>
+        <param name="К-во узлов">63</param>
+        <param name="К-во узлов">64</param>
+        <param name="К-во узлов">65</param>
+        <param name="К-во узлов">66</param>
+        <param name="К-во узлов">67</param>
+        <param name="К-во узлов">68</param>
+        <param name="К-во узлов">69</param>
+        <param name="К-во узлов">70</param>
+        <param name="К-во узлов">71</param>
+        <param name="К-во узлов">72</param>
+        <param name="К-во узлов">73</param>
+        <param name="К-во узлов">74</param>
+        <param name="К-во узлов">75</param>
+        <param name="К-во узлов">76</param>
+        <param name="К-во узлов">77</param>
+        <param name="К-во узлов">78</param>
+        <param name="К-во узлов">79</param>
+        <param name="К-во узлов">80</param>
+        <param name="К-во узлов">81</param>
+        <param name="К-во узлов">82</param>
+        <param name="К-во узлов">83</param>
+        <param name="К-во узлов">84</param>
+        <param name="К-во узлов">85</param>
+        <param name="К-во узлов">86</param>
+        <param name="К-во узлов">87</param>
+        <param name="К-во узлов">88</param>
+        <param name="К-во узлов">89</param>
+        <param name="К-во узлов">90</param>
+        <param name="К-во узлов">91</param>
+        <param name="К-во узлов">92</param>
+        <param name="К-во узлов">93</param>
+        <param name="К-во узлов">94</param>
+        <param name="К-во узлов">95</param>
+        <param name="К-во узлов">96</param>
+        <param name="К-во узлов">97</param>
+        <param name="К-во узлов">98</param>
+        <param name="К-во узлов">99</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="398899" group_id="325675" available="true">
+        <name>PRO32 Endpoint Security Advanced версия на 1 год  и 50 узлов</name>
+        <vendor>PRO32</vendor>
+        <vendorCode>PRO32-PSA-CLS-1Y-50-NS-RU</vendorCode>
+        <url>https://store.softline.ru/pro32/pro32-psa-ns-1-50-398899/</url>
+        <price>127500</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>650</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во узлов 50 шт.</description>
+        <group_id>325675</group_id>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="К-во узлов">50</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="399155" group_id="329406" available="true">
+        <name>PRO32 Endpoint Security Standard версия на 1 год  и 50 узлов</name>
+        <vendor>PRO32</vendor>
+        <vendorCode>PRO32-PSS-CLS-1Y-50-NS-RU</vendorCode>
+        <url>https://store.softline.ru/pro32/pro32-pss-ns-1-50-399155/</url>
+        <price>85000</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>650</categoryId>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во узлов 50 шт.</description>
+        <group_id>329406</group_id>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="К-во узлов">50</param>
+        <param name="Версия">другое или отсутствует</param>
+      </offer>
+      <offer id="19578" group_id="16940" available="true">
+        <name>MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 40 пользователей</name>
+        <vendor>MDaemon Technologies, Ltd.</vendor>
+        <vendorUrl>https://store.softline.ru/alt-n-technologies-ltd/</vendorUrl>
+        <vendorCode />
+        <url>https://store.softline.ru/alt-n-technologies-ltd/-19578/</url>
+        <price>94341</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1267</categoryId>
+        <picture>https://img.softline.com/mcf/f79250979126662e5a257baddaf2650a/138f95d31d983138fe01/scale-dec-168x168.jpg</picture>
+        <delivery>false</delivery>
+        <pickup>false</pickup>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей: 40 • Минимальная покупка: от 1 шт.</description>
+        <group_id>16940</group_id>
+        <param name="Способ доставки">Электронный</param>
+        <param name="К-во пользователей до">40</param>
+        <param name="Компоненты пакетов">другое или отсутствует</param>
+        <param name="Лицензионная программа">другое или отсутствует</param>
+        <param name="Модель лицензирования">другое или отсутствует</param>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Номер записи в реестре отечественного ПО">другое или отсутствует</param>
+        <param name="Сертификаты и стандарты">другое или отсутствует</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Совместимая архитектура/платформа">другое или отсутствует</param>
+        <param name="Пользователь">Юрлицо</param>
+        <param name="Версия">другое или отсутствует</param>
+        <param name="Тип продукта">софт</param>
+        <param name="Тип поставки">электронная</param>
+      </offer>
+      <offer id="19582" group_id="16940" available="true">
+        <name>MDaemon Technologies, Ltd. MDaemon Messaging Server (лицензия с подпиской на обновления на 1 год), 80 пользователей</name>
+        <vendor>MDaemon Technologies, Ltd.</vendor>
+        <vendorUrl>https://store.softline.ru/alt-n-technologies-ltd/</vendorUrl>
+        <vendorCode />
+        <url>https://store.softline.ru/alt-n-technologies-ltd/-19582/</url>
+        <price>121659</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>1267</categoryId>
+        <picture>https://img.softline.com/mcf/f79250979126662e5a257baddaf2650a/138f95d31d983138fe01/scale-dec-168x168.jpg</picture>
+        <delivery>false</delivery>
+        <pickup>false</pickup>
+        <description>Срок действия: 12 мес. • Платформа: Windows • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во пользователей: 80 • Минимальная покупка: от 1 шт.</description>
+        <group_id>16940</group_id>
+        <param name="Способ доставки">Электронный</param>
+        <param name="К-во пользователей до">80</param>
+        <param name="Компоненты пакетов">другое или отсутствует</param>
+        <param name="Лицензионная программа">другое или отсутствует</param>
+        <param name="Модель лицензирования">другое или отсутствует</param>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Номер записи в реестре отечественного ПО">другое или отсутствует</param>
+        <param name="Сертификаты и стандарты">другое или отсутствует</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="Совместимая архитектура/платформа">другое или отсутствует</param>
+        <param name="Пользователь">Юрлицо</param>
+        <param name="Версия">другое или отсутствует</param>
+        <param name="Тип продукта">софт</param>
+        <param name="Тип поставки">электронная</param>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>

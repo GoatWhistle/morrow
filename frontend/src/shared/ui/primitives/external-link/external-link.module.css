@@ -1,0 +1,9 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-block-size: var(--target-min);
+  color: var(--text-accent);
+  font-size: var(--font-size-body-sm);
+  text-underline-offset: var(--space-4);
+}

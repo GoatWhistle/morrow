@@ -4,6 +4,8 @@ from enum import StrEnum
 
 from app.adapter.decision.system_one import TYPESAFE_URL
 
+OPENAI_RESPONSES_URL = "https://api.openai.com/v1"
+
 
 class DecisionProvider(StrEnum):
     LEXICAL = "lexical"
@@ -14,6 +16,7 @@ class LanguageProvider(StrEnum):
     NONE = "none"
     CLAUDE = "claude"
     CODEX = "codex"
+    RESPONSES = "responses"
 
 
 class ConfigError(Exception):
@@ -27,6 +30,10 @@ class Settings:
     decision_api_key: str | None = None
     decision_timeout_s: float = 10.0
     language_provider: LanguageProvider = LanguageProvider.NONE
+    database_url: str | None = None
+    responses_base_url: str = OPENAI_RESPONSES_URL
+    responses_api_key: str | None = None
+    responses_model: str | None = None
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
@@ -38,6 +45,10 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         decision_api_key=env.get("DECISION_MODEL_API_KEY") or None,
         decision_timeout_s=_positive(env, "DECISION_MODEL_TIMEOUT_S", 10.0),
         language_provider=_choice(env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.NONE),
+        database_url=env.get("DATABASE_URL") or None,
+        responses_base_url=env.get("RESPONSES_BASE_URL") or OPENAI_RESPONSES_URL,
+        responses_api_key=env.get("RESPONSES_API_KEY") or None,
+        responses_model=env.get("RESPONSES_MODEL") or None,
     )
 
 

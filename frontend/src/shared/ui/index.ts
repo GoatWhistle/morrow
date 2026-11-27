@@ -6,6 +6,7 @@ export {
 } from "./forms/segmented/segmented"
 export { Card, type CardProps } from "./layout/card/card"
 export { PageHeader, type PageHeaderProps } from "./layout/page-header/page-header"
+export { ScrollArea, type ScrollAreaProps } from "./layout/scroll-area/scroll-area"
 export {
   Button,
   type ButtonProps,
@@ -13,6 +14,7 @@ export {
   type ButtonVariant,
 } from "./primitives/button/button"
 export { ButtonLink, type ButtonLinkProps } from "./primitives/button/button-link"
+export { ExternalLink, type ExternalLinkProps } from "./primitives/external-link/external-link"
 export { Icon, type IconName, type IconProps, type IconSize } from "./primitives/icon/icon"
 export { NoValue, type NoValueProps } from "./primitives/no-value/no-value"
 export { EmptyState, type EmptyStateProps } from "./states/empty-state/empty-state"

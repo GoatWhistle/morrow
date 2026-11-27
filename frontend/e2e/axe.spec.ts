@@ -3,6 +3,7 @@ import { expect, type Page, test } from "@playwright/test"
 
 const ROUTES = ["/", "/missing-page"]
 const THEMES = ["light", "dark"] as const
+const WIDTHS = [375, 1440] as const
 const LOCALES = ["ru", "en"] as const
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
@@ -38,10 +39,16 @@ for (const theme of THEMES) {
         },
         [theme, locale],
       )
-      for (const route of ROUTES) {
-        await audit(page, route)
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
-        await expect(page.locator("html")).toHaveAttribute("lang", locale)
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 900 })
+        for (const route of ROUTES) {
+          await audit(page, route)
+          await expect(page.locator("html")).toHaveAttribute("data-theme", theme)
+          await expect(page.locator("html")).toHaveAttribute("lang", locale)
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+          ).toBeLessThanOrEqual(width)
+        }
       }
     })
   }

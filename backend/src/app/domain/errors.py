@@ -26,3 +26,18 @@ class DecisionFailure(ModelFailure):
 class InvalidQuestion(DomainError):
     code = "invalid_question"
     message = "Decision question is invalid"
+
+
+class DialogueConflict(DomainError):
+    code = "dialogue_conflict"
+    message = "The dialogue changed. Send the message again."
+
+
+class DialogueMissing(DomainError):
+    code = "dialogue_missing"
+    message = "The dialogue is unavailable."
+
+
+class ConsultationUnavailable(DomainError):
+    code = "consultation_unavailable"
+    message = "Consultation storage is unavailable."
