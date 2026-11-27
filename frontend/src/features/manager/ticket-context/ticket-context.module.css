@@ -1,0 +1,60 @@
+.context {
+  min-inline-size: 0;
+}
+
+.context .section {
+  display: grid;
+  gap: var(--space-8);
+  padding-block-start: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.context .heading {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.context .details {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.context .attribute {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.context .attribute dt,
+.context .caption {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.context .attribute dd {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+}
+
+.context .sku {
+  font-family: var(--font-mono);
+}
+
+.context .purchases,
+.context .purchase {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.context .purchases {
+  gap: var(--space-12);
+}
+
+.context .purchase {
+  gap: var(--space-2);
+}
+
+.context .product {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--weight-semibold);
+}

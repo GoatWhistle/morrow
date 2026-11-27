@@ -1,0 +1,70 @@
+.workspace {
+  --manager-chat-height: max(29rem, calc(100dvh - var(--space-64) * 3));
+
+  display: grid;
+  align-items: start;
+  gap: var(--space-16);
+  min-inline-size: 0;
+}
+
+.workspace .thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-inline-size: 0;
+  block-size: max(24rem, 63dvh);
+  overflow: clip;
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-base);
+}
+
+.thread > :where(header) {
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  padding: var(--space-12) var(--space-20);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  background-color: var(--surface-raised);
+}
+
+.thread .meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  font-size: var(--font-size-caption);
+}
+
+.thread .subject {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-subheading);
+}
+
+.thread .error {
+  padding-inline: var(--space-20);
+  color: var(--text-danger);
+  font-size: var(--font-size-body-sm);
+}
+
+@media (min-width: 75rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(14rem, 20vw, 19rem));
+    gap: var(--space-20);
+  }
+
+  .workspace .thread {
+    block-size: var(--manager-chat-height);
+  }
+
+  .workspace .context {
+    max-block-size: var(--manager-chat-height);
+  }
+}

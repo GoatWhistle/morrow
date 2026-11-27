@@ -12,6 +12,7 @@ import styles from "./consultation-workspace.module.css"
 import { useChatSurface } from "./use-chat-surface"
 
 export interface ConsultationWorkspaceProps {
+  readonly viewer?: string
   readonly productRequest?: {
     readonly id: string
     readonly name: string
@@ -19,10 +20,13 @@ export interface ConsultationWorkspaceProps {
   } | null
 }
 
-export function ConsultationWorkspace({ productRequest }: ConsultationWorkspaceProps) {
+export function ConsultationWorkspace({
+  productRequest,
+  viewer = "guest",
+}: ConsultationWorkspaceProps) {
   const { t } = useTranslation()
   const { theme } = useTheme()
-  const consultation = useConsultation()
+  const consultation = useConsultation(viewer)
   const [path, setPath] = useState<EntryPath | null>(null)
   const [generation, setGeneration] = useState(0)
   const revealedMessages = useRef(new Set<string>())
@@ -31,7 +35,7 @@ export function ConsultationWorkspace({ productRequest }: ConsultationWorkspaceP
   const lastOpener = useRef<number | null>(null)
   const lastRequest = useRef<number | null>(null)
   const titleId = useId()
-  const started = consultation.turns.length > 0 || consultation.active !== null
+  const { handoff, started } = consultation
 
   const showOffer = useEffectEvent(
     (request: NonNullable<ConsultationWorkspaceProps["productRequest"]>, waiting: boolean) => {
@@ -146,6 +150,7 @@ export function ConsultationWorkspace({ productRequest }: ConsultationWorkspaceP
             active={consultation.active}
             error={consultation.error}
             pending={consultation.pending}
+            handoff={handoff}
             onRetry={consultation.retry}
             onEditFailed={consultation.canEditFailed ? editFailed : undefined}
             onAnswer={consultation.submit}
@@ -156,12 +161,14 @@ export function ConsultationWorkspace({ productRequest }: ConsultationWorkspaceP
         )}
       </div>
       <Composer
+        draftVersion={generation}
         draft={consultation.draft}
         onChange={consultation.setDraft}
         onSend={consultation.submit}
-        readOnly={consultation.active !== null}
+        readOnly={consultation.readOnly}
         pending={consultation.pending}
         answering={Boolean(consultation.lastTurn?.question)}
+        manager={handoff !== null}
         path={started ? null : path}
         inputRef={inputRef}
       />

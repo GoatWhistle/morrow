@@ -17,8 +17,20 @@
   border-color: var(--focus-ring);
 }
 
+.form[data-recording] {
+  align-items: center;
+}
+
+.waveform {
+  display: block;
+  flex: 1;
+  inline-size: 0;
+  min-inline-size: 0;
+  block-size: var(--target-min);
+}
+
 .input {
-  composes: inlineInput from "../../../shared/styles/compose.module.css";
+  composes: inlineInput from "../../../styles/compose.module.css";
   min-block-size: var(--target-min);
   max-block-size: 9rem;
   field-sizing: content;
@@ -41,11 +53,18 @@
   }
 }
 
-.send {
+.send,
+.mic {
   --button-padding: 0;
   flex: none;
   inline-size: var(--target-min);
   border-radius: var(--radius-pill);
+}
+
+.voiceStatus {
+  margin-block-start: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
 }
 
 .send:enabled:not([aria-busy="true"]) svg {

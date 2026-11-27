@@ -1,0 +1,18 @@
+.status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-label);
+}
+
+.status[data-status="waiting"] {
+  color: var(--text-warning);
+}
+
+.status[data-status="active"] {
+  color: var(--text-accent);
+}

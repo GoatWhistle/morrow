@@ -12,6 +12,10 @@ export const router = createBrowserRouter([
     children: [
       { index: true, lazy: lazyPage(() => import("@/pages/home/home-page"), "HomePage") },
       {
+        path: "manager",
+        lazy: lazyPage(() => import("@/pages/manager/manager-page"), "ManagerPage"),
+      },
+      {
         path: "*",
         lazy: lazyPage(() => import("@/pages/not-found/not-found-page"), "NotFoundPage"),
       },

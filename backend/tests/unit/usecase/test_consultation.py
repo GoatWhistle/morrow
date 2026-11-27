@@ -3,7 +3,8 @@ import json
 import pytest
 
 from app.domain.inference import Completion, StructuredRequest, Usage
-from app.usecase.consultation_agent import AgentTurn, TurnEvidence
+from app.usecase.consultation_actions import TurnEvidence
+from app.usecase.consultation_agent import AgentTurn
 from app.usecase.consultation_types import Dialogue, Requirements
 
 
@@ -241,3 +242,16 @@ async def test_model_quantity_must_be_a_positive_integer(value: int | str) -> No
     agent = AgentTurn(ReferenceCatalog(), model)
     with pytest.raises(ValueError, match="Invalid numeric requirement"):
         await agent.run(Dialogue(), "Zero", "en", TurnEvidence())
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("reason", ["unclear_request", "insufficient_knowledge"])
+async def test_configured_agent_can_transfer_a_dialogue(reason: str) -> None:
+    model = ReferenceModel(output({"type": "handoff", "reason": reason}))
+    dialogue = Dialogue(pending_field="feature", pending_options=["Блокировка"])
+    result = await AgentTurn(ReferenceCatalog(), model, handoff=True).run(
+        dialogue, "Мне нужна помощь с выбором", "ru", TurnEvidence()
+    )
+    assert result.kind == "handoff" and result.handoff_reason == reason
+    assert dialogue.handoff_reason == reason
+    assert dialogue.pending_field is None and dialogue.pending_options == []

@@ -21,6 +21,7 @@ from psycopg.rows import DictRow, dict_row
 from psycopg.types.json import Jsonb
 
 from app.adapter.catalog.feed import FeedOffer, read_feed
+from app.repository.postgres.customer_demo import seed_demo_customer
 
 DATA = Path(__file__).resolve().with_name("catalog_data")
 DEMO = DATA / "demo.yml.xml"
@@ -137,6 +138,11 @@ async def seed_knowledge(connection: AsyncConnection[DictRow]) -> None:
         await cursor.executemany(KNOWLEDGE_SQL, records)
 
 
+async def prepare_demo_customer(dsn: str) -> bool:
+    async with await AsyncConnection.connect(dsn, row_factory=dict_row) as connection:
+        return await seed_demo_customer(connection)
+
+
 async def refresh(url: str, dsn: str) -> str:
     if urlsplit(url).scheme != "https":
         raise ValueError("CATALOG_FEED_URL must use HTTPS")
@@ -169,12 +175,18 @@ def main() -> None:
     mode.add_argument("--bootstrap", action="store_true")
     mode.add_argument("--watch", action="store_true")
     mode.add_argument("--refresh", action="store_true")
+    mode.add_argument("--seed-customer", action="store_true")
     args = parser.parse_args()
     dsn = os.environ.get("DATABASE_URL")
     if not dsn:
         parser.error("DATABASE_URL is required")
-    if args.path and (args.bootstrap or args.watch or args.refresh):
+    if args.path and (args.bootstrap or args.watch or args.refresh or args.seed_customer):
         parser.error("Path and mode cannot be combined")
+    if args.seed_customer:
+        if not asyncio.run(prepare_demo_customer(dsn)):
+            parser.error("Import a catalog containing demo offer 5064 before seeding the customer")
+        print("Demo customer ready")
+        return
     if args.watch or args.refresh:
         url = os.environ.get("CATALOG_FEED_URL")
         if not url:
@@ -194,6 +206,8 @@ def main() -> None:
     if path is None:
         parser.error("Supply a local feed path or --bootstrap")
     print(asyncio.run(publish_feed(path, dsn)))
+    if args.bootstrap and asyncio.run(prepare_demo_customer(dsn)):
+        print("Demo customer ready")
 
 
 if __name__ == "__main__":

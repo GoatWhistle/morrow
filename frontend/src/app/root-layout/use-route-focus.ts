@@ -9,7 +9,9 @@ export function useRouteFocus(): void {
     previous.current = pathname
     if (!changed) return
     const frame = window.requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>("#main h1")?.focus({ preventScroll: true })
+      const heading = document.querySelector<HTMLElement>("#main h1, [data-page-heading]")
+      const target = heading ?? document.getElementById("main")
+      target?.focus({ preventScroll: true })
     })
     return () => window.cancelAnimationFrame(frame)
   }, [pathname])

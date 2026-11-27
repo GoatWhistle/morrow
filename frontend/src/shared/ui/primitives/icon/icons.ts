@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ArrowUp,
   ArrowUpRight,
   CircleCheck,
@@ -8,6 +9,7 @@ import {
   LoaderCircle,
   type LucideProps,
   MessageSquare,
+  Mic,
   Moon,
   Package,
   Plus,
@@ -15,6 +17,7 @@ import {
   RotateCcw,
   Send,
   Settings,
+  Square,
   Sun,
   TriangleAlert,
   X,
@@ -24,8 +27,11 @@ import type { ComponentType } from "react"
 export const ICONS = {
   alert: TriangleAlert,
   chat: MessageSquare,
+  mic: Mic,
+  "stop-recording": Square,
   compare: Columns2,
   close: X,
+  back: ArrowLeft,
   up: ArrowUp,
   external: ArrowUpRight,
   product: Package,

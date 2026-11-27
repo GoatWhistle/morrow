@@ -9,6 +9,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   readonly eyebrow?: ReactNode
   readonly description?: ReactNode
   readonly actions?: ReactNode
+  readonly plain?: boolean
   readonly motionIndex?: number | undefined
   readonly children: ReactNode
 }
@@ -42,6 +43,7 @@ export function Card({
   eyebrow,
   description,
   actions,
+  plain,
   motionIndex,
   className,
   style,
@@ -55,7 +57,7 @@ export function Card({
     <Tag
       aria-labelledby={titled && rest["aria-label"] === undefined ? titleId : undefined}
       {...rest}
-      className={clsx(styles.card, entering && styles.entering, className)}
+      className={clsx(styles.card, plain && styles.plain, entering && styles.entering, className)}
       style={entering ? { ...style, ...staggerStyle(motionIndex) } : style}
       data-motion={entering ? "fade" : undefined}
     >

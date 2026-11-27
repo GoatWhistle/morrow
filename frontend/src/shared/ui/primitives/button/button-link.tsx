@@ -13,6 +13,7 @@ import styles from "./button.module.css"
 
 export interface ButtonLinkProps {
   readonly to: To
+  readonly state?: unknown
   readonly variant?: ButtonVariant
   readonly size?: ButtonSize
   readonly icon?: IconName | undefined
@@ -22,6 +23,7 @@ export interface ButtonLinkProps {
 
 export function ButtonLink({
   to,
+  state,
   variant = "primary",
   size = "regular",
   icon,
@@ -31,6 +33,7 @@ export function ButtonLink({
   return (
     <Link
       to={to}
+      state={state}
       viewTransition
       className={clsx(styles.button, VARIANT_CLASS[variant], SIZE_CLASS[size], className)}
     >

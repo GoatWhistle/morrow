@@ -72,7 +72,6 @@ export function OfferTile({ offer, comparison, onAsk, entranceIndex }: OfferTile
           href={offer.url}
           aria-label={offer.name}
           title={offer.name}
-          target="_blank"
           rel="noreferrer"
         >
           {offer.family || offer.name} <Icon name="external" size="sm" />

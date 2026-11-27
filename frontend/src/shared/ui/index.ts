@@ -1,4 +1,5 @@
 export { MessageBubble } from "./data-display/message-bubble/message-bubble"
+export { ChatComposer } from "./forms/chat-composer/chat-composer"
 export {
   Segmented,
   type SegmentedDisplay,

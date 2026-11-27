@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { ApiError } from "@/shared/api"
 import { useLocale } from "@/shared/i18n"
 import { type TurnRequest, type TurnResponse, useSendTurn } from "./consultation.queries"
+import { useManagerHandoff } from "./use-manager-handoff"
 
 export interface CompletedTurn {
   readonly request: TurnRequest
@@ -10,12 +11,13 @@ export interface CompletedTurn {
 
 export const MESSAGE_LIMIT = 2000
 
-export function useConsultation() {
+export function useConsultation(viewer: string) {
   const { locale } = useLocale()
   const [turns, setTurns] = useState<CompletedTurn[]>([])
   const [draft, setDraft] = useState("")
   const [active, setActive] = useState<TurnRequest | null>(null)
   const mutation = useSendTurn()
+  const handoff = useManagerHandoff(viewer)
   const inFlight = useRef(false)
   const lastTurn = turns.at(-1)?.response
   const canEditFailed =
@@ -29,6 +31,7 @@ export function useConsultation() {
       onSuccess(response) {
         setTurns((previous) => [...previous, { request, response }])
         setActive(null)
+        if (response.kind === "handoff") handoff.activate(response.session_id)
       },
       onSettled() {
         inFlight.current = false
@@ -39,6 +42,10 @@ export function useConsultation() {
   function submit(answer = draft) {
     const message = answer.trim()
     if (active || !message || message.length > MESSAGE_LIMIT || inFlight.current) return
+    if (handoff.view) {
+      if (handoff.send(message)) setDraft("")
+      return
+    }
     send({
       message,
       locale,
@@ -49,15 +56,16 @@ export function useConsultation() {
   }
 
   function restart() {
-    if (inFlight.current) return
+    if (inFlight.current || handoff.pending) return
     setTurns([])
     setActive(null)
     setDraft("")
     mutation.reset()
+    handoff.reset()
   }
 
   function prepareProduct(message: string) {
-    if (inFlight.current) return
+    if (inFlight.current || handoff.pending || handoff.view?.status === "closed") return
     if (active) {
       setActive(null)
       mutation.reset()
@@ -78,7 +86,14 @@ export function useConsultation() {
     draft,
     setDraft,
     active,
-    pending: mutation.isPending,
+    started: Boolean(turns.length || active || handoff.view),
+    readOnly: Boolean(
+      active ||
+        (handoff.view &&
+          (!handoff.view.status || handoff.view.status === "closed" || handoff.view.outgoing)),
+    ),
+    pending: mutation.isPending || handoff.pending,
+    handoff: handoff.view,
     error: mutation.error,
     submit,
     canEditFailed,

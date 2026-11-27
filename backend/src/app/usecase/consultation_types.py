@@ -1,9 +1,11 @@
 from dataclasses import asdict, dataclass, field
 from typing import Literal, Protocol
 
+from app.usecase.manager_handoff import HandoffReason
+
 type Requirements = dict[str, str | int]
 type Locale = Literal["ru", "en"]
-type Kind = Literal["clarify", "recommend", "answer", "no_match"]
+type Kind = Literal["clarify", "recommend", "answer", "no_match", "handoff"]
 
 
 @dataclass(slots=True)
@@ -15,6 +17,9 @@ class Dialogue:
     candidate_offer_ids: list[str] = field(default_factory=list)
     history: list[dict[str, str]] = field(default_factory=list)
     pending_options: list[str] = field(default_factory=list)
+    handoff_reason: HandoffReason | None = None
+    customer_login_id: str | None = None
+    customer_purchases: list[dict[str, object]] | None = None
 
     def clear_question(self) -> None:
         self.pending_field = None
@@ -22,6 +27,12 @@ class Dialogue:
 
     def snapshot(self) -> dict[str, object]:
         return asdict(self)
+
+    def prompt_context(self) -> dict[str, object]:
+        context = self.snapshot()
+        del context["customer_login_id"]
+        del context["customer_purchases"]
+        return context
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +54,7 @@ class Result:
     claims: list[Claim] = field(default_factory=list)
     offer: dict[str, object] | None = None
     question: Question | None = None
+    handoff_reason: HandoffReason | None = None
 
 
 class Catalog(Protocol):

@@ -77,6 +77,12 @@ class PostgresDialogues:
                 )
                 if changed.rowcount != 1:
                     raise DialogueConflict()
+            if dialogue.handoff_reason is not None:
+                await conn.execute(
+                    """INSERT INTO manager_ticket (session_id, reason, request, context)
+                       VALUES (%s, %s, %s, %s)""",
+                    (session_id, dialogue.handoff_reason, dialogue.history[-2]["text"], state),
+                )
             await conn.execute(
                 """INSERT INTO consultation_turn (id, session_id, fingerprint, response)
                    VALUES (%s, %s, %s, %s)""",

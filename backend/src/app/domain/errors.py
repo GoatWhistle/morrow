@@ -38,6 +38,16 @@ class DialogueMissing(DomainError):
     message = "The dialogue is unavailable."
 
 
+class ManagedDialogue(DialogueConflict):
+    code = "managed_dialogue"
+    message = "The dialogue has been transferred to a manager."
+
+
+class ManagerAccessDenied(DomainError):
+    code = "manager_access_denied"
+    message = "A valid manager access key is required."
+
+
 class CatalogUnavailable(DomainError):
     code = "catalog_unavailable"
     message = "The catalog is unavailable."
@@ -46,3 +56,18 @@ class CatalogUnavailable(DomainError):
 class ConsultationUnavailable(DomainError):
     code = "consultation_unavailable"
     message = "Consultation storage is unavailable."
+
+
+class InvalidAudio(DomainError):
+    code = "invalid_audio"
+    message = "A short mono PCM WAV recording is required."
+
+
+class EmptySpeech(DomainError):
+    code = "empty_speech"
+    message = "No speech was recognized."
+
+
+class SpeechUnavailable(DomainError):
+    code = "speech_unavailable"
+    message = "Speech recognition is unavailable."

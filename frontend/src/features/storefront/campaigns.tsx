@@ -93,7 +93,6 @@ export function Campaigns() {
             className={styles.visit}
             href={origin + current.url}
             aria-label={t("store:campaign.open", { title })}
-            target="_blank"
             rel="noreferrer"
           >
             {t("store:campaign.explore")}

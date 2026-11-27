@@ -1,0 +1,73 @@
+{
+  "title": "Manager inbox",
+  "backToStore": "Back to store",
+  "access": {
+    "title": "Sign in to the inbox",
+    "key": "Manager access key",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "rejected": "The access key was rejected. Check it and try again."
+  },
+  "queue": {
+    "title": "Conversations",
+    "count": "{{count, number}}",
+    "empty": "No open conversations",
+    "emptyDetail": "Transferred conversations appear here.",
+    "select": "Select a conversation",
+    "loadError": "The inbox could not load",
+    "back": "Back to conversations"
+  },
+  "status": {
+    "waiting": "Waiting",
+    "active": "In progress",
+    "closed": "Closed"
+  },
+  "reason": {
+    "unclear_request": "Request needs clarification",
+    "insufficient_knowledge": "More information needed"
+  },
+  "priority": {
+    "low": "Low priority",
+    "medium": "Medium priority",
+    "high": "High priority"
+  },
+  "customer": {
+    "title": "Customer",
+    "signedIn": "Signed in",
+    "guest": "Guest",
+    "noRequirements": "No requirements recorded yet.",
+    "purchases": "Purchases",
+    "noPurchases": "No purchases on record.",
+    "noPurchaseHistory": "Purchase history is unavailable for this conversation.",
+    "expires": "Expiry date {{date}}"
+  },
+  "thread": {
+    "title": "Conversation",
+    "details": "Customer requirements",
+    "transcript": "Conversation history",
+    "join": "Join conversation",
+    "close": "Close conversation",
+    "reply": "Reply to the customer",
+    "send": "Send reply",
+    "loadError": "The conversation could not load",
+    "actionError": "The action could not be completed",
+    "offer": "Selected offer"
+  },
+  "people": {
+    "customer": "Customer",
+    "assistant": "Morrow",
+    "manager": "Manager"
+  },
+  "requirements": {
+    "product": "Product",
+    "quantity": "Seats",
+    "quantity_unit": "Unit",
+    "term_months": "Term in months",
+    "purchase_type": "Purchase type",
+    "platform": "Platform",
+    "edition": "Edition",
+    "feature": "Feature",
+    "family_key": "Product family",
+    "other_constraints": "Other requirements"
+  }
+}

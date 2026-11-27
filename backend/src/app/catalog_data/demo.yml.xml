@@ -229,6 +229,76 @@
         <param name="Тип продукта">софт</param>
         <param name="Тип поставки">электронная</param>
       </offer>
+      <offer id="5064" group_id="3971" available="true">
+        <name>Kaspersky Total Security для бизнеса базовая лицензия на 1 год по количеству узлов</name>
+        <vendor>«Лаборатория Касперского»</vendor>
+        <vendorUrl>https://store.softline.ru/kaspersky/</vendorUrl>
+        <vendorCode>KL4869RANFS</vendorCode>
+        <url>https://store.softline.ru/kaspersky/kl4869ranfs-5064/</url>
+        <price>8262.90</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>650</categoryId>
+        <picture>https://img.softline.com/mcf/8b20248e98ae685075e16498b80b72f6/2bd895fe5ed822bd9001/scale-dec-168x168.jpg</picture>
+        <delivery>false</delivery>
+        <pickup>false</pickup>
+        <description>Срок действия: 12 мес. • Платформа: MS Windows 7/MS Windows 8/MS Windows XP SP3/Windows 10/Windows 8.1 • Тип лицензии: полная версия • Тип клиента: юрлицо • К-во узлов от 20 до 24</description>
+        <sales_notes>Кол-во от 20 до 24 шт. </sales_notes>
+        <group_id>3971</group_id>
+        <param name="Способ доставки">Электронный</param>
+        <param name="Тип лицензии">Полная версия</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Компоненты пакетов">другое или отсутствует</param>
+        <param name="Лицензионная программа">другое или отсутствует</param>
+        <param name="Пользователь">Юрлицо</param>
+        <param name="Модель лицензирования">другое или отсутствует</param>
+        <param name="Номер записи в реестре отечественного ПО">другое или отсутствует</param>
+        <param name="Сертификаты и стандарты">другое или отсутствует</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="К-во узлов">20</param>
+        <param name="К-во узлов">21</param>
+        <param name="К-во узлов">22</param>
+        <param name="К-во узлов">23</param>
+        <param name="К-во узлов">24</param>
+        <param name="Совместимая архитектура/платформа">другое или отсутствует</param>
+        <param name="Версия">другое или отсутствует</param>
+        <param name="Тип продукта">софт</param>
+        <param name="Тип поставки">электронная</param>
+      </offer>
+      <offer id="5032" group_id="3971" available="true">
+        <name>Kaspersky Total Security для бизнеса продление лицензии на 1 год по количеству узлов</name>
+        <vendor>«Лаборатория Касперского»</vendor>
+        <vendorUrl>https://store.softline.ru/kaspersky/</vendorUrl>
+        <vendorCode>KL4869RANFR</vendorCode>
+        <url>https://store.softline.ru/kaspersky/kl4869ranfr-5032/</url>
+        <price>5453.10</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>650</categoryId>
+        <picture>https://img.softline.com/mcf/3d231105ac865b934b8ebe32109bbcaf/ee6475fe5eeeaee64c01/scale-dec-168x168.jpg</picture>
+        <delivery>false</delivery>
+        <pickup>false</pickup>
+        <description>Срок действия: 12 мес. • Платформа: MS Windows 7/MS Windows 8/MS Windows XP SP3/Windows 10/Windows 8.1 • Тип лицензии: продление • Тип клиента: юрлицо • К-во узлов от 20 до 24</description>
+        <sales_notes>Кол-во от 20 до 24 шт. </sales_notes>
+        <group_id>3971</group_id>
+        <param name="Способ доставки">Электронный</param>
+        <param name="Тип организации">Коммерческая</param>
+        <param name="Тип лицензии">Продление</param>
+        <param name="Компоненты пакетов">другое или отсутствует</param>
+        <param name="Лицензионная программа">другое или отсутствует</param>
+        <param name="Пользователь">Юрлицо</param>
+        <param name="Модель лицензирования">другое или отсутствует</param>
+        <param name="Номер записи в реестре отечественного ПО">другое или отсутствует</param>
+        <param name="Сертификаты и стандарты">другое или отсутствует</param>
+        <param name="Срок действия">12 мес.</param>
+        <param name="К-во узлов">20</param>
+        <param name="К-во узлов">21</param>
+        <param name="К-во узлов">22</param>
+        <param name="К-во узлов">23</param>
+        <param name="К-во узлов">24</param>
+        <param name="Совместимая архитектура/платформа">другое или отсутствует</param>
+        <param name="Версия">другое или отсутствует</param>
+        <param name="Тип продукта">софт</param>
+        <param name="Тип поставки">электронная</param>
+      </offer>
     </offers>
   </shop>
 </yml_catalog>

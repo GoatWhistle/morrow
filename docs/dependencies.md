@@ -24,6 +24,8 @@
 |---|---|---|---|
 | FastAPI | 0.143.1 | MIT | HTTP API и OpenAPI |
 | Pydantic | 2.14.1 | MIT | Схемы запросов и ответов |
+| Pydantic AI Slim | 2.76.0 | MIT | Вызовы инструментов и структурированный ответ через Responses API |
+| HTTPX2 | 2.13.1 | BSD-3-Clause | Клиент адаптера Responses |
 | uvicorn | 0.54.0 | BSD-3-Clause | ASGI-сервер |
 | psycopg | 3.3.9 | LGPL-3.0-only | Драйвер PostgreSQL, SQL без ORM |
 | dbmate | 2.36.0 | MIT | SQL-миграции, одноразовый сервис Compose |

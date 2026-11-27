@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react"
 import { useTranslation } from "@/shared/i18n"
 import { usePresence } from "@/shared/motion"
 import { useTheme } from "@/shared/theme"
-import { Button } from "@/shared/ui"
+import { Button, ButtonLink, Icon } from "@/shared/ui"
 import { ProductSearch } from "./product-search"
 import { ShopGlyph } from "./shop-glyph"
 import styles from "./shop-header.module.css"
@@ -23,7 +23,15 @@ const information = [
   ["contacts", "/contacts/"],
 ] as const
 
+export interface DemoAccount {
+  readonly signedIn: boolean
+  readonly pending: boolean
+  readonly failed: boolean
+  readonly toggle: () => void
+}
+
 interface ShopHeaderProps {
+  readonly account?: DemoAccount | undefined
   readonly instant: boolean
   readonly draft: string
   readonly onDraft: (value: string) => void
@@ -33,6 +41,7 @@ interface ShopHeaderProps {
 }
 
 export function ShopHeader({
+  account,
   draft,
   onDraft,
   onSearch,
@@ -46,6 +55,7 @@ export function ShopHeader({
   const presence = usePresence(expanded, "--dur-exit", instant)
   const departments = useId()
   const toggle = useRef<HTMLButtonElement>(null)
+  const accountLabel = t(account?.signedIn ? "store:nav.demoLogout" : "store:nav.demoLogin")
   useEffect(() => {
     if (!expanded) return
     function dismiss(event: KeyboardEvent) {
@@ -110,10 +120,12 @@ export function ShopHeader({
         </a>
         <ProductSearch draft={draft} onDraft={onDraft} onSearch={navigate} />
         <nav className={styles.actions} aria-label={t("store:nav.account")}>
-          <a href={`${official}/user/login/`} aria-label={t("store:nav.login")}>
-            <ShopGlyph name="store-user" />
-            <span>{t("store:nav.login")}</span>
-          </a>
+          {account ? null : (
+            <a href={`${official}/user/login/`} aria-label={t("store:nav.login")}>
+              <ShopGlyph name="store-user" />
+              <span>{t("store:nav.login")}</span>
+            </a>
+          )}
           <a href={`${official}/basket/`} aria-label={t("store:nav.cart")}>
             <ShopGlyph name="store-cart" />
             <span>{t("store:nav.cart")}</span>
@@ -121,6 +133,34 @@ export function ShopHeader({
         </nav>
         <div className={styles.preferences}>{preferences}</div>
       </div>
+      <nav className={styles.demoActions} aria-label={t("store:nav.demoActions")}>
+        {account ? (
+          <Button
+            variant="secondary"
+            className={styles.demoAction}
+            pending={account.pending}
+            onClick={account.toggle}
+          >
+            <span className={styles.inline}>
+              {account.signedIn ? (
+                <Icon name="success" size="sm" />
+              ) : (
+                <ShopGlyph name="store-user" />
+              )}
+              {accountLabel}
+            </span>
+          </Button>
+        ) : null}
+        <ButtonLink
+          to="/manager"
+          state={{ fromStorefront: true }}
+          icon="chat"
+          className={styles.managerAction}
+        >
+          {t("manager:title")}
+        </ButtonLink>
+      </nav>
+      {account?.failed ? <p role="status">{t("store:nav.demoError")}</p> : null}
       <nav className={styles.departments} aria-label={t("store:nav.sections")}>
         <Button
           className={styles.catalog}

@@ -10,6 +10,7 @@ test("resize the chat beside the store and restore its width on reopening", asyn
   const message = rail.getByRole("textbox", { name: home.chat.message })
   const width = () => rail.evaluate((element: HTMLElement) => element.offsetWidth)
   await message.fill("Which licence fits our team?")
+  await divider.hover({ trial: true })
   const initial = await width()
   const grip = await divider.evaluate((element) => {
     const rect = element.getBoundingClientRect()

@@ -7,13 +7,14 @@ import { useRouteFocus } from "./use-route-focus"
 export function RootLayout() {
   const { t } = useTranslation()
   const storefront = useMatch("/") !== null
+  const manager = useMatch("/manager") !== null
   useRouteFocus()
   return (
     <div className={storefront ? styles.storeShell : styles.shell}>
       <a className={styles.skip} href="#main">
         {t("common:shell.skip")}
       </a>
-      {storefront ? null : <AppHeader />}
+      {storefront ? null : <AppHeader sectionTitle={manager ? t("manager:title") : undefined} />}
       <main id="main" tabIndex={-1} className={storefront ? styles.storeMain : styles.main}>
         <Outlet />
       </main>

@@ -34,6 +34,9 @@ class Settings:
     responses_base_url: str = OPENAI_RESPONSES_URL
     responses_api_key: str | None = None
     responses_model: str | None = None
+    manager_access_key: str | None = None
+    manager_demo_access: bool = False
+    gigaam_model_dir: str | None = None
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
@@ -49,6 +52,9 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         responses_base_url=env.get("RESPONSES_BASE_URL") or OPENAI_RESPONSES_URL,
         responses_api_key=env.get("RESPONSES_API_KEY") or None,
         responses_model=env.get("RESPONSES_MODEL") or None,
+        manager_access_key=env.get("MANAGER_ACCESS_KEY") or None,
+        manager_demo_access=env.get("MANAGER_DEMO_ACCESS") == "true",
+        gigaam_model_dir=env.get("GIGAAM_MODEL_DIR") or None,
     )
 
 

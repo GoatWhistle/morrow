@@ -3,15 +3,16 @@ import { useSearchParams } from "react-router"
 import { useInputModality } from "@/shared/motion"
 import { Campaigns } from "./campaigns"
 import { OfferShelf } from "./offer-shelf"
-import { ShopHeader } from "./shop-header"
+import { type DemoAccount, ShopHeader } from "./shop-header"
 import styles from "./storefront.module.css"
 
 export interface StorefrontProps {
+  readonly account?: DemoAccount | undefined
   readonly onAsk: (offer: { readonly id: string; readonly name: string }) => void
   readonly preferences: ReactNode
 }
 
-export function Storefront({ onAsk, preferences }: StorefrontProps) {
+export function Storefront({ account, onAsk, preferences }: StorefrontProps) {
   const [params, setParams] = useSearchParams()
   const query = (params.get("q") ?? "").trim().slice(0, 200)
   const catalog = Boolean(query) || params.get("view") === "catalog"
@@ -44,6 +45,7 @@ export function Storefront({ onAsk, preferences }: StorefrontProps) {
     >
       <div className={styles.inner}>
         <ShopHeader
+          account={account}
           instant={modality.instant}
           draft={draft}
           onDraft={setDraft}

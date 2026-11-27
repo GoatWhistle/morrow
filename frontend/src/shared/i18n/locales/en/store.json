@@ -14,6 +14,10 @@
     "contacts": "Contacts",
     "account": "Customer services",
     "login": "Sign in",
+    "demoLogin": "Sign in to demo",
+    "demoLogout": "Sign out of demo",
+    "demoError": "Could not switch the demo session. Try again.",
+    "demoActions": "Demo access",
     "cart": "Basket",
     "sections": "Shop departments",
     "more": "Departments"

@@ -4,24 +4,26 @@ from dataclasses import asdict
 from time import monotonic
 from uuid import uuid4
 
-from app.domain.errors import DialogueMissing, ModelFailure
-from app.usecase.consultation_agent import AgentTurn, TurnEvidence
-from app.usecase.consultation_types import Catalog, Dialogue, Dialogues, Locale, Result
-from app.usecase.interface import LanguageModel, Logger
+from app.domain.errors import DialogueMissing, ManagedDialogue, ModelFailure
+from app.usecase.consultation_actions import ConsultationAgent, TurnEvidence
+from app.usecase.consultation_types import Dialogue, Dialogues, Locale, Result
+from app.usecase.customer_accounts import CustomerAccounts, CustomerLogin
+from app.usecase.interface import Logger
 
 
 class Consultation:
     def __init__(
         self,
-        catalog: Catalog,
         dialogues: Dialogues,
-        model: LanguageModel | None,
+        agent: ConsultationAgent | None,
         logger: Logger,
-        timeout_s: float = 15,
+        *,
+        customers: CustomerAccounts | None = None,
     ) -> None:
         self._dialogues = dialogues
-        self._agent = AgentTurn(catalog, model, timeout_s) if model else None
+        self._agent = agent
         self._logger = logger
+        self._customers = customers
 
     async def turn(
         self,
@@ -29,23 +31,30 @@ class Consultation:
         locale: Locale,
         turn_id: str,
         session_id: str | None,
+        *,
+        customer: CustomerLogin | None = None,
     ) -> dict[str, object]:
-        fingerprint = hashlib.sha256(
-            json.dumps(
-                [session_id, locale, message],
-                ensure_ascii=False,
-            ).encode()
-        ).hexdigest()
+        customer_login_id = customer.id if customer else None
+        inputs = [session_id, locale, message]
+        if customer_login_id is not None:
+            inputs.append(customer_login_id)
+        fingerprint = hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
         replay = await self._dialogues.replay(turn_id, fingerprint)
         if replay is not None:
             return replay
         existing = await self._dialogues.get(session_id) if session_id else None
         if session_id and existing is None:
             raise DialogueMissing()
-        revision, dialogue = existing or (0, Dialogue())
+        revision, dialogue = existing or (0, Dialogue(customer_login_id=customer_login_id))
+        if dialogue.customer_login_id != customer_login_id:
+            raise DialogueMissing()
+        if dialogue.handoff_reason:
+            raise ManagedDialogue()
         session = session_id or str(uuid4())
         started = monotonic()
-        result, evidence = await self._result(dialogue, message, locale)
+        result, evidence = await self._result(dialogue, message, locale, customer)
+        if dialogue.handoff_reason:
+            dialogue.customer_purchases = evidence.customer_purchases
         answer = {
             "role": "assistant",
             "text": result.message or " ".join(c.text for c in result.claims),
@@ -65,7 +74,7 @@ class Consultation:
             "consultation_turn",
             kind=result.kind,
             latency_ms=int((monotonic() - started) * 1000),
-            model_calls=len(evidence.usages),
+            model_calls=evidence.requests,
             input_tokens=sum(usage.input_tokens or 0 for usage in evidence.usages),
             output_tokens=sum(usage.output_tokens or 0 for usage in evidence.usages),
         )
@@ -76,10 +85,13 @@ class Consultation:
         dialogue: Dialogue,
         message: str,
         locale: Locale,
+        customer: CustomerLogin | None,
     ) -> tuple[Result, TurnEvidence]:
         if self._agent is None:
             raise ModelFailure()
         evidence = TurnEvidence()
+        if self._customers is not None and customer is not None:
+            evidence.customer_purchases = await self._customers.purchase_summary(customer)
         try:
             result = await self._agent.run(dialogue, message, locale, evidence)
         except (TimeoutError, TypeError, ValueError) as exc:

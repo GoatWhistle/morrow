@@ -34,6 +34,16 @@
     "offerQuestion": "What would you like to know about this licence?",
     "offerQuestionHint": "You can ask about the term, number of users or renewal."
   },
+  "handoff": {
+    "loading": "Loading your conversation with a manager",
+    "waiting": "Waiting for a manager",
+    "active": "A manager has joined",
+    "closed": "The manager has closed the conversation",
+    "manager": "Manager",
+    "placeholder": "Message the manager",
+    "sending": "Sending your message",
+    "closedBeforeSend": "The manager closed the conversation before your message could be sent."
+  },
   "offer": {
     "available": "Available in the catalogue",
     "unavailable": "Unavailable in the catalogue",

@@ -1,0 +1,12 @@
+.priority {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.priority[data-priority="medium"] {
+  color: var(--text-warning);
+}
+
+.priority[data-priority="high"] {
+  color: var(--text-danger);
+}

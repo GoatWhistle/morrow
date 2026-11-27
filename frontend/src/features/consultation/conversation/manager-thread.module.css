@@ -1,0 +1,29 @@
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-block-start: var(--space-12);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.author {
+  color: var(--text-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.notice {
+  justify-self: end;
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}

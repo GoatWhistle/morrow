@@ -1,13 +1,16 @@
-import { type AnimationEvent, useLayoutEffect, useRef, useState } from "react"
+import { type AnimationEvent, useLayoutEffect, useState } from "react"
 import { OfferCard } from "@/entities/catalog-offer"
-import { type Locale, useTranslation } from "@/shared/i18n"
+import { type Locale, useLocale, useTranslation } from "@/shared/i18n"
 import { prefersReducedMotion } from "@/shared/motion"
 import { Button, ExternalLink, MessageBubble, ScrollArea } from "@/shared/ui"
 import { AgentMessage } from "../agent-message/agent-message"
 import type { TurnRequest, TurnResponse } from "../consultation.queries"
 import { FailedReply } from "../failed-reply/failed-reply"
 import type { CompletedTurn } from "../use-consultation"
+import type { ManagerHandoffView } from "../use-manager-handoff"
 import styles from "./conversation.module.css"
+import { ManagerThread } from "./manager-thread"
+import { useConversationScroll } from "./use-conversation-scroll"
 
 interface ReplyProps {
   readonly response: TurnResponse
@@ -36,16 +39,20 @@ function useMessageEntrance(revealed: Set<string>, id: string) {
   }
 }
 
-function UserMessage({
-  request,
-  revealedMessages,
-}: Pick<ReplyProps, "request" | "revealedMessages">) {
+interface UserMessageProps {
+  readonly id: string
+  readonly message: string
+  readonly locale: Locale
+  readonly revealedMessages: Set<string>
+}
+
+function UserMessage({ id, message, locale, revealedMessages }: UserMessageProps) {
   const { t } = useTranslation()
-  const entrance = useMessageEntrance(revealedMessages, request.turn_id)
+  const entrance = useMessageEntrance(revealedMessages, id)
   return (
     <div className={styles.userMessage} {...entrance}>
       <span className="visually-hidden">{t("home:chat.you")}</span>
-      <p lang={request.locale}>{request.message}</p>
+      <p lang={locale}>{message}</p>
     </div>
   )
 }
@@ -131,6 +138,7 @@ export interface ConversationProps {
   readonly active: TurnRequest | null
   readonly error: unknown
   readonly pending: boolean
+  readonly handoff: ManagerHandoffView | null
   readonly onRetry: () => void
   readonly onEditFailed?: (() => void) | undefined
   readonly onAnswer: (answer: string) => void
@@ -143,33 +151,21 @@ export function Conversation({
   active,
   error,
   pending,
+  handoff,
   onRetry,
   onEditFailed,
   onAnswer,
   onCustomAnswer,
 }: ConversationProps) {
   const { t } = useTranslation()
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const follow = useRef(true)
-  const lastSent = useRef<string | null>(null)
-  const lastCompleted = turns.at(-1)?.request.turn_id
-  const activeId = active?.turn_id
+  const { locale } = useLocale()
+  const { scrollRef, onScroll } = useConversationScroll({
+    activeId: active?.turn_id,
+    lastCompleted: turns.at(-1)?.request.turn_id,
+    error,
+    handoff,
+  })
   const entries = active ? [...turns, { request: active, response: null }] : turns
-
-  useLayoutEffect(() => {
-    const scroll = scrollRef.current
-    if (!scroll || (!activeId && !lastCompleted)) return
-    if (activeId && activeId !== lastSent.current) {
-      follow.current = true
-      lastSent.current = activeId
-    }
-    if (!follow.current) return
-    const latestReply = scroll.querySelector<HTMLElement>("li:last-child [data-reply]")
-    if (!latestReply || activeId || error) scroll.scrollTop = scroll.scrollHeight
-    else
-      scroll.scrollTop +=
-        latestReply.getBoundingClientRect().top - scroll.getBoundingClientRect().top
-  }, [activeId, lastCompleted, error])
 
   const waiting = pending ? (
     <Thinking />
@@ -185,36 +181,53 @@ export function Conversation({
       aria-live="polite"
       role="log"
       tabIndex={0}
-      onScroll={(event) => {
-        const scroll = event.currentTarget
-        follow.current = Math.ceil(scroll.scrollTop + scroll.clientHeight) >= scroll.scrollHeight
-      }}
+      onScroll={onScroll}
     >
       <ol className={styles.log}>
         {entries.map(({ request, response }, index) => (
           <li className={styles.turn} key={request.turn_id}>
-            <UserMessage request={request} revealedMessages={revealedMessages} />
-            <AgentMessage completed={Boolean(response)}>
-              {response ? (
-                <Reply
-                  request={request}
-                  response={response}
-                  revealedMessages={revealedMessages}
-                  openQuestion={!active && index === turns.length - 1}
-                  onAnswer={onAnswer}
-                  onCustomAnswer={onCustomAnswer}
-                  inlineOffer={
-                    Boolean(response.offer) &&
-                    JSON.stringify(response.offer) !==
-                      JSON.stringify(turns[index - 1]?.response.offer)
-                  }
-                />
-              ) : (
-                waiting
-              )}
-            </AgentMessage>
+            <UserMessage
+              id={request.turn_id}
+              message={request.message}
+              locale={request.locale}
+              revealedMessages={revealedMessages}
+            />
+            {response?.kind !== "handoff" ? (
+              <AgentMessage completed={Boolean(response)}>
+                {response ? (
+                  <Reply
+                    request={request}
+                    response={response}
+                    revealedMessages={revealedMessages}
+                    openQuestion={!active && index === turns.length - 1}
+                    onAnswer={onAnswer}
+                    onCustomAnswer={onCustomAnswer}
+                    inlineOffer={
+                      Boolean(response.offer) &&
+                      JSON.stringify(response.offer) !==
+                        JSON.stringify(turns[index - 1]?.response.offer)
+                    }
+                  />
+                ) : (
+                  waiting
+                )}
+              </AgentMessage>
+            ) : null}
           </li>
         ))}
+        {handoff ? (
+          <ManagerThread
+            handoff={handoff}
+            renderCustomer={(id, message) => (
+              <UserMessage
+                id={id}
+                message={message}
+                locale={contentLocale(message, locale)}
+                revealedMessages={revealedMessages}
+              />
+            )}
+          />
+        ) : null}
       </ol>
     </ScrollArea>
   )

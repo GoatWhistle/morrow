@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -10,8 +11,10 @@ from fastapi import FastAPI
 
 from app.adapter.decision.lexical import LexicalDecisionModel
 from app.adapter.decision.system_one import SystemOneModel
+from app.adapter.llm.pydantic_consultation import PydanticConsultationAgent
 from app.adapter.llm.responses import ResponsesModel
 from app.adapter.log.stdlib import StdlibLogger
+from app.adapter.speech.gigaam import GigaAM
 from app.controller.errors import ErrorHandlers
 from app.controller.router import api_router_v1
 from app.settings import (
@@ -23,7 +26,12 @@ from app.settings import (
     load_settings,
 )
 from app.usecase.consultation import Consultation
+from app.usecase.consultation_actions import ConsultationAgent
+from app.usecase.consultation_agent import AgentTurn
+from app.usecase.customer_accounts import CustomerAccounts
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
+from app.usecase.manager_handoff import ManagerHandoff
+from app.usecase.speech import SpeechTranscription
 from app.usecase.storefront import Storefront
 
 if TYPE_CHECKING:
@@ -35,10 +43,13 @@ if TYPE_CHECKING:
 @dataclass(frozen=True, slots=True)
 class Providers:
     decision: DecisionModel
-    language: LanguageModel | None
+    language: LanguageModel | ResponsesModel | None
     logger: Logger
     consultation: Consultation | None = None
     storefront: Storefront | None = None
+    handoffs: ManagerHandoff | None = None
+    customers: CustomerAccounts | None = None
+    speech: SpeechTranscription | None = None
 
     async def aclose(self) -> None:
         await self.decision.aclose()
@@ -56,7 +67,7 @@ def build_decision_model(settings: Settings) -> DecisionModel:
             )
 
 
-def build_language_model(settings: Settings) -> LanguageModel | None:
+def build_language_model(settings: Settings) -> LanguageModel | ResponsesModel | None:
     match settings.language_provider:
         case LanguageProvider.NONE:
             return None
@@ -94,15 +105,25 @@ def _missing_llm_group(settings: Settings, exc: ModuleNotFoundError) -> ConfigEr
 
 async def build_catalog_services(
     database_url: str,
-    model: LanguageModel | None,
+    model: LanguageModel | ResponsesModel | None,
     logger: Logger,
     timeout_s: float,
-) -> tuple[Consultation, Storefront, AsyncConnectionPool[AsyncConnection[DictRow]]]:
+    manager_access_key: str | None,
+    manager_demo_access: bool = False,
+) -> tuple[
+    Consultation,
+    Storefront,
+    ManagerHandoff,
+    CustomerAccounts,
+    AsyncConnectionPool[AsyncConnection[DictRow]],
+]:
     from psycopg.rows import dict_row
     from psycopg_pool import AsyncConnectionPool
 
     from app.repository.postgres.catalog import PostgresCatalog
+    from app.repository.postgres.customer_accounts import PostgresCustomerStore
     from app.repository.postgres.dialogues import PostgresDialogues
+    from app.repository.postgres.manager_handoff import PostgresHandoffs
 
     pool = cast(
         "AsyncConnectionPool[AsyncConnection[DictRow]]",
@@ -110,8 +131,23 @@ async def build_catalog_services(
     )
     await pool.open()
     catalog = PostgresCatalog(pool)
-    consultation = Consultation(catalog, PostgresDialogues(pool), model, logger, timeout_s)
-    return consultation, Storefront(catalog), pool
+    customers = CustomerAccounts(PostgresCustomerStore(pool))
+    agent: ConsultationAgent | None = None
+    handoff = bool(manager_access_key) or manager_demo_access
+    if isinstance(model, ResponsesModel):
+        agent = PydanticConsultationAgent(catalog, model, handoff=handoff)
+    elif model is not None:
+        agent = AgentTurn(catalog, model, timeout_s, handoff=handoff)
+    consultation = Consultation(PostgresDialogues(pool), agent, logger, customers=customers)
+    return (
+        consultation,
+        Storefront(catalog),
+        ManagerHandoff(
+            PostgresHandoffs(pool), manager_access_key, customers, demo_access=manager_demo_access
+        ),
+        customers,
+        pool,
+    )
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -126,14 +162,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             consultation = None
             storefront = None
+            handoffs = None
+            customers = None
+            speech = None
+            if config.gigaam_model_dir:
+                try:
+                    speech = SpeechTranscription(
+                        await asyncio.to_thread(GigaAM, config.gigaam_model_dir)
+                    )
+                except ModuleNotFoundError as exc:
+                    raise ConfigError("GIGAAM_MODEL_DIR needs uv sync --group speech") from exc
             if config.database_url:
-                consultation, storefront, pool = await build_catalog_services(
+                consultation, storefront, handoffs, customers, pool = await build_catalog_services(
                     config.database_url,
                     language,
                     logger,
                     90 if config.language_provider == LanguageProvider.CODEX else 15,
+                    config.manager_access_key,
+                    config.manager_demo_access,
                 )
-            app.state.providers = Providers(decision, language, logger, consultation, storefront)
+            app.state.providers = Providers(
+                decision, language, logger, consultation, storefront, handoffs, customers, speech
+            )
             yield
         finally:
             await decision.aclose()

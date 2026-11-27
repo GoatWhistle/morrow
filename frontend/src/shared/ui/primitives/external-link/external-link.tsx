@@ -13,7 +13,7 @@ export function ExternalLink({ href, className, children }: ExternalLinkProps) {
   if (!URL.canParse(href) || new URL(href).protocol !== "https:") return null
 
   return (
-    <a className={clsx(styles.link, className)} href={href} target="_blank" rel="noreferrer">
+    <a className={clsx(styles.link, className)} href={href} rel="noreferrer">
       <Icon name="external" size="sm" />
       {children}
     </a>

@@ -36,6 +36,17 @@
   background: transparent;
 }
 
+.outgoingMessage {
+  justify-self: end;
+  margin-inline-start: var(--space-32);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .pressable {
   -webkit-tap-highlight-color: transparent;
   user-select: none;

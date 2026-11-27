@@ -1,0 +1,28 @@
+.access .form {
+  display: grid;
+  gap: var(--space-8);
+  max-inline-size: var(--field-max-width);
+}
+
+.access .label {
+  font-weight: var(--weight-medium);
+}
+
+.access .key {
+  appearance: none;
+  min-block-size: var(--target-min);
+  padding: var(--space-8) var(--space-12);
+  border: var(--hairline) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+}
+
+.access .signIn {
+  justify-self: start;
+  margin-block-start: var(--space-8);
+}
+
+.access .error {
+  color: var(--text-danger);
+  font-size: var(--font-size-body-sm);
+}

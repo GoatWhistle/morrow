@@ -1,0 +1,45 @@
+.transcript {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--space-20);
+}
+
+.transcript:focus-visible {
+  outline-offset: calc(-1 * var(--space-4));
+}
+
+.transcript .log {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.transcript .message {
+  display: grid;
+  inline-size: fit-content;
+  max-inline-size: var(--prose-measure);
+  min-inline-size: 0;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.transcript .message[data-role="manager"] {
+  justify-self: end;
+  justify-items: end;
+}
+
+.outgoing {
+  composes: outgoingMessage from "../../../shared/styles/compose.module.css";
+}
+
+.transcript .from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.transcript .text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,81 @@
+.queue {
+  gap: 0;
+}
+
+.queue > :where(header) {
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  padding-block-end: var(--space-8);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.queue .title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.queue .count {
+  color: var(--text-secondary);
+  font-size: var(--font-size-label);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.queue .state {
+  padding-block: var(--space-16);
+}
+
+.queue .scroll {
+  max-block-size: 74dvh;
+}
+
+.queue .list > li {
+  border-block-end: var(--hairline) solid var(--border-subtle);
+}
+
+.queue .item {
+  place-items: center stretch;
+  inline-size: 100%;
+  padding-block: var(--space-12);
+  border-radius: 0;
+  text-align: start;
+}
+
+.queue .item:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.queue .item > :where(span) {
+  display: block;
+  min-inline-size: 0;
+}
+
+.queue .item > :where(span) > :where(span) {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.queue .item[aria-pressed="true"] {
+  background-color: var(--surface-sunken);
+}
+
+.queue .meta {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.queue .request {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-body-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -12,8 +12,12 @@ from app.domain.errors import (
     DialogueConflict,
     DialogueMissing,
     DomainError,
+    EmptySpeech,
+    InvalidAudio,
     InvalidQuestion,
+    ManagerAccessDenied,
     ModelFailure,
+    SpeechUnavailable,
 )
 from app.usecase.interface import Logger
 
@@ -23,7 +27,11 @@ STATUS_BY_ERROR: dict[type[DomainError], HTTPStatus] = {
     CatalogUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
     ConsultationUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
     InvalidQuestion: HTTPStatus.UNPROCESSABLE_ENTITY,
+    InvalidAudio: HTTPStatus.UNPROCESSABLE_ENTITY,
+    EmptySpeech: HTTPStatus.UNPROCESSABLE_ENTITY,
+    ManagerAccessDenied: HTTPStatus.UNAUTHORIZED,
     ModelFailure: HTTPStatus.SERVICE_UNAVAILABLE,
+    SpeechUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
 }
 
 

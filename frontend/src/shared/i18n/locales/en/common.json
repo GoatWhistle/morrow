@@ -14,6 +14,18 @@
     "retry": "Try again",
     "home": "Go to the start page"
   },
+  "voice": {
+    "start": "Voice input",
+    "stop": "Finish recording",
+    "cancel": "Cancel recording",
+    "opening": "Waiting for microphone permission.",
+    "recording": "Recording.",
+    "processing": "Transcribing the recording.",
+    "denied": "Allow microphone access in your browser and try again.",
+    "microphone": "The microphone is unavailable. Check the connection and try again.",
+    "empty": "No speech recognized. Try recording again.",
+    "failed": "The recording could not be transcribed. Try again."
+  },
   "state": {
     "loading": "Loading"
   },

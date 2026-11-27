@@ -1,0 +1,45 @@
+.desk {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.desk .detail {
+  display: none;
+  min-inline-size: 0;
+  align-content: start;
+  gap: var(--space-8);
+}
+
+.desk[data-chosen="true"] .detail {
+  display: grid;
+}
+
+.desk[data-chosen="true"] .queue {
+  display: none;
+}
+
+.desk .back {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+@media (min-width: 64rem) {
+  .desk {
+    grid-template-columns: minmax(0, clamp(14rem, 20vw, 18rem)) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-20);
+  }
+
+  .desk .detail {
+    display: grid;
+  }
+
+  .desk[data-chosen="true"] .queue {
+    display: block;
+  }
+
+  .desk .back {
+    display: none;
+  }
+}
