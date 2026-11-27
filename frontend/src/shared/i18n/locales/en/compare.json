@@ -1,0 +1,13 @@
+{
+  "open": "Compare",
+  "ready": "Two licences selected",
+  "chooseSecond": "Select a second licence to compare",
+  "title": "Compare licences",
+  "close": "Close comparison",
+  "clear": "Clear comparison",
+  "capacity": "Maximum licence capacity",
+  "price": "Catalogue price",
+  "availability": "Availability",
+  "request": "On request",
+  "unknown": "Not specified"
+}

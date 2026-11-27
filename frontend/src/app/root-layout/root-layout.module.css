@@ -1,3 +1,12 @@
+.storeShell {
+  min-block-size: 100dvh;
+}
+
+.storeMain {
+  min-inline-size: 0;
+  outline: none;
+}
+
 .shell {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);

@@ -1,0 +1,32 @@
+.reply {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  animation: var(--motion-message-in);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.actions > button {
+  --button-text: var(--text-secondary);
+}
+
+.actions > .retry {
+  --button-text: var(--text-accent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .retry svg {
+    transition: var(--transition-icon);
+  }
+
+  .retry:hover svg {
+    transform: rotate(-35deg);
+  }
+}

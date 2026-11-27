@@ -1,49 +1,59 @@
+.footer {
+  flex: none;
+  padding: var(--space-12) var(--space-20) max(var(--space-20), env(safe-area-inset-bottom));
+}
+
 .form {
-  display: grid;
+  display: flex;
+  align-items: flex-end;
   gap: var(--space-8);
-  padding-block-start: var(--space-16);
-  border-block-start: var(--hairline) solid var(--border-subtle);
-}
-
-.label {
-  composes: labelText from "../../../shared/styles/compose.module.css";
-  font-weight: var(--weight-medium);
-}
-
-.field {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-8);
-  padding: var(--space-12);
+  padding: var(--space-8);
   border: var(--hairline) solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
-.field:focus-within {
+.form:focus-within {
+  outline: var(--hairline) solid var(--focus-ring);
   border-color: var(--focus-ring);
 }
 
-.icon {
-  color: var(--text-secondary);
-}
-
 .input {
-  min-inline-size: 0;
+  composes: inlineInput from "../../../shared/styles/compose.module.css";
   min-block-size: var(--target-min);
-  padding: 0;
-  border: 0;
-  background: transparent;
+  max-block-size: 9rem;
+  field-sizing: content;
+  padding: calc((var(--target-min) - 1lh) / 2) var(--space-8);
+  resize: none;
+  border-radius: 0;
+  outline: none;
   color: var(--text-primary);
-  font: inherit;
-  resize: vertical;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body-sm);
 }
 
 .input::placeholder {
   color: var(--text-secondary);
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
+@media (min-width: 68.75rem) and (pointer: fine) {
+  .input {
+    font-size: var(--font-size-body-sm);
+  }
+}
+
+.send {
+  --button-padding: 0;
+  flex: none;
+  inline-size: var(--target-min);
+  border-radius: var(--radius-pill);
+}
+
+.send:enabled:not([aria-busy="true"]) svg {
+  animation: var(--motion-message-in);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .send:hover:enabled:not([aria-busy="true"]) svg {
+    transform: translateY(calc(-1 * var(--space-2)));
+  }
 }

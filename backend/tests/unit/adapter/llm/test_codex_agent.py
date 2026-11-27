@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import TracebackType
 from typing import Any, Self
 
@@ -26,6 +27,19 @@ TOKENS = {
 @pytest.fixture
 def anyio_backend() -> str:
     return "asyncio"
+
+
+@pytest.fixture(autouse=True)
+def isolated_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path))
+
+
+def test_host_connectors_are_disabled_for_consultation(tmp_path: Path) -> None:
+    (tmp_path / "config.toml").write_text('[mcp_servers."my.server"]\ncommand = "example"\n')
+    overrides = codex_agent.isolated_config(str(tmp_path)).config_overrides
+    assert 'mcp_servers={"my.server" = { enabled = false }}' in overrides
+    assert "features.apps=false" in overrides
+    assert "features.plugins=false" in overrides
 
 
 def result(**overrides: Any) -> TurnResult:

@@ -53,6 +53,50 @@
   }
 }
 
+@keyframes kf-thinking-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(calc(-1 * var(--space-2)));
+  }
+}
+
+@keyframes kf-brand-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-8)) rotate(-12deg) scale(var(--enter-scale));
+  }
+}
+
+@keyframes kf-thread-leave {
+  from {
+    clip-path: inset(0 round 0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-12))) scale(var(--press-scale));
+    clip-path: inset(0 0 55% round var(--radius-lg));
+  }
+}
+
+@keyframes kf-thread-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-8));
+    clip-path: inset(30% 8% round var(--radius-lg));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}
+
 @keyframes kf-shimmer {
   0%,
   100% {

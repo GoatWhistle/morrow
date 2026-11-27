@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
 from app.domain.errors import (
+    CatalogUnavailable,
     ConsultationUnavailable,
     DialogueConflict,
     DialogueMissing,
@@ -19,6 +20,7 @@ from app.usecase.interface import Logger
 STATUS_BY_ERROR: dict[type[DomainError], HTTPStatus] = {
     DialogueConflict: HTTPStatus.CONFLICT,
     DialogueMissing: HTTPStatus.NOT_FOUND,
+    CatalogUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
     ConsultationUnavailable: HTTPStatus.SERVICE_UNAVAILABLE,
     InvalidQuestion: HTTPStatus.UNPROCESSABLE_ENTITY,
     ModelFailure: HTTPStatus.SERVICE_UNAVAILABLE,

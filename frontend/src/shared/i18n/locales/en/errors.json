@@ -10,7 +10,7 @@
     "unknown": "Something went wrong. Try again."
   },
   "api": {
-    "model_failure": "The model is unavailable right now. Try sending your message again.",
+    "model_failure": "I can’t reply right now. Please try again in a moment.",
     "server_unavailable": "The server is unavailable right now. Try again in a minute.",
     "network_unavailable": "No connection to the server. Check the network and try again."
   },

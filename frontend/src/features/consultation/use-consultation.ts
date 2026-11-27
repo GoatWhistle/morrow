@@ -56,6 +56,15 @@ export function useConsultation() {
     mutation.reset()
   }
 
+  function prepareProduct(message: string) {
+    if (inFlight.current) return
+    if (active) {
+      setActive(null)
+      mutation.reset()
+    }
+    setDraft(message)
+  }
+
   function editFailed() {
     if (!active || !canEditFailed || inFlight.current) return
     setDraft(active.message)
@@ -73,6 +82,7 @@ export function useConsultation() {
     error: mutation.error,
     submit,
     canEditFailed,
+    prepareProduct,
     editFailed,
     retry: () => {
       if (active) send(active)

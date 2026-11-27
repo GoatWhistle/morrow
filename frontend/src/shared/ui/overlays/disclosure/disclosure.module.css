@@ -1,0 +1,27 @@
+.disclosure {
+  position: relative;
+}
+
+.popover {
+  composes: panelSurface from "../../../styles/compose.module.css";
+  --panel-origin: top right;
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-4));
+  inset-inline-end: 0;
+  z-index: var(--layer-popover);
+}
+
+.trigger {
+  composes: roundControl from "../../../styles/compose.module.css";
+}
+
+.trigger[aria-expanded="true"] {
+  background-color: var(--surface-sunken);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    background-color: var(--surface-sunken);
+    cursor: pointer;
+  }
+}

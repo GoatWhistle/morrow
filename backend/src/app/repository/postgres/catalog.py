@@ -1,9 +1,11 @@
 import re
 
-from psycopg import AsyncConnection
+from psycopg import AsyncConnection, OperationalError
+from psycopg.errors import UndefinedTable
 from psycopg.rows import DictRow
 from psycopg_pool import AsyncConnectionPool
 
+from app.domain.errors import CatalogUnavailable
 from app.repository.postgres.catalog_queries import (
     CATEGORY_SQL,
     EXACT_SQL,
@@ -12,6 +14,12 @@ from app.repository.postgres.catalog_queries import (
     SEARCH_SQL,
 )
 from app.repository.postgres.catalog_result import group_offers, map_offer
+from app.repository.postgres.shelf_queries import (
+    FEATURED_SQL,
+    SHELF_EXACT_SQL,
+    SHELF_SEARCH_SQL,
+    VENDOR_SHELF_SQL,
+)
 
 STOPWORDS = {
     "a",
@@ -75,6 +83,41 @@ STOPWORDS = {
 class PostgresCatalog:
     def __init__(self, pool: AsyncConnectionPool[AsyncConnection[DictRow]]) -> None:
         self._pool = pool
+
+    async def list_offers(self, query: str) -> list[dict[str, object]]:
+        try:
+            async with self._pool.connection(timeout=3) as connection:
+                await connection.execute(
+                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+                )
+                active = await connection.execute("SELECT snapshot_id FROM catalog_active")
+                snapshot = await active.fetchone()
+                if snapshot is None:
+                    raise CatalogUnavailable()
+                snapshot_id = snapshot["snapshot_id"]
+                if query:
+                    result = await connection.execute(
+                        SHELF_EXACT_SQL, {"snapshot": snapshot_id, "query": query}
+                    )
+                    rows = await result.fetchall()
+                    tokens = re.findall(r"[^\W_]+", query.casefold())[:12]
+                    if not rows and tokens:
+                        terms = " & ".join(f"{term}:*" for term in tokens)
+                        result = await connection.execute(
+                            SHELF_SEARCH_SQL, {"snapshot": snapshot_id, "terms": terms}
+                        )
+                        rows = await result.fetchall()
+                else:
+                    result = await connection.execute(FEATURED_SQL, (snapshot_id,))
+                    rows = await result.fetchall()
+                    if not rows:
+                        result = await connection.execute(
+                            VENDOR_SHELF_SQL, {"snapshot": snapshot_id}
+                        )
+                        rows = await result.fetchall()
+        except (OperationalError, UndefinedTable) as exc:
+            raise CatalogUnavailable() from exc
+        return [map_offer(row, {}) for row in rows]
 
     async def get_offer(self, offer_id: str) -> dict[str, object] | None:
         async with self._pool.connection() as connection:

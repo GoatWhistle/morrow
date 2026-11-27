@@ -1,6 +1,7 @@
 import { type FormEvent, type Ref, useId } from "react"
 import { useTranslation } from "@/shared/i18n"
 import { Button, Icon } from "@/shared/ui"
+import type { EntryPath } from "../conversation-start/conversation-start"
 import { MESSAGE_LIMIT } from "../use-consultation"
 import styles from "./composer.module.css"
 
@@ -10,6 +11,7 @@ export interface ComposerProps {
   readonly onSend: () => void
   readonly readOnly: boolean
   readonly pending: boolean
+  readonly path: EntryPath | null
   readonly answering: boolean
   readonly inputRef: Ref<HTMLTextAreaElement>
 }
@@ -21,45 +23,59 @@ export function Composer({
   readOnly,
   pending,
   answering,
+  path,
   inputRef,
 }: ComposerProps) {
   const { t } = useTranslation()
   const id = useId()
+  const disabled = readOnly || draft.trim() === ""
+
+  const placeholder = answering
+    ? t("home:chat.answerPlaceholder")
+    : path === "product"
+      ? t("home:chat.productPlaceholder")
+      : path === "need"
+        ? t("home:chat.needPlaceholder")
+        : t("home:chat.placeholder")
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!readOnly) onSend()
+    if (!disabled) onSend()
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit}>
-      <label className={styles.label} htmlFor={id}>
-        {t("home:chat.message")}
-      </label>
-      <div className={styles.field}>
-        <Icon name="chat" className={styles.icon} />
+    <footer className={styles.footer}>
+      <form className={styles.form} onSubmit={onSubmit}>
+        <label className="visually-hidden" htmlFor={id}>
+          {t("home:chat.message")}
+        </label>
         <textarea
           id={id}
           ref={inputRef}
           className={styles.input}
           value={draft}
           readOnly={readOnly}
-          rows={2}
+          rows={1}
           maxLength={MESSAGE_LIMIT}
           onChange={(event) => onChange(event.currentTarget.value)}
-          placeholder={t(answering ? "home:chat.answerPlaceholder" : "home:chat.placeholder")}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return
+            event.preventDefault()
+            if (!disabled) onSend()
+          }}
+          placeholder={placeholder}
         />
-      </div>
-      <div className={styles.actions}>
         <Button
+          className={styles.send}
           type="submit"
-          icon="send"
+          aria-label={t("home:chat.send")}
+          title={t("home:chat.send")}
           pending={pending}
-          disabled={!pending && (readOnly || draft.trim() === "")}
+          disabled={disabled}
         >
-          {t("home:chat.send")}
+          <Icon name="up" />
         </Button>
-      </div>
-    </form>
+      </form>
+    </footer>
   )
 }

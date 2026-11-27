@@ -3,6 +3,21 @@
   color-scheme: light;
 
   --surface-base: var(--neutral-50);
+  --store-art-surface: var(--neutral-100);
+  --overlay-backdrop: color-mix(in srgb, var(--neutral-950) 50%, transparent);
+  --store-art-sage: var(--sage-100);
+  --store-art-lilac: var(--lilac-100);
+  --store-art-sky: var(--sky-100);
+  --store-art-sand: var(--sand-100);
+  --store-art-ink: var(--neutral-700);
+  --campaign-workspace: var(--sky-200);
+  --campaign-astra: var(--sky-300);
+  --campaign-desktop: var(--navy-800);
+  --campaign-backup: var(--navy-700);
+  --campaign-ink-dark: var(--navy-900);
+  --campaign-ink-light: var(--neutral-0);
+  --store-action: var(--store-burgundy);
+  --store-action-text: var(--neutral-0);
   --surface-raised: var(--neutral-0);
   --surface-raised-hover: color-mix(in oklab, var(--neutral-0), var(--neutral-900) 4%);
   --surface-sunken: var(--neutral-100);
@@ -44,6 +59,21 @@
   color-scheme: dark;
 
   --surface-base: var(--neutral-950);
+  --store-art-surface: var(--neutral-150);
+  --overlay-backdrop: color-mix(in srgb, var(--neutral-950) 76%, transparent);
+  --store-art-sage: var(--sage-100);
+  --store-art-lilac: var(--lilac-100);
+  --store-art-sky: var(--sky-100);
+  --store-art-sand: var(--sand-100);
+  --store-art-ink: var(--neutral-700);
+  --campaign-workspace: var(--sky-200);
+  --campaign-astra: var(--sky-300);
+  --campaign-desktop: var(--navy-800);
+  --campaign-backup: var(--navy-700);
+  --campaign-ink-dark: var(--navy-900);
+  --campaign-ink-light: var(--neutral-0);
+  --store-action: var(--store-burgundy);
+  --store-action-text: var(--neutral-0);
   --surface-raised: var(--neutral-900);
   --surface-raised-hover: color-mix(in oklab, var(--neutral-900), var(--neutral-0) 5%);
   --surface-sunken: var(--neutral-850);

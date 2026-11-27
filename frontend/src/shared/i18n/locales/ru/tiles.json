@@ -1,0 +1,19 @@
+{
+  "ask": "Обсудить",
+  "onRequest": "По запросу",
+  "add": "Добавить к сравнению «{{name}}»",
+  "remove": "Убрать из сравнения «{{name}}»",
+  "reference": "Код {{id}}",
+  "nodes_one": "до {{count, number}} узла",
+  "nodes_few": "до {{count, number}} узлов",
+  "nodes_many": "до {{count, number}} узлов",
+  "nodes_other": "до {{count, number}} узла",
+  "users_one": "до {{count, number}} пользователя",
+  "users_few": "до {{count, number}} пользователей",
+  "users_many": "до {{count, number}} пользователей",
+  "users_other": "до {{count, number}} пользователя",
+  "years_one": "{{count, number}} год",
+  "years_few": "{{count, number}} года",
+  "years_many": "{{count, number}} лет",
+  "years_other": "{{count, number}} года"
+}

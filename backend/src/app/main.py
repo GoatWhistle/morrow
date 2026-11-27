@@ -24,6 +24,7 @@ from app.settings import (
 )
 from app.usecase.consultation import Consultation
 from app.usecase.interface import DecisionModel, LanguageModel, Logger
+from app.usecase.storefront import Storefront
 
 if TYPE_CHECKING:
     from psycopg import AsyncConnection
@@ -37,6 +38,7 @@ class Providers:
     language: LanguageModel | None
     logger: Logger
     consultation: Consultation | None = None
+    storefront: Storefront | None = None
 
     async def aclose(self) -> None:
         await self.decision.aclose()
@@ -90,11 +92,12 @@ def _missing_llm_group(settings: Settings, exc: ModuleNotFoundError) -> ConfigEr
     )
 
 
-async def build_consultation(
+async def build_catalog_services(
     database_url: str,
     model: LanguageModel | None,
     logger: Logger,
-) -> tuple[Consultation, AsyncConnectionPool[AsyncConnection[DictRow]]]:
+    timeout_s: float,
+) -> tuple[Consultation, Storefront, AsyncConnectionPool[AsyncConnection[DictRow]]]:
     from psycopg.rows import dict_row
     from psycopg_pool import AsyncConnectionPool
 
@@ -106,7 +109,9 @@ async def build_consultation(
         AsyncConnectionPool(database_url, kwargs={"row_factory": dict_row}, open=False),
     )
     await pool.open()
-    return Consultation(PostgresCatalog(pool), PostgresDialogues(pool), model, logger), pool
+    catalog = PostgresCatalog(pool)
+    consultation = Consultation(catalog, PostgresDialogues(pool), model, logger, timeout_s)
+    return consultation, Storefront(catalog), pool
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -120,9 +125,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         pool = None
         try:
             consultation = None
+            storefront = None
             if config.database_url:
-                consultation, pool = await build_consultation(config.database_url, language, logger)
-            app.state.providers = Providers(decision, language, logger, consultation)
+                consultation, storefront, pool = await build_catalog_services(
+                    config.database_url,
+                    language,
+                    logger,
+                    90 if config.language_provider == LanguageProvider.CODEX else 15,
+                )
+            app.state.providers = Providers(decision, language, logger, consultation, storefront)
             yield
         finally:
             await decision.aclose()

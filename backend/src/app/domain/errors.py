@@ -38,6 +38,11 @@ class DialogueMissing(DomainError):
     message = "The dialogue is unavailable."
 
 
+class CatalogUnavailable(DomainError):
+    code = "catalog_unavailable"
+    message = "The catalog is unavailable."
+
+
 class ConsultationUnavailable(DomainError):
     code = "consultation_unavailable"
     message = "Consultation storage is unavailable."

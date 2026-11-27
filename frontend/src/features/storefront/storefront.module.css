@@ -1,0 +1,32 @@
+.shop {
+  container: storefront / inline-size;
+  min-inline-size: 0;
+  min-block-size: 100%;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.shop[data-instant] [data-store-motion],
+.shop[data-instant] [data-store-motion] svg {
+  animation: none;
+  transition: none;
+}
+
+.inner {
+  margin-inline: auto;
+  padding: 0 var(--space-16) var(--space-64);
+}
+
+.glyph {
+  flex: none;
+  inline-size: var(--icon-md);
+  block-size: var(--icon-md);
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+@container storefront (max-width: 47.99rem) {
+  .inner {
+    padding-inline: var(--space-16);
+  }
+}

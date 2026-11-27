@@ -91,6 +91,18 @@ samp {
   animation-timing-function: var(--ease-out);
 }
 
+:root[data-view-transition="focus"] {
+  view-transition-name: none;
+}
+
+::view-transition-old(morrow-thread) {
+  animation: var(--motion-thread-leave);
+}
+
+::view-transition-new(morrow-thread) {
+  animation: var(--motion-thread-arrive);
+}
+
 .visually-hidden {
   position: absolute;
   inset-block-start: 0;

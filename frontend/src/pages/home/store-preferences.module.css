@@ -1,0 +1,13 @@
+.panel {
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+}
+
+.row {
+  composes: controlText from "../../shared/styles/compose.module.css";
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  white-space: nowrap;
+}

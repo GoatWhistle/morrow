@@ -59,11 +59,16 @@ export function OfferCard({ offer }: OfferCardProps) {
   const { t } = useTranslation()
   const format = useFormatters()
   const amount = Number(offer.price_rub)
-  const knownPrice = Number.isFinite(amount) && amount > 0
+  const knownPrice = offer.price_rub != null && Number.isFinite(amount)
   const snapshot = new Date(offer.snapshot_at)
 
   return (
-    <Card as="article" title={offer.name} className={styles.offer}>
+    <Card as="article" title={offer.family || offer.name} className={styles.offer}>
+      {offer.family && offer.name !== offer.family ? (
+        <p className={styles.licenceName} lang="ru">
+          {offer.name}
+        </p>
+      ) : null}
       <div className={styles.summary}>
         <p className={styles.availability}>
           <Icon name={offer.available ? "success" : "alert"} size="sm" />

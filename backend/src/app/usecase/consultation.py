@@ -17,9 +17,10 @@ class Consultation:
         dialogues: Dialogues,
         model: LanguageModel | None,
         logger: Logger,
+        timeout_s: float = 15,
     ) -> None:
         self._dialogues = dialogues
-        self._agent = AgentTurn(catalog, model) if model else None
+        self._agent = AgentTurn(catalog, model, timeout_s) if model else None
         self._logger = logger
 
     async def turn(

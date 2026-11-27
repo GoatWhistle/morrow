@@ -20,6 +20,7 @@ export const ALLOWED_BREAKPOINTS = new Set([
   "30rem",
   "48rem",
   "64rem",
+  "68.75rem",
   "75rem",
   "90rem",
   "120rem",

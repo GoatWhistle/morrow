@@ -1,0 +1,205 @@
+.header {
+  font-size: var(--font-size-body-sm);
+}
+.header a {
+  color: inherit;
+  text-decoration: none;
+}
+.utility,
+.city,
+.info,
+.actions,
+.actions a,
+.departments,
+.links,
+.deals,
+.inline {
+  display: flex;
+  align-items: center;
+}
+.utility {
+  min-block-size: var(--space-40);
+  gap: var(--space-24);
+  border-block-end: var(--hairline) solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.city,
+.deals,
+.inline {
+  gap: var(--space-8);
+}
+.city svg,
+.deals svg {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+.info {
+  gap: var(--space-20);
+  margin-inline-start: auto;
+}
+.phone {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--font-numeric);
+}
+.utility a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--space-40);
+}
+.shopping {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand search actions preferences";
+  align-items: center;
+  column-gap: var(--space-20);
+  padding-block: var(--space-16) var(--space-12);
+}
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+}
+.brand img {
+  inline-size: clamp(9rem, 17cqi, 12rem);
+  block-size: auto;
+}
+.actions {
+  grid-area: actions;
+  gap: var(--space-12);
+}
+.actions a {
+  min-block-size: var(--target-min);
+  justify-content: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-label);
+}
+.preferences {
+  grid-area: preferences;
+}
+.departments {
+  position: relative;
+  gap: var(--space-20);
+  padding-block-end: var(--space-12);
+}
+.catalog {
+  --button-surface: var(--store-action);
+  --button-text: var(--store-action-text);
+  --button-surface-hover: var(--store-action);
+  --button-padding: var(--space-16);
+}
+.links {
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+.departments a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+}
+.departments .deals {
+  color: var(--text-accent);
+  font-weight: var(--weight-semibold);
+}
+.mobileContacts,
+.toggle {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header a:hover {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+}
+@media (pointer: coarse) {
+  .utility a {
+    min-block-size: var(--target-min);
+  }
+}
+@container storefront (max-width: 63.99rem) {
+  .shopping {
+    column-gap: var(--space-12);
+  }
+  .actions {
+    gap: var(--space-4);
+  }
+  .actions a {
+    inline-size: var(--target-min);
+  }
+  .actions span {
+    display: none;
+  }
+  .departments {
+    gap: var(--space-16);
+  }
+}
+@container storefront (max-width: 47.99rem) {
+  .utility {
+    display: none;
+  }
+  .shopping {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand actions preferences" "search search search";
+    padding-block: var(--space-8) 0;
+    row-gap: var(--space-4);
+    column-gap: var(--space-4);
+  }
+  .brand img {
+    inline-size: 9.5rem;
+  }
+  .departments {
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    padding-block: var(--space-8);
+  }
+  .deals {
+    padding-inline: var(--space-8);
+  }
+  .toggle {
+    display: inline-grid;
+    margin-inline-start: auto;
+    --button-padding: var(--space-8);
+  }
+  .toggle svg {
+    inline-size: var(--icon-sm);
+    transform: rotate(-90deg);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .toggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  .links {
+    display: none;
+  }
+  .links[data-mounted="true"] {
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-12);
+    row-gap: 0;
+    padding-block: var(--space-8);
+    border-block: var(--hairline) solid var(--border-subtle);
+    transition: var(--transition-fade);
+  }
+  .links[data-mounted="true"][data-expanded="false"] {
+    opacity: 0;
+    transition-duration: var(--dur-exit);
+  }
+  @starting-style {
+    .links[data-mounted="true"][data-expanded="true"] {
+      opacity: 0;
+    }
+  }
+  .mobileContacts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    border-block-start: var(--hairline) solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: var(--font-size-label);
+  }
+}

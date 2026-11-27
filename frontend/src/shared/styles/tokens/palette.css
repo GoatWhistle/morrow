@@ -1,4 +1,13 @@
 :root {
+  --sage-100: #e5f1ea;
+  --lilac-100: #eeeaf3;
+  --sky-100: #e4eff3;
+  --sand-100: #f4ecdf;
+  --sky-200: #ccdef7;
+  --sky-300: #b9e1fa;
+  --navy-700: #27334c;
+  --navy-800: #15213b;
+  --navy-900: #152238;
   --neutral-0: #ffffff;
   --neutral-50: #f7f7f6;
   --neutral-100: #f0f1f3;
@@ -16,6 +25,7 @@
   --accent-200: #ffb3c4;
   --accent-300: #ff99b0;
   --accent-500: #a50f2d;
+  --store-burgundy: #a60e2e;
   --accent-600: #8a1028;
   --accent-700: #741322;
   --red-300: #ffa3aa;

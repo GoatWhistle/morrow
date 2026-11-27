@@ -1,32 +1,74 @@
-import { useRef } from "react"
-import { OfferCard } from "@/entities/catalog-offer"
-import { useMediaQuery } from "@/shared/hooks/use-media-query"
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react"
 import { useTranslation } from "@/shared/i18n"
-import { Swap } from "@/shared/motion"
+import { withViewTransition } from "@/shared/motion"
 import { useTheme } from "@/shared/theme"
-import { Button, Card, EmptyState } from "@/shared/ui"
+import { Button, Dialog, Icon } from "@/shared/ui"
+import { ChatRail } from "../chat-rail/chat-rail"
 import { Composer } from "../composer/composer"
 import { Conversation } from "../conversation/conversation"
+import { ConversationStart, type EntryPath } from "../conversation-start/conversation-start"
 import { useConsultation } from "../use-consultation"
 import styles from "./consultation-workspace.module.css"
+import { useChatSurface } from "./use-chat-surface"
 
-export function ConsultationWorkspace() {
+export interface ConsultationWorkspaceProps {
+  readonly productRequest?: {
+    readonly id: string
+    readonly name: string
+    readonly sequence: number
+  } | null
+}
+
+export function ConsultationWorkspace({ productRequest }: ConsultationWorkspaceProps) {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const consultation = useConsultation()
+  const [path, setPath] = useState<EntryPath | null>(null)
+  const [generation, setGeneration] = useState(0)
+  const revealedMessages = useRef(new Set<string>())
   const inputRef = useRef<HTMLTextAreaElement>(null)
-  const wide = useMediaQuery("(min-width: 64rem)")
-  const offer = consultation.lastTurn?.offer
+  const { wide, instant, surface, launcher, launcherRef, open, show, dismiss } = useChatSurface()
+  const lastOpener = useRef<number | null>(null)
+  const lastRequest = useRef<number | null>(null)
+  const titleId = useId()
   const started = consultation.turns.length > 0 || consultation.active !== null
 
-  function fillPrompt(prompt: string) {
-    consultation.setDraft(prompt)
+  const showOffer = useEffectEvent(
+    (request: NonNullable<ConsultationWorkspaceProps["productRequest"]>, waiting: boolean) => {
+      if (lastOpener.current !== request.sequence) {
+        lastOpener.current = request.sequence
+        show(document.activeElement, false)
+      }
+      if (waiting || lastRequest.current === request.sequence) return
+      lastRequest.current = request.sequence
+      setPath("offer")
+      consultation.prepareProduct(
+        t("home:chat.productDraft", { name: request.name, id: request.id }),
+      )
+      requestAnimationFrame(() => inputRef.current?.focus())
+    },
+  )
+
+  useEffect(() => {
+    if (productRequest && lastRequest.current !== productRequest.sequence)
+      showOffer(productRequest, consultation.pending)
+  }, [productRequest, consultation.pending])
+
+  function choosePath(next: EntryPath) {
+    setPath(next)
     inputRef.current?.focus()
   }
 
-  function restart() {
-    consultation.restart()
-    inputRef.current?.focus()
+  function restart(keyboard: boolean) {
+    function reset() {
+      consultation.restart()
+      revealedMessages.current.clear()
+      setPath(null)
+      setGeneration((previous) => previous + 1)
+      inputRef.current?.focus()
+    }
+    if (keyboard) reset()
+    else void withViewTransition("focus", reset)
   }
 
   function editFailed() {
@@ -34,87 +76,116 @@ export function ConsultationWorkspace() {
     inputRef.current?.focus()
   }
 
-  return (
-    <div className={styles.workspace}>
-      <Card
-        title={t("home:chat.title")}
-        className={styles.chat}
-        actions={
-          started ? (
-            <Button
-              variant="secondary"
-              icon="new-chat"
-              onClick={restart}
-              disabled={consultation.pending}
-            >
-              {t("home:chat.restart")}
-            </Button>
-          ) : undefined
-        }
-      >
+  const launchButton = launcher.mounted ? (
+    <Button
+      ref={launcherRef}
+      variant="secondary"
+      className={styles.launcher}
+      data-state={launcher.state}
+      data-instant={instant}
+      inert={open}
+      onTransitionEnd={launcher.onTransitionEnd}
+      data-mobile={!wide}
+      aria-label={t("home:chat.open")}
+      aria-haspopup={wide ? undefined : "dialog"}
+      aria-expanded={false}
+      onClick={(event) => {
+        show(launcherRef.current, event.detail === 0)
+        if (wide) requestAnimationFrame(() => inputRef.current?.focus())
+      }}
+    >
+      <span className={styles.launcherLabel}>
+        <img src={`/brand/agent-${theme}.svg`} alt="" />
+        <img src={`/brand/wordmark-${theme}.svg`} alt="" />
+        <span className={styles.launcherAction}>
+          {t("home:chat.launcherAction")}
+          <Icon name="up" size="sm" />
+        </span>
+      </span>
+    </Button>
+  ) : null
+
+  const panel = (
+    <>
+      <header className={styles.header}>
+        <div className={styles.identity}>
+          <img
+            id={titleId}
+            className={styles.wordmark}
+            src={`/brand/wordmark-${theme}.svg`}
+            alt={t("home:chat.brand")}
+          />
+        </div>
+        {started || consultation.draft || path ? (
+          <Button
+            className={styles.tool}
+            variant="ghost"
+            aria-label={t("home:chat.restart")}
+            title={t("home:chat.restart")}
+            onClick={(event) => restart(event.detail === 0)}
+            disabled={consultation.pending}
+          >
+            <Icon name="new-chat" />
+          </Button>
+        ) : null}
+        <Button
+          className={styles.tool}
+          variant="ghost"
+          aria-label={t("home:chat.close")}
+          title={t("home:chat.close")}
+          onClick={(event) => dismiss(event.detail === 0)}
+        >
+          <Icon name="close" />
+        </Button>
+      </header>
+      <div className={styles.body} key={generation}>
         {started ? (
           <Conversation
+            revealedMessages={revealedMessages.current}
             turns={consultation.turns}
             active={consultation.active}
             error={consultation.error}
             pending={consultation.pending}
-            wide={wide}
             onRetry={consultation.retry}
             onEditFailed={consultation.canEditFailed ? editFailed : undefined}
             onAnswer={consultation.submit}
             onCustomAnswer={() => inputRef.current?.focus()}
           />
         ) : (
-          <div className={styles.welcome}>
-            <div className={styles.intro}>
-              <img className={styles.avatar} src={`/brand/agent-${theme}.svg`} alt="" />
-              <p className={styles.promptTitle}>{t("home:chat.examples")}</p>
-            </div>
-            <div className={styles.prompts}>
-              <Button
-                className={styles.prompt}
-                variant="secondary"
-                icon="product"
-                onClick={() => fillPrompt(t("home:chat.promptProduct"))}
-              >
-                {t("home:chat.promptProduct")}
-              </Button>
-              <Button
-                className={styles.prompt}
-                variant="secondary"
-                icon="chat"
-                onClick={() => fillPrompt(t("home:chat.promptNeed"))}
-              >
-                {t("home:chat.promptNeed")}
-              </Button>
-            </div>
-          </div>
+          <ConversationStart path={path} onSelect={choosePath} />
         )}
-        <Composer
-          draft={consultation.draft}
-          onChange={consultation.setDraft}
-          onSend={consultation.submit}
-          readOnly={consultation.active !== null}
-          pending={consultation.pending}
-          answering={Boolean(consultation.lastTurn?.question)}
-          inputRef={inputRef}
-        />
-      </Card>
-      {wide ? (
-        <Swap as="div" className={styles.selection} swapKey={offer?.offer_id ?? "empty"}>
-          {offer ? (
-            <OfferCard offer={offer} />
-          ) : (
-            <Card as="aside">
-              <EmptyState
-                icon="product"
-                title={t("home:offer.placeholderTitle")}
-                description={t("home:offer.placeholderDescription")}
-              />
-            </Card>
-          )}
-        </Swap>
-      ) : null}
-    </div>
+      </div>
+      <Composer
+        draft={consultation.draft}
+        onChange={consultation.setDraft}
+        onSend={consultation.submit}
+        readOnly={consultation.active !== null}
+        pending={consultation.pending}
+        answering={Boolean(consultation.lastTurn?.question)}
+        path={started ? null : path}
+        inputRef={inputRef}
+      />
+    </>
+  )
+
+  return (
+    <>
+      {!surface.mounted ? null : wide ? (
+        <ChatRail className={styles.rail} labelledBy={titleId} presence={surface} instant={instant}>
+          {panel}
+        </ChatRail>
+      ) : (
+        <Dialog
+          labelledBy={titleId}
+          onDismiss={() => dismiss(true)}
+          className={styles.dialog}
+          presence={surface}
+          instant={instant}
+        >
+          {panel}
+        </Dialog>
+      )}
+      {launchButton}
+    </>
   )
 }

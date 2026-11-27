@@ -1,0 +1,59 @@
+.art {
+  --art-fill: var(--store-art-surface);
+  grid-area: art;
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1.95;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  border-radius: var(--radius-md);
+  background-color: var(--art-fill);
+}
+
+.art[data-tone="sage"] {
+  --art-fill: var(--store-art-sage);
+}
+.art[data-tone="sky"] {
+  --art-fill: var(--store-art-sky);
+}
+.art[data-tone="lilac"] {
+  --art-fill: var(--store-art-lilac);
+}
+.art[data-tone="sand"] {
+  --art-fill: var(--store-art-sand);
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(80% 0, 100% 0, 100% 100%, 42% 100%);
+  background-color: var(--store-art-ink);
+  opacity: 0.04;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 71%;
+  block-size: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.initials {
+  color: var(--store-art-ink);
+  font-size: var(--font-size-heading-lg);
+  font-weight: var(--weight-bold);
+}
+
+@container storefront (max-width: 29.99rem) {
+  .art {
+    aspect-ratio: 1;
+  }
+}

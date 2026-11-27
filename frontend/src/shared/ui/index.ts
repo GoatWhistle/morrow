@@ -1,3 +1,4 @@
+export { MessageBubble } from "./data-display/message-bubble/message-bubble"
 export {
   Segmented,
   type SegmentedDisplay,
@@ -7,6 +8,8 @@ export {
 export { Card, type CardProps } from "./layout/card/card"
 export { PageHeader, type PageHeaderProps } from "./layout/page-header/page-header"
 export { ScrollArea, type ScrollAreaProps } from "./layout/scroll-area/scroll-area"
+export { Dialog, DialogTitle } from "./overlays/dialog/dialog"
+export { Disclosure } from "./overlays/disclosure/disclosure"
 export {
   Button,
   type ButtonProps,

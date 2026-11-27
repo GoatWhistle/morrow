@@ -22,10 +22,39 @@
   text-wrap: balance;
 }
 
+.displayHeading {
+  font-size: var(--font-size-heading-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--line-height-heading-lg);
+  letter-spacing: var(--tracking-tight);
+}
+
+.inlineInput {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: transparent;
+}
+
 .pressable {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   transition: var(--transition-control);
+}
+
+.roundControl {
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+}
+
+.priceText {
+  font-size: var(--font-size-subheading);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: var(--font-numeric);
 }
 
 .pressable:active {
@@ -41,4 +70,27 @@
   padding: var(--space-24);
   text-align: center;
   animation: var(--motion-fade-in);
+}
+
+.panelSurface {
+  transform-origin: var(--panel-origin);
+  transition: var(--transition-panel);
+}
+
+.panelSurface[data-state="closed"] {
+  opacity: 0;
+  transform: var(--panel-offset);
+  transition: var(--transition-panel-close);
+  pointer-events: none;
+}
+
+@starting-style {
+  .panelSurface[data-state="open"] {
+    opacity: 0;
+    transform: var(--panel-offset);
+  }
+}
+
+.panelSurface[data-instant="true"] {
+  transition: none;
 }

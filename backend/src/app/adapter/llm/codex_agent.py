@@ -1,6 +1,9 @@
 import json
+import os
 import tempfile
+import tomllib
 from collections.abc import Mapping
+from pathlib import Path
 
 from openai_codex import ApprovalMode, AsyncCodex, CodexConfig, CodexError, Sandbox, TurnResult
 from openai_codex.types import ReasoningEffort, TurnStatus
@@ -13,9 +16,26 @@ ISOLATION_OVERRIDES = (
     "features.shell_tool=false",
     "features.unified_exec=false",
     "features.view_image=false",
+    "features.apps=false",
+    "features.plugins=false",
+    "features.multi_agent=false",
+    "features.skip_host_skill_discovery=true",
     'web_search="disabled"',
     "project_doc_max_bytes=0",
 )
+
+
+def isolated_config(cwd: str) -> CodexConfig:
+    config_path = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "config.toml"
+    try:
+        with config_path.open("rb") as source:
+            servers = tomllib.load(source).get("mcp_servers", {})
+    except FileNotFoundError:
+        servers = {}
+    disabled = ", ".join(f"{json.dumps(name)} = {{ enabled = false }}" for name in servers)
+    return CodexConfig(
+        config_overrides=(*ISOLATION_OVERRIDES, f"mcp_servers={{{disabled}}}"), cwd=cwd
+    )
 
 
 class CodexAgentModel:
@@ -23,8 +43,7 @@ class CodexAgentModel:
         self._models = dict(models)
 
     async def _run(self, request: StructuredRequest, cwd: str) -> TurnResult:
-        config = CodexConfig(config_overrides=ISOLATION_OVERRIDES, cwd=cwd)
-        async with AsyncCodex(config) as codex:
+        async with AsyncCodex(isolated_config(cwd)) as codex:
             thread = await codex.thread_start(
                 approval_mode=ApprovalMode.deny_all,
                 base_instructions=request.system,

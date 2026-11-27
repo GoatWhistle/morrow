@@ -1,0 +1,13 @@
+{
+  "ask": "Ask Morrow",
+  "onRequest": "On request",
+  "add": "Add {{name}} to comparison",
+  "remove": "Remove {{name}} from comparison",
+  "reference": "Item {{id}}",
+  "nodes_one": "Up to {{count, number}} node",
+  "nodes_other": "Up to {{count, number}} nodes",
+  "users_one": "Up to {{count, number}} user",
+  "users_other": "Up to {{count, number}} users",
+  "years_one": "{{count, number}} year",
+  "years_other": "{{count, number}} years"
+}

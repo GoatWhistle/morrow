@@ -1,60 +1,83 @@
 .offer {
+  gap: var(--space-12);
+  padding: var(--space-16);
   overflow-wrap: anywhere;
+}
+
+.offer h2 {
+  text-align: start;
+  text-wrap: pretty;
+  font-size: var(--font-size-body);
+}
+
+.licenceName {
+  color: var(--text-secondary);
+  line-height: var(--line-height-body-sm);
 }
 
 .summary {
   display: grid;
-  gap: var(--space-8);
-  padding-block-end: var(--space-16);
-  border-block-end: var(--hairline) solid var(--border-subtle);
+  gap: var(--space-4);
 }
 
 .availability {
   composes: labelText from "../../../shared/styles/compose.module.css";
   display: inline-flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   color: var(--text-secondary);
 }
 
 .price {
-  color: var(--text-primary);
-  font-size: var(--font-size-heading);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: var(--font-numeric);
-  line-height: var(--line-height-heading);
+  order: -1;
+  composes: priceText from "../../../shared/styles/compose.module.css";
 }
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--term-min)), 1fr));
-  gap: var(--space-16);
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+  border-block: var(--hairline) solid var(--border-subtle);
+  font-size: var(--font-size-label);
 }
 
 .fact {
   display: grid;
-  gap: var(--space-2);
-  min-inline-size: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-8);
 }
 
 .factLabel {
-  composes: secondaryText from "../../../shared/styles/compose.module.css";
+  color: var(--text-secondary);
 }
 
 .fact dd {
+  text-align: end;
   font-weight: var(--weight-medium);
 }
 
 .source {
-  composes: secondaryText from "../../../shared/styles/compose.module.css";
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--space-8);
-  padding-block-start: var(--space-12);
-  border-block-start: var(--hairline) solid var(--border-subtle);
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
 }
 
 .link {
-  margin-inline-start: auto;
+  justify-content: center;
+  inline-size: 100%;
+  margin-block-start: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--text-accent);
+  }
 }

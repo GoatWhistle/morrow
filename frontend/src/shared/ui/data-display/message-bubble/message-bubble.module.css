@@ -1,0 +1,13 @@
+.bubble {
+  display: grid;
+  justify-self: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  max-inline-size: var(--prose-measure);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg);
+  background-color: var(--surface-sunken);
+  color: var(--text-primary);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}

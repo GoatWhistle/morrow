@@ -1,0 +1,12 @@
+.message {
+  display: grid;
+  grid-template-columns: var(--icon-lg) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-4);
+}
+
+.avatar {
+  inline-size: var(--icon-lg);
+  block-size: var(--icon-lg);
+  margin-block-start: var(--space-8);
+}

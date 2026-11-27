@@ -1,0 +1,199 @@
+.tile {
+  display: grid;
+  position: relative;
+  grid-template-areas: "art" "info" "buy";
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  min-inline-size: 0;
+  gap: var(--space-16);
+  padding: var(--space-8);
+}
+
+.tile[data-compared] {
+  border-color: var(--action-primary);
+}
+
+.tile > header {
+  grid-area: info;
+  margin-inline: var(--space-8);
+  align-self: start;
+}
+
+.tile h2 {
+  font-size: var(--font-size-subheading);
+  line-height: var(--line-height-subheading);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: pretty;
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.titleLink::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+.titleLink:focus-visible::after {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.titleLink svg {
+  display: inline-block;
+  vertical-align: baseline;
+  color: var(--text-muted);
+}
+
+.facts {
+  display: grid;
+  row-gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.factLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-8);
+  row-gap: var(--space-2);
+}
+
+.factLine > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.factLine > span:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  background: currentColor;
+  border-radius: var(--radius-pill);
+}
+
+.buy {
+  grid-area: buy;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-block: var(--space-12) var(--space-8);
+  margin-inline: var(--space-8);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.amount {
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+}
+
+.price {
+  composes: priceText from "../../shared/styles/compose.module.css";
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--line-height-heading);
+}
+
+.stock {
+  composes: labelText from "../../shared/styles/compose.module.css";
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stock::before {
+  content: "";
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--status-neutral);
+}
+
+.stock[data-available="true"]::before {
+  background-color: var(--status-success);
+}
+
+.ask {
+  --button-text: var(--text-accent);
+  --button-surface: var(--surface-sunken);
+  --button-surface-hover: var(--action-ghost-press);
+  z-index: var(--layer-raised);
+}
+
+.compare {
+  --button-padding: 0;
+  --button-surface: var(--surface-raised);
+  --button-text: var(--text-secondary);
+  z-index: var(--layer-raised);
+  position: absolute;
+  inset-block-start: var(--space-16);
+  inset-inline-end: var(--space-16);
+  inline-size: var(--target-min);
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.compare[aria-pressed="true"] {
+  --button-surface: var(--action-primary);
+  --button-text: var(--action-primary-text);
+  --button-surface-hover: var(--action-primary-hover);
+}
+
+.compareGlyph {
+  display: grid;
+  place-items: center;
+}
+
+.compareGlyph svg {
+  grid-area: 1 / 1;
+  transition: var(--transition-fade);
+}
+
+.compare[aria-pressed="false"] .compareGlyph svg:last-child,
+.compare[aria-pressed="true"] .compareGlyph svg:first-child {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .titleLink:hover {
+    color: var(--text-accent);
+  }
+}
+
+@container storefront (max-width: 29.99rem) {
+  .tile {
+    padding: var(--space-12);
+    grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "art info" "buy buy";
+    align-items: start;
+    gap: var(--space-12);
+  }
+  .tile > header {
+    align-self: center;
+    margin-inline: 0;
+  }
+  .buy {
+    margin-inline: 0;
+    padding-block: var(--space-8) 0;
+    padding-inline-end: calc(var(--target-min) + var(--space-8));
+  }
+  .compare {
+    inset-block-start: auto;
+    inset-block-end: var(--space-12);
+    inset-inline-end: var(--space-12);
+    border-radius: var(--radius-md);
+  }
+}

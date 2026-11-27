@@ -37,7 +37,25 @@
   --transition-control-press:
     background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out), scale var(--dur-press) var(--ease-out);
+  --panel-origin: center;
+  --panel-offset: translateY(var(--shift-anchor)) scale(var(--enter-scale));
   --transition-fade: opacity var(--dur-base) var(--ease-out);
+  --transition-icon: transform var(--dur-panel) var(--ease-out);
+  --transition-chat-open:
+    clip-path var(--dur-panel) var(--ease-drawer), transform var(--dur-panel) var(--ease-drawer),
+    opacity var(--dur-base) var(--ease-out);
+  --transition-chat-close:
+    clip-path var(--dur-exit) var(--ease-out), transform var(--dur-exit) var(--ease-out),
+    opacity var(--dur-exit) var(--ease-out);
+  --transition-panel:
+    transform var(--dur-panel) var(--ease-drawer), opacity var(--dur-base) var(--ease-out);
+  --transition-panel-close:
+    transform var(--dur-exit) var(--ease-out), opacity var(--dur-exit) var(--ease-out);
+  --motion-message-in: kf-rise-in var(--dur-base) var(--ease-out) backwards;
+  --motion-brand-arrive: kf-brand-arrive var(--dur-panel) var(--ease-out) backwards;
+  --motion-thread-leave: kf-thread-leave var(--dur-exit) var(--ease-out) both;
+  --motion-thread-arrive: kf-thread-arrive var(--dur-panel) var(--ease-drawer) both;
+  --motion-thinking-dot: kf-thinking-dot var(--dur-draw) var(--ease-in-out) infinite;
 
   --motion-fade-in: kf-fade-in var(--dur-base) var(--ease-out) both;
   --motion-fade-out: kf-fade-out var(--dur-exit) var(--ease-out) both;
@@ -72,6 +90,13 @@
     --blur-soft: 0px;
     --motion-spin: none;
     --motion-shimmer: none;
+    --motion-thinking-dot: none;
+    --motion-message-in: none;
+    --motion-brand-arrive: none;
+    --motion-thread-leave: none;
+    --motion-thread-arrive: none;
+    --transition-panel: none;
+    --transition-panel-close: none;
   }
 
   [data-motion="fade"] {

@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from app.domain.inference import StructuredRequest, Usage
 from app.usecase.agent_actions import (
+    NEXT_ACTION_SCHEMA,
     QUESTION_FIELDS,
     SCHEMA,
     SYSTEM,
@@ -49,15 +50,16 @@ class TurnEvidence:
 
 
 class AgentTurn:
-    def __init__(self, catalog: Catalog, model: LanguageModel) -> None:
+    def __init__(self, catalog: Catalog, model: LanguageModel, timeout_s: float = 15) -> None:
         self._catalog = catalog
         self._model = model
+        self._timeout_s = timeout_s
 
     async def run(
         self, dialogue: Dialogue, message: str, locale: Locale, evidence: TurnEvidence
     ) -> Result:
         calls: set[str] = set()
-        async with asyncio.timeout(15):
+        async with asyncio.timeout(self._timeout_s):
             for step in range(4):
                 completion = await self._model.complete(
                     StructuredRequest(
@@ -71,16 +73,22 @@ class AgentTurn:
                             },
                             ensure_ascii=False,
                         ),
-                        SCHEMA,
+                        SCHEMA if step == 0 else NEXT_ACTION_SCHEMA,
                     )
                 )
                 evidence.usages.append(completion.usage)
-                new_task = completion.output.get("new_task")
-                question_resolved = completion.output.get("question_resolved")
-                updates = completion.output.get("requirement_updates")
                 if step == 0:
-                    apply_update(dialogue, new_task, question_resolved, updates)
-                elif new_task is not False or question_resolved is not False or updates != []:
+                    apply_update(
+                        dialogue,
+                        completion.output.get("new_task"),
+                        completion.output.get("question_resolved"),
+                        completion.output.get("requirement_updates"),
+                    )
+                elif (
+                    completion.output.get("new_task", False) is not False
+                    or completion.output.get("question_resolved", False) is not False
+                    or completion.output.get("requirement_updates", []) != []
+                ):
                     raise ValueError("Dialogue update after first action")
                 action = completion.output.get("action")
                 if not isinstance(action, dict):

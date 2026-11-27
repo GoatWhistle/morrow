@@ -30,6 +30,27 @@ docker compose run --rm catalog python -m app.catalog_import /catalog/Mindbox.ym
 
 Для консультаций нужна модель. Для подключения Responses задайте в `.env` `LANGUAGE_MODEL=responses`, `RESPONSES_BASE_URL` с префиксом API и `RESPONSES_MODEL`. Добавьте `RESPONSES_API_KEY`, если шлюз требует аутентификацию. Для стандартного URL OpenAI ключ обязателен. Compose передаёт настройки бэкенду. При недоступности модели чат показывает ошибку с повтором запроса.
 
+### Чат через локальный Codex на Windows
+
+При входе в Codex через ChatGPT можно запустить API под тем же пользователем Windows. Docker Desktop обслуживает витрину и каталог. Браузер обращается к API через витрину. Для этого режима нужны `uv`, Docker Desktop и активный вход в Codex, который можно проверить командой `codex.cmd login status`.
+
+Добавьте в корневой `.env` две строки для выбора конфигурации Compose. Порты витрины и API берутся из `FRONTEND_PORT` и `BACKEND_PORT`. PostgreSQL доступен на loopback-порту `15432`, его можно изменить через `HOST_DB_PORT`.
+
+```dotenv
+COMPOSE_PATH_SEPARATOR=|
+COMPOSE_FILE=docker-compose.yml|compose.host-codex.yaml
+```
+
+На собранном стенде выполните из корня проекта в PowerShell:
+
+```powershell
+docker compose --profile container-api stop backend
+docker compose up -d
+uv run --frozen --project backend python backend/scripts/serve_local_codex.py
+```
+
+Последняя команда запускает API на время работы процесса. После перезагрузки запустите Docker Desktop и повторите последние две команды. Чтобы вернуться к контейнерному API, остановите локальный процесс, удалите две строки выбора конфигурации из `.env` и выполните `docker compose up -d`. Для Codex внутри самого контейнера требуются образ с `LLM=true`, `LANGUAGE_MODEL=codex` и вход в Codex в среде контейнера.
+
 ## Проверки
 
 ```bash

@@ -1,4 +1,13 @@
 .page {
+  overflow-x: clip;
   display: grid;
-  gap: var(--space-section);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-block-size: 100dvh;
+}
+
+@media (min-width: 68.75rem) {
+  .page:has([data-chat-rail]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }

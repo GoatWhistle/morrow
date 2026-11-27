@@ -15,7 +15,8 @@ SYSTEM = (
     "and family_key. Set family_key only when it is already known at the start of the turn, and clear "
     "a stale family_key when the requested product changes. Keep confirmed exclusions and other "
     "conditions in other_constraints when there is no matching catalog field. "
-    "On later actions leave new_task and question_resolved false and requirement_updates empty. "
+    "When tool_results is populated, the dialogue already includes the customer's updates. "
+    "Return only the next action using the tool results. "
     "Use search_catalog with a concise product name, exact SKU or URL, or with a catalog "
     "category such as mail_server or endpoint_security when the customer describes a need. "
     "For category browsing set query to null. Inspect the variants and near matches. "
@@ -68,7 +69,7 @@ SCHEMA = object_schema(
             "type": "array",
             "items": object_schema(
                 {
-                    "field": {"enum": list(REQUIREMENT_FIELDS)},
+                    "field": {"type": "string", "enum": list(REQUIREMENT_FIELDS)},
                     "value": {"type": ["string", "integer", "null"]},
                 }
             ),
@@ -77,19 +78,23 @@ SCHEMA = object_schema(
             "anyOf": [
                 object_schema(
                     {
-                        "type": {"const": "tool"},
-                        "name": {"const": "search_catalog"},
+                        "type": {"type": "string", "const": "tool"},
+                        "name": {"type": "string", "const": "search_catalog"},
                         "query": NULLABLE,
                         "category": NULLABLE,
                     }
                 ),
                 object_schema(
-                    {"type": {"const": "tool"}, "name": {"const": "get_offer"}, "offer_id": STRING}
+                    {
+                        "type": {"type": "string", "const": "tool"},
+                        "name": {"type": "string", "const": "get_offer"},
+                        "offer_id": STRING,
+                    }
                 ),
                 object_schema(
                     {
-                        "type": {"const": "tool"},
-                        "name": {"const": "search_knowledge"},
+                        "type": {"type": "string", "const": "tool"},
+                        "name": {"type": "string", "const": "search_knowledge"},
                         "query": STRING,
                         "family_key": STRING,
                         "edition": NULLABLE,
@@ -97,22 +102,31 @@ SCHEMA = object_schema(
                 ),
                 object_schema(
                     {
-                        "type": {"const": "ask_question"},
-                        "field": {"enum": list(QUESTION_FIELDS)},
+                        "type": {"type": "string", "const": "ask_question"},
+                        "field": {"type": "string", "enum": list(QUESTION_FIELDS)},
                         "question": STRING,
                         "options": STRINGS,
                     }
                 ),
                 object_schema(
-                    {"type": {"const": "recommend"}, "offer_id": STRING, "reason_fact_ids": STRINGS}
+                    {
+                        "type": {"type": "string", "const": "recommend"},
+                        "offer_id": STRING,
+                        "reason_fact_ids": STRINGS,
+                    }
                 ),
-                object_schema({"type": {"const": "answer"}, "evidence_ids": STRINGS}),
-                object_schema({"type": {"const": "reply"}, "message": STRING}),
-                object_schema({"type": {"const": "no_match"}, "message": STRING}),
+                object_schema(
+                    {"type": {"type": "string", "const": "answer"}, "evidence_ids": STRINGS}
+                ),
+                object_schema({"type": {"type": "string", "const": "reply"}, "message": STRING}),
+                object_schema({"type": {"type": "string", "const": "no_match"}, "message": STRING}),
             ]
         },
     }
 )
+
+
+NEXT_ACTION_SCHEMA = object_schema({"action": SCHEMA["properties"]["action"]})
 
 
 def apply_update(

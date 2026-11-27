@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, StringConstraints
 
+from app.controller.catalog.offer import OfferResponse
 from app.controller.errors import ErrorResponse
 from app.domain.errors import ConsultationUnavailable
 from app.usecase.consultation import Consultation
@@ -25,23 +26,6 @@ class SourceResponse(BaseModel):
 class ClaimResponse(BaseModel):
     text: str
     sources: list[SourceResponse]
-
-
-class OfferResponse(BaseModel):
-    offer_id: str
-    name: str
-    family: str
-    edition: str | None
-    quantity: int | None
-    quantity_unit: str | None
-    term_months: int | None
-    purchase_type: str | None
-    platform: str | None
-    price_rub: str | None
-    available: bool
-    url: str
-    snapshot_at: str
-    vendor_code: str | None
 
 
 class QuestionResponse(BaseModel):

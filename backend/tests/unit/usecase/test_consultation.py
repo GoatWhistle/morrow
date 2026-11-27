@@ -53,9 +53,11 @@ class ReferenceModel:
     def __init__(self, *outputs: dict[str, object]) -> None:
         self._outputs = iter(outputs)
         self.prompts: list[dict[str, object]] = []
+        self.required_fields: list[list[str]] = []
 
     async def complete(self, request: StructuredRequest) -> Completion:
         self.prompts.append(json.loads(request.prompt))
+        self.required_fields.append(request.schema["required"])
         return Completion(next(self._outputs), Usage("test"))
 
 
@@ -155,12 +157,14 @@ async def test_independent_request_clears_previous_constraints_before_calling_ca
             new_task=True,
             product="Microsoft 365",
         ),
-        output({"type": "no_match", "message": "Уточните редакцию Microsoft 365."}),
+        {"action": {"type": "no_match", "message": "Уточните редакцию Microsoft 365."}},
     )
     result = await AgentTurn(catalog, model).run(
         dialogue, "А теперь офисный пакет от Microsoft.", "ru", TurnEvidence()
     )
     assert catalog.searches == [("Microsoft 365", {"product": "Microsoft 365"}, None)]
+    assert "requirement_updates" in model.required_fields[0]
+    assert model.required_fields[1] == ["action"]
     assert dialogue.category is None
     assert dialogue.selected_offer_id is None
     assert dialogue.pending_options == []

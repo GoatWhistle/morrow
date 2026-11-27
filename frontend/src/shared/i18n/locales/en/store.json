@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "home": "Softline Store home",
+    "city": "Moscow",
+    "phone": "8 (800) 200-08-60",
+    "mail": "sales.r@softline.com"
+  },
+  "nav": {
+    "home": "Back to home",
+    "catalog": "Catalogue",
+    "info": "Store information",
+    "business": "For business",
+    "delivery": "Payment and delivery",
+    "contacts": "Contacts",
+    "account": "Customer services",
+    "login": "Sign in",
+    "cart": "Basket",
+    "sections": "Shop departments",
+    "more": "Departments"
+  },
+  "topics": {
+    "offers": "Deals",
+    "vendors": "Publishers",
+    "office": "Office software",
+    "protection": "Information security",
+    "computers": "Computers",
+    "blog": "Blog"
+  },
+  "search": {
+    "label": "Search catalogue",
+    "placeholder": "Product name or SKU",
+    "submit": "Search",
+    "clear": "Clear search",
+    "for": "Results for “{{query}}”",
+    "erase": "Clear search field"
+  },
+  "shelf": {
+    "title": "Software and licences",
+    "all": "View selection",
+    "results": "Search results",
+    "empty": "No offers found",
+    "hint": "Try a product name, publisher or exact SKU.",
+    "error": "Couldn’t load the catalogue",
+    "loading": "Loading offers"
+  },
+  "offer": {
+    "ask": "Ask Morrow",
+    "available": "Available",
+    "unavailable": "Unavailable"
+  },
+  "campaign": {
+    "title": "Softline Store promotions",
+    "workspace": "VK WorkSpace for teams",
+    "desktop": "Virtual desktop with ChatGPT Plus",
+    "astra": "Astra Linux for teams of up to 500",
+    "backup": "3-2-1 backup for business",
+    "explore": "View offer",
+    "previous": "Previous promotion",
+    "next": "Next promotion",
+    "open": "View offer for {{title}}",
+    "position": "{{index}} / {{total}}",
+    "summary": {
+      "workspace": "Email, messaging, video calls and documents in one workspace.",
+      "desktop": "Work with files and AI tools in one virtual workspace.",
+      "astra": "An operating system for employee workstations.",
+      "backup": "Three copies of your data across two storage types, with one copy off site."
+    }
+  }
+}

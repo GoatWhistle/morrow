@@ -1,0 +1,58 @@
+.search {
+  grid-area: search;
+  min-inline-size: 0;
+}
+.form {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-sunken);
+  box-shadow: var(--shadow-ring);
+}
+.form:focus-within {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: 0;
+}
+.glass {
+  display: grid;
+  place-items: center;
+  padding-inline-start: var(--space-12);
+  color: var(--text-secondary);
+}
+.input {
+  composes: inlineInput from "../../shared/styles/compose.module.css";
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-8);
+  color: inherit;
+}
+.search input:focus-visible {
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--text-muted);
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.clear {
+  --button-padding: 0;
+  inline-size: var(--target-min);
+}
+.submit {
+  --button-padding: var(--space-12);
+  color: var(--text-accent);
+  position: relative;
+}
+.submit::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: var(--space-12);
+  border-inline-start: var(--hairline) solid var(--border-strong);
+}
+@container storefront (max-width: 47.99rem) {
+  .search input {
+    font-size: var(--font-size-body);
+  }
+}
