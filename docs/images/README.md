@@ -1,15 +1,34 @@
-# Product screenshots
+# Morrow на экране
 
-Capture README and documentation images from a running product with demo data.
+Кадры сняты в Chromium 27 ноября 2026 года на работающей витрине с PostgreSQL и подключённым Codex. Вопрос о лицензии введён специально для демонстрации. В карточках видны публичные данные каталога.
 
-| Convention | Purpose |
-| --- | --- |
-| Consistent window width (typically 1440 CSS px), 2× scale | Keeps type and spacing comparable |
-| Content-based names such as `hero.png` or `step-3-decision.png` | Makes an image identifiable from a reference |
-| PNG, compress images above 1 MB while preserving legibility | Keeps the repository and README quick to load |
-| A `<sub>` caption naming the data and visible outcome | Explains what the run demonstrates |
-| Synthetic or cleared data | Screenshots ship with the public repository |
+## Ответ о цене MDaemon
 
-Keep internal viewport matrices and Playwright traces with the engineering audit.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="morrow-live-store.dark.png">
+    <img src="morrow-live-store.png" alt="Справа от каталога Morrow показывает цену и источник для лицензии MDaemon." width="880">
+  </picture>
+  <br>
+  <sub>Позиция 19579 — 50 пользователей, 12 месяцев, 101 143 ₽ на дату среза. Светлый и тёмный кадры показывают один и тот же ответ. Окно 1440 × 900, масштаб записи 2×.</sub>
+</p>
 
-[Documentation index](../README.md) · [Project README](../../README.md)
+## Новая лицензия и продление
+
+<p>
+  <img src="morrow-compare.png" alt="Сравнение позиций 19579 и 19590. При одинаковом сроке и числе пользователей различаются тип покупки и цена." width="880">
+  <br>
+  <sub>Обе позиции MDaemon добавлены из результатов поиска. В проверенном срезе новая лицензия стоит 101 143 ₽, продление — 50 571 ₽. Окно 1440 × 900, масштаб записи 2×.</sub>
+</p>
+
+## Тот же диалог на телефоне
+
+<p>
+  <img src="morrow-mobile-chat.png" alt="Полноэкранный чат Morrow на телефоне с ответом о цене, источником и карточкой лицензии." width="300">
+  <br>
+  <sub>После перехода на ширину 375 px покупатель снова открывает чат. Ответ и карточка сохранились. Окно 375 × 812, масштаб записи 2×.</sub>
+</p>
+
+Чтобы обновить кадры, пройдите [маршрут для жюри](../for-jury.md) на запущенном экземпляре, дождитесь ответа и сверьте цену с каталогом. Снимайте область страницы без интерфейса браузера. Для главного кадра используйте один диалог в двух темах. Обновляйте дату и суммы в подписях вместе с изображениями.
+
+<sub>[Документация](../README.md) · [README проекта](../../README.md)</sub>
