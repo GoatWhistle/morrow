@@ -32,7 +32,8 @@ const PALETTE_TOKENS: Readonly<Record<keyof ThemePalette, string>> = {
 }
 
 export function readMark(repoRoot: string): Mark {
-  const symbol = join(repoRoot, "docs", "brand", "symbol.svg")
+  const original = join(repoRoot, "frontend", "public", "brand", "symbol.svg")
+  const symbol = existsSync(original) ? original : join(repoRoot, "docs", "brand", "symbol.svg")
   const shell = join(repoRoot, "presentation", "src", "shell.html")
   const svg = existsSync(symbol)
     ? readFileSync(symbol, "utf8")
@@ -59,7 +60,7 @@ export function readPalette(frontendRoot: string): BrandPalette {
 }
 
 function markStyle(colors: ThemePalette): string {
-  return `.mark-base{fill:${colors.base}}.mark-accent{fill:${colors.accent}}`
+  return `.mark-base{fill:${colors.base}}.mark-accent,.fold:not(.third){fill:${colors.accent}}`
 }
 
 export function faviconSvg(mark: Mark, palette: BrandPalette): string {

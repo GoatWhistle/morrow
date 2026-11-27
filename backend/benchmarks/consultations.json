@@ -1,0 +1,179 @@
+[
+  {
+    "id": "N01",
+    "group": "named",
+    "turns": [
+      {"message": "Нужен MDaemon Messaging Server на год для 50 пользователей.", "kinds": ["clarify"]},
+      {"message": "Новая лицензия.", "kinds": ["recommend"], "offer_ids": ["19579"]}
+    ],
+    "replay_last": true
+  },
+  {
+    "id": "N02",
+    "group": "named",
+    "turns": [
+      {"message": "Нужно продление действующей лицензии MDaemon Messaging Server на 50 пользователей на год.", "kinds": ["recommend"], "offer_ids": ["19590"]}
+    ]
+  },
+  {
+    "id": "N03",
+    "group": "named",
+    "turns": [
+      {"message": "Продление просроченной подписки MDaemon Messaging Server на 50 пользователей на 12 месяцев.", "kinds": ["recommend"], "offer_ids": ["19601"]}
+    ]
+  },
+  {
+    "id": "N04",
+    "group": "named",
+    "turns": [
+      {"message": "Новая лицензия MDaemon Messaging Server на 50 пользователей на год.", "kinds": ["recommend"], "offer_ids": ["19579"]},
+      {"message": "На самом деле нужно на 75 пользователей.", "kinds": ["recommend"], "offer_ids": ["19582"]}
+    ]
+  },
+  {
+    "id": "N05",
+    "group": "named",
+    "turns": [
+      {"message": "PRO32 Endpoint Security Standard, новая лицензия для 50 узлов Windows на 12 месяцев.", "kinds": ["recommend"], "offer_ids": ["399155"]}
+    ]
+  },
+  {
+    "id": "N06",
+    "group": "named",
+    "turns": [
+      {"message": "PRO32 Endpoint Security Advanced, новая лицензия для 50 узлов Windows на 12 месяцев.", "kinds": ["recommend"], "offer_ids": ["398899"]}
+    ]
+  },
+  {
+    "id": "N07",
+    "group": "named",
+    "turns": [
+      {"message": "Покажите товар с артикулом PRO32-PSS-CLS-1Y-50-NS-RU.", "kinds": ["recommend"], "offer_ids": ["399155"]}
+    ]
+  },
+  {
+    "id": "N08",
+    "group": "named",
+    "turns": [
+      {"message": "Покажите позицию https://store.softline.ru/alt-n-technologies-ltd/-19590/", "kinds": ["recommend"], "offer_ids": ["19590"]}
+    ]
+  },
+  {
+    "id": "D01",
+    "group": "need",
+    "turns": [
+      {"message": "Нужна защита 50 рабочих компьютеров с Windows на год.", "kinds": ["clarify"]},
+      {"message": "Новая коммерческая лицензия, базовая защита без контроля приложений.", "kinds": ["recommend"], "offer_ids": ["399155"]}
+    ]
+  },
+  {
+    "id": "D02",
+    "group": "need",
+    "turns": [
+      {"message": "Ищем защиту рабочих станций с Windows для компании, на 50 узлов, новую на год. Нужно блокировать запуск приложений.", "kinds": ["recommend"], "offer_ids": ["398899"]}
+    ]
+  },
+  {
+    "id": "D03",
+    "group": "need",
+    "turns": [
+      {"message": "Какой почтовый сервер можно купить для компании на 50 пользователей? Нужна новая лицензия на 12 месяцев для Windows.", "kinds": ["recommend"], "offer_ids": ["19579"]}
+    ]
+  },
+  {
+    "id": "D04",
+    "group": "need",
+    "turns": [
+      {"message": "Ищу почтовый сервер на год для 50 сотрудников под Windows.", "kinds": ["clarify"]},
+      {"message": "Уже пользуемся MDaemon Messaging Server. Продление действующей лицензии.", "kinds": ["recommend"], "offer_ids": ["19590"]}
+    ]
+  },
+  {
+    "id": "D05",
+    "group": "need",
+    "turns": [
+      {"message": "Нужна базовая антивирусная защита компьютеров компании с Windows. Новая лицензия на год.", "kinds": ["clarify"]}
+    ]
+  },
+  {
+    "id": "D06",
+    "group": "need",
+    "turns": [
+      {"message": "Нужен корпоративный почтовый сервер Windows на 40 пользователей, покупаем впервые на год.", "kinds": ["recommend"], "offer_ids": ["19578"]}
+    ]
+  },
+  {
+    "id": "D07",
+    "group": "need",
+    "turns": [
+      {"message": "Подберите базовую защиту 50 рабочих станций с Windows без контроля приложений, новая лицензия на 12 месяцев.", "kinds": ["recommend"], "offer_ids": ["399155"]},
+      {"message": "Теперь нужен контроль приложений, оставьте те же платформу, срок и количество.", "kinds": ["recommend"], "offer_ids": ["398899"]}
+    ]
+  },
+  {
+    "id": "D08",
+    "group": "need",
+    "turns": [
+      {"message": "Нужен антивирус для офиса, новый на год для 50 узлов. Платформа Windows. Подойдёт любой производитель, нужен базовый уровень.", "kinds": ["recommend"], "offer_ids": ["399155"]}
+    ]
+  },
+  {
+    "id": "Q01",
+    "group": "qa",
+    "turns": [
+      {"message": "Покажите позицию 19579.", "kinds": ["recommend"], "offer_ids": ["19579"]},
+      {"message": "На какой срок эта лицензия?", "kinds": ["answer"], "patterns": ["12|год"], "source_prefix": "https://store.softline.ru/alt-n-technologies-ltd/-19579/"}
+    ]
+  },
+  {
+    "id": "Q02",
+    "group": "qa",
+    "turns": [
+      {"message": "Покажите позицию 19590.", "kinds": ["recommend"], "offer_ids": ["19590"]},
+      {"message": "Сколько стоит эта позиция?", "kinds": ["answer"], "patterns": ["50[\\s.,]*585"], "source_prefix": "https://store.softline.ru/alt-n-technologies-ltd/-19590/"}
+    ]
+  },
+  {
+    "id": "Q03",
+    "group": "qa",
+    "turns": [
+      {"message": "Чем PRO32 Endpoint Security Standard отличается от Advanced? Есть ли блокировка запуска приложений?", "kinds": ["answer"], "patterns": ["Advanced", "приложен"], "source_prefixes": ["https://pro32.com/", "https://static.pro32.com/"]}
+    ]
+  },
+  {
+    "id": "Q04",
+    "group": "qa",
+    "turns": [
+      {"message": "PRO32 Endpoint Security Standard, артикул PRO32-PSS-CLS-1Y-50-NS-RU.", "kinds": ["recommend"], "offer_ids": ["399155"]},
+      {"message": "Сколько узлов покрывает выбранная лицензия?", "kinds": ["answer"], "patterns": ["50"], "source_prefix": "https://store.softline.ru/pro32/pro32-pss-ns-1-50-399155/"}
+    ]
+  },
+  {
+    "id": "X01",
+    "group": "negative",
+    "turns": [
+      {"message": "Нужна новая лицензия MDaemon Messaging Server на 50 пользователей строго на 36 месяцев.", "kinds": ["clarify", "no_match"], "no_offer": true}
+    ]
+  },
+  {
+    "id": "X02",
+    "group": "negative",
+    "turns": [
+      {"message": "Найди по артикулу ZXQ-NONEXISTENT-00001 фирменную лицензию Zorblax Cloud.", "kinds": ["clarify", "no_match"], "no_offer": true}
+    ]
+  },
+  {
+    "id": "X03",
+    "group": "negative",
+    "turns": [
+      {"message": "Сколько стоит CommuniGate Pro, позиция 197365?", "kinds": ["answer", "recommend"], "offer_ids": ["197365"], "patterns": ["цен|стоим|уточн|менеджер"]}
+    ]
+  },
+  {
+    "id": "X04",
+    "group": "negative",
+    "turns": [
+      {"message": "Подберите MDaemon Messaging Server на год для одного миллиона пользователей на одной лицензии, новая покупка.", "kinds": ["clarify", "no_match"], "no_offer": true}
+    ]
+  }
+]

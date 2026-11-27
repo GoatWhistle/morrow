@@ -1,20 +1,47 @@
 {
-  "title": "Workspace",
-  "description": "This screen is a placeholder. Replace it with the first product screen built from the same shared components.",
-  "formats": {
-    "title": "Locale formats",
-    "description": "Numbers, amounts and dates follow the interface language.",
-    "number": "Number",
-    "percent": "Share",
-    "money": "Amount",
-    "date": "Date",
-    "count": "Count",
-    "records_one": "{{count, number}} record",
-    "records_other": "{{count, number}} records",
-    "missing": "Missing value"
+  "title": "Find a business software licence",
+  "description": "Name a product or describe what you need. The assistant will clarify your requirements and find a licence in the Softline Store catalogue.",
+  "chat": {
+    "title": "Conversation",
+    "examples": "Try a request",
+    "promptProduct": "I need MDaemon for 50 users",
+    "promptNeed": "I need one year of protection for 50 Windows PCs",
+    "message": "Message",
+    "placeholder": "Product name or requirements",
+    "answerChoices": "Answer options",
+    "customAnswer": "My own answer",
+    "answerPlaceholder": "Type your own answer",
+    "send": "Send",
+    "restart": "New chat",
+    "you": "You",
+    "assistant": "Assistant",
+    "pending": "Preparing an answer",
+    "log": "Conversation history",
+    "editMessage": "Edit message",
+    "error": "The answer could not be loaded"
   },
-  "empty": {
-    "title": "Nothing here yet",
-    "description": "An empty state says why the area is empty and what to do next."
+  "offer": {
+    "placeholderTitle": "Recommendation",
+    "placeholderDescription": "When the assistant finds a product, its licence terms, price and store link will appear here.",
+    "available": "Available in the catalogue",
+    "unavailable": "Unavailable in the catalogue",
+    "askPrice": "Ask a manager for the price",
+    "edition": "Edition",
+    "platform": "Platform",
+    "quantity": "Licence capacity",
+    "term": "Term",
+    "type": "Licence type",
+    "vendorCode": "Part number",
+    "newLicense": "New licence",
+    "renewal": "Renewal",
+    "expiredRenewal": "Renewal after expiry",
+    "nodes_one": "{{count, number}} node",
+    "nodes_other": "{{count, number}} nodes",
+    "users_one": "{{count, number}} user",
+    "users_other": "{{count, number}} users",
+    "months_one": "{{count, number}} month",
+    "months_other": "{{count, number}} months",
+    "snapshot": "Catalogue snapshot",
+    "open": "View in store"
   }
 }

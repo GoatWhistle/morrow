@@ -1,10 +1,10 @@
 {
   "app": {
-    "name": "Product",
-    "tagline": "Product interface skeleton"
+    "name": "Morrow",
+    "tagline": "Licence assistant"
   },
   "meta": {
-    "description": "Product interface skeleton: shell, themes, languages and shared states."
+    "description": "Find business software licences using the Softline Store catalogue."
   },
   "shell": {
     "skip": "Skip to content"

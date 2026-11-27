@@ -37,3 +37,9 @@
   --prose-measure: 70ch;
   --field-max-width: 480px;
 }
+
+@media (pointer: coarse) {
+  :root {
+    --control-height-compact: var(--target-min);
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pro32-edition-comparison",
+    "family_key": "pro32-endpoint",
+    "edition": null,
+    "title": "PRO32 Endpoint Security: сравнение редакций",
+    "text": "Standard и Advanced защищают рабочие станции и файловые серверы. В Advanced дополнительно доступны управление приложениями, контроль USB-устройств и веб-фильтрация.",
+    "url": "https://pro32.com/ru/business/pro32-antivirus/endpoint-security/",
+    "search_terms": "standard advanced сравнение отличие различия контроль приложений блокировка запуск USB веб фильтр сайт editions difference application control device web filtering"
+  },
+  {
+    "id": "pro32-app-control",
+    "family_key": "pro32-endpoint",
+    "edition": "advanced",
+    "title": "PRO32 Endpoint Security: управление приложениями",
+    "text": "В Advanced администратор может блокировать запуск выбранного приложения и ограничивать его сетевой доступ.",
+    "url": "https://static.pro32.com/docs/PRO32_ENDPOINT%20SECURITY_ADMIN_MANUAL.pdf",
+    "search_terms": "advanced контроль приложений запрет запуска ограничить запуск программ блокировка софта application control block programs launch"
+  },
+  {
+    "id": "mdaemon-overview",
+    "family_key": "mdaemon",
+    "edition": null,
+    "title": "MDaemon Email Server: обзор функций",
+    "text": "MDaemon Email Server поддерживает SMTP, POP3 и IMAP4. Включает браузерный почтовый клиент Webmail.",
+    "url": "https://help.mdaemon.com/mdaemon/en/",
+    "search_terms": "mdaemon почтовый сервер webmail веб почта браузер smtp pop3 imap mail server browser email protocol"
+  },
+  {
+    "id": "mdaemon-activesync",
+    "family_key": "mdaemon",
+    "edition": null,
+    "title": "MDaemon Email Server: ActiveSync",
+    "text": "Для синхронизации почты, календаря, контактов и задач с устройствами через ActiveSync нужна отдельная лицензия ActiveSync for MDaemon.",
+    "url": "https://help.mdaemon.com/MDaemon/en/activesync--server.html",
+    "search_terms": "activesync exchange мобильный телефон синхронизация календарь контакты задачи отдельная лицензия mobile synchronization calendar"
+  }
+]

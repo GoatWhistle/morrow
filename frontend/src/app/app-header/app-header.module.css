@@ -33,3 +33,10 @@
     padding-inline: var(--space-page-wide);
   }
 }
+
+@media (max-width: 30rem) {
+  .brand img {
+    inline-size: calc(var(--space-64) + var(--space-40));
+    block-size: auto;
+  }
+}

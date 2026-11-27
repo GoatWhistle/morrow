@@ -1,12 +1,17 @@
 import {
+  ArrowUpRight,
   CircleCheck,
   House,
   Inbox,
   LoaderCircle,
   type LucideProps,
+  MessageSquare,
   Moon,
+  Package,
+  Plus,
   RefreshCw,
   RotateCcw,
+  Send,
   Sun,
   TriangleAlert,
 } from "lucide-react"
@@ -14,6 +19,11 @@ import type { ComponentType } from "react"
 
 export const ICONS = {
   alert: TriangleAlert,
+  chat: MessageSquare,
+  external: ArrowUpRight,
+  product: Package,
+  send: Send,
+  "new-chat": Plus,
   success: CircleCheck,
   empty: Inbox,
   home: House,

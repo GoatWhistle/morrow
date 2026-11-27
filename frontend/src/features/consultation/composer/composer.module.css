@@ -1,0 +1,49 @@
+.form {
+  display: grid;
+  gap: var(--space-8);
+  padding-block-start: var(--space-16);
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.label {
+  composes: labelText from "../../../shared/styles/compose.module.css";
+  font-weight: var(--weight-medium);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border: var(--hairline) solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.field:focus-within {
+  border-color: var(--focus-ring);
+}
+
+.icon {
+  color: var(--text-secondary);
+}
+
+.input {
+  min-inline-size: 0;
+  min-block-size: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
