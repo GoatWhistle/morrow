@@ -10,7 +10,7 @@ from psycopg.conninfo import make_conninfo
 
 def main() -> None:
     root = Path(__file__).resolve().parents[2]
-    compose = ["docker", "compose", "-f", "docker-compose.yml", "-f", "compose.host-codex.yaml"]
+    compose = ["docker", "compose", "-f", "docker-compose.yml", "-f", "compose.host-api.yaml"]
     output = subprocess.check_output(
         [*compose, "--profile", "container-api", "config", "--format", "json"], cwd=root
     )
@@ -21,7 +21,6 @@ def main() -> None:
     os.environ["DATABASE_URL"] = make_conninfo(
         services["backend"]["environment"]["DATABASE_URL"], host="127.0.0.1", port=db_port
     )
-    os.environ["LANGUAGE_MODEL"] = "codex"
     uvicorn.run(
         "app.main:create_app",
         factory=True,

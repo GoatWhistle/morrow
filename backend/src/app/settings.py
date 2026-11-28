@@ -5,6 +5,8 @@ from enum import StrEnum
 from app.adapter.decision.system_one import TYPESAFE_URL
 
 OPENAI_RESPONSES_URL = "https://api.openai.com/v1"
+DEEPSEEK_URL = "https://api.deepseek.com"
+DEEPSEEK_MODEL = "deepseek-flash"
 
 
 class DecisionProvider(StrEnum):
@@ -15,7 +17,7 @@ class DecisionProvider(StrEnum):
 class LanguageProvider(StrEnum):
     NONE = "none"
     CLAUDE = "claude"
-    CODEX = "codex"
+    DEEPSEEK = "deepseek"
     RESPONSES = "responses"
 
 
@@ -29,8 +31,11 @@ class Settings:
     decision_url: str = TYPESAFE_URL
     decision_api_key: str | None = None
     decision_timeout_s: float = 10.0
-    language_provider: LanguageProvider = LanguageProvider.NONE
+    language_provider: LanguageProvider = LanguageProvider.DEEPSEEK
     database_url: str | None = None
+    deepseek_base_url: str = DEEPSEEK_URL
+    deepseek_model: str = DEEPSEEK_MODEL
+    deepseek_api_key: str | None = None
     responses_base_url: str = OPENAI_RESPONSES_URL
     responses_api_key: str | None = None
     responses_model: str | None = None
@@ -47,8 +52,13 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         decision_url=env.get("DECISION_MODEL_URL") or TYPESAFE_URL,
         decision_api_key=env.get("DECISION_MODEL_API_KEY") or None,
         decision_timeout_s=_positive(env, "DECISION_MODEL_TIMEOUT_S", 10.0),
-        language_provider=_choice(env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.NONE),
+        language_provider=_choice(
+            env, "LANGUAGE_MODEL", LanguageProvider, LanguageProvider.DEEPSEEK
+        ),
         database_url=env.get("DATABASE_URL") or None,
+        deepseek_base_url=env.get("DEEPSEEK_BASE_URL") or DEEPSEEK_URL,
+        deepseek_model=env.get("DEEPSEEK_MODEL") or DEEPSEEK_MODEL,
+        deepseek_api_key=env.get("DEEPSEEK_API_KEY") or None,
         responses_base_url=env.get("RESPONSES_BASE_URL") or OPENAI_RESPONSES_URL,
         responses_api_key=env.get("RESPONSES_API_KEY") or None,
         responses_model=env.get("RESPONSES_MODEL") or None,

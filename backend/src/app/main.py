@@ -11,6 +11,7 @@ from fastapi import FastAPI
 
 from app.adapter.decision.lexical import LexicalDecisionModel
 from app.adapter.decision.system_one import SystemOneModel
+from app.adapter.llm.deepseek import DeepSeekModel
 from app.adapter.llm.pydantic_consultation import PydanticConsultationAgent
 from app.adapter.llm.responses import ResponsesModel
 from app.adapter.log.stdlib import StdlibLogger
@@ -88,12 +89,12 @@ def build_language_model(settings: Settings) -> LanguageModel | ResponsesModel |
             except ModuleNotFoundError as exc:
                 raise _missing_llm_group(settings, exc) from exc
             return ClaudeAgentModel()
-        case LanguageProvider.CODEX:
-            try:
-                from app.adapter.llm.codex_agent import CodexAgentModel
-            except ModuleNotFoundError as exc:
-                raise _missing_llm_group(settings, exc) from exc
-            return CodexAgentModel()
+        case LanguageProvider.DEEPSEEK:
+            if not settings.deepseek_api_key:
+                return None
+            return DeepSeekModel(
+                settings.deepseek_base_url, settings.deepseek_api_key, settings.deepseek_model
+            )
 
 
 def _missing_llm_group(settings: Settings, exc: ModuleNotFoundError) -> ConfigError:
@@ -107,7 +108,6 @@ async def build_catalog_services(
     database_url: str,
     model: LanguageModel | ResponsesModel | None,
     logger: Logger,
-    timeout_s: float,
     manager_access_key: str | None,
     manager_demo_access: bool = False,
 ) -> tuple[
@@ -137,7 +137,7 @@ async def build_catalog_services(
     if isinstance(model, ResponsesModel):
         agent = PydanticConsultationAgent(catalog, model, handoff=handoff)
     elif model is not None:
-        agent = AgentTurn(catalog, model, timeout_s, handoff=handoff)
+        agent = AgentTurn(catalog, model, handoff=handoff)
     consultation = Consultation(PostgresDialogues(pool), agent, logger, customers=customers)
     return (
         consultation,
@@ -177,7 +177,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     config.database_url,
                     language,
                     logger,
-                    90 if config.language_provider == LanguageProvider.CODEX else 15,
                     config.manager_access_key,
                     config.manager_demo_access,
                 )
@@ -187,7 +186,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             yield
         finally:
             await decision.aclose()
-            if isinstance(language, ResponsesModel):
+            if isinstance(language, (DeepSeekModel, ResponsesModel)):
                 await language.aclose()
             if pool is not None:
                 await pool.close()

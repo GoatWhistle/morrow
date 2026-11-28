@@ -4,10 +4,11 @@ from app.adapter.decision.system_one import TYPESAFE_URL
 from app.settings import ConfigError, DecisionProvider, LanguageProvider, Settings, load_settings
 
 
-def test_empty_environment_selects_offline_providers() -> None:
+def test_empty_environment_defaults_to_deepseek_without_credentials() -> None:
     assert load_settings({}) == Settings()
     assert Settings().decision_provider is DecisionProvider.LEXICAL
-    assert Settings().language_provider is LanguageProvider.NONE
+    assert Settings().language_provider is LanguageProvider.DEEPSEEK
+    assert Settings().deepseek_api_key is None
 
 
 def test_environment_selects_paid_providers() -> None:
@@ -17,7 +18,9 @@ def test_environment_selects_paid_providers() -> None:
             "DECISION_MODEL_URL": "http://laya:8000",
             "DECISION_MODEL_API_KEY": "secret",
             "DECISION_MODEL_TIMEOUT_S": "2.5",
-            "LANGUAGE_MODEL": "codex",
+            "DEEPSEEK_BASE_URL": "https://gateway.example/v1",
+            "DEEPSEEK_API_KEY": "token",
+            "DEEPSEEK_MODEL": "deployment-id",
         }
     )
 
@@ -26,7 +29,10 @@ def test_environment_selects_paid_providers() -> None:
         decision_url="http://laya:8000",
         decision_api_key="secret",
         decision_timeout_s=2.5,
-        language_provider=LanguageProvider.CODEX,
+        language_provider=LanguageProvider.DEEPSEEK,
+        deepseek_base_url="https://gateway.example/v1",
+        deepseek_api_key="token",
+        deepseek_model="deployment-id",
     )
 
 

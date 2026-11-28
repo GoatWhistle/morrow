@@ -28,28 +28,32 @@ CATALOG_FEED_PATH=/catalog/demo-only.xml docker compose -p morrow-demo up -d fro
 docker compose run --rm catalog python -m app.catalog_import /catalog/Mindbox.yml.gz.xml
 ```
 
-Для консультаций нужна модель. Чтобы запустить агента на Pydantic AI v2, задайте в `.env` `LANGUAGE_MODEL=responses`, `RESPONSES_BASE_URL` с префиксом API и `RESPONSES_MODEL`. Шлюз должен поддерживать вызов функций и ответ по `json_schema` через Responses API. Добавьте `RESPONSES_API_KEY`, если шлюз требует аутентификацию. Для стандартного URL OpenAI ключ обязателен. При недоступности модели чат показывает ошибку с повтором запроса.
+### Подключение DeepSeek
 
-### Чат через локальный Codex на Windows
+Скопируйте `.env.example` в `.env` и задайте `DEEPSEEK_API_KEY`. Если файл уже есть, добавьте ключ в него. При обычном запуске бэкенд отправляет запросы на `https://api.deepseek.com/chat/completions` с моделью `deepseek-flash`. Чтобы применить настройки, выполните `docker compose up -d --force-recreate backend`. Проверьте чат вопросом о цене конкретного SKU и сверьте ответ с карточкой товара.
 
-При входе в Codex через ChatGPT можно запустить API под тем же пользователем Windows. Docker Desktop обслуживает витрину и каталог. Браузер обращается к API через витрину. Для этого режима нужны `uv`, Docker Desktop и активный вход в Codex, который можно проверить командой `codex.cmd login status`.
+Для размещённой у другого провайдера модели DeepSeek укажите адрес API в `DEEPSEEK_BASE_URL` (включая префикс вроде `/v1`) и идентификатор развёртывания в `DEEPSEEK_MODEL`. Шлюз должен принимать Bearer-токен, поддерживать JSON Output и `reasoning_effort=none`. Когда ключ не задан, витрина и каталог работают, а чат при отправке сообщает о недоступности модели. [Документация DeepSeek](https://api-docs.deepseek.com/guides/json_mode/)
 
-Добавьте в корневой `.env` две строки для выбора конфигурации Compose. Порты витрины и API берутся из `FRONTEND_PORT` и `BACKEND_PORT`. PostgreSQL доступен на loopback-порту `15432`, его можно изменить через `HOST_DB_PORT`.
+Для альтернативного шлюза с Responses API задайте `LANGUAGE_MODEL=responses`, `RESPONSES_BASE_URL` и `RESPONSES_MODEL`. Укажите `RESPONSES_API_KEY`, если шлюз требует аутентификацию. Для публичного API OpenAI ключ обязателен. Оркестратор Pydantic AI использует вызов функций и структурированный ответ по JSON Schema.
+
+### Запуск API на компьютере
+
+Для работы с локальными моделями распознавания речи можно оставить витрину и PostgreSQL в Docker, а API запустить на Windows через `uv`. Добавьте в корневой `.env` следующие строки.
 
 ```dotenv
 COMPOSE_PATH_SEPARATOR=|
-COMPOSE_FILE=docker-compose.yml|compose.host-codex.yaml
+COMPOSE_FILE=docker-compose.yml|compose.host-api.yaml
 ```
 
-На собранном стенде выполните из корня проекта в PowerShell:
+На собранном стенде выполните из корня проекта в PowerShell.
 
 ```powershell
 docker compose --profile container-api stop backend
 docker compose up -d
-uv run --frozen --project backend python backend/scripts/serve_local_codex.py
+uv run --frozen --project backend --env-file .env python backend/scripts/serve_host_api.py
 ```
 
-Последняя команда запускает API на время работы процесса. После перезагрузки запустите Docker Desktop и повторите последние две команды. Чтобы вернуться к контейнерному API, остановите локальный процесс, удалите две строки выбора конфигурации из `.env` и выполните `docker compose up -d`. Для Codex внутри самого контейнера требуются образ с `LLM=true`, `LANGUAGE_MODEL=codex` и вход в Codex в среде контейнера.
+API берёт модель из того же `.env`. PostgreSQL доступен на loopback-порту `15432`, порт настраивается через `HOST_DB_PORT`. Для возврата к контейнерному API остановите локальный процесс, удалите из `.env` две строки выбора конфигурации Compose и выполните `docker compose up -d`.
 
 ## Как проверить продление по покупкам
 
@@ -63,7 +67,7 @@ docker compose run --rm catalog python -m app.catalog_import --seed-customer
 
 ## Голосовой ввод
 
-На локальном стенде включите GigaAM v3 E2E CTC через группу `speech`. Скачайте `config.json`, `v3_e2e_ctc_vocab.txt` и `v3_e2e_ctc.int8.onnx` в одну папку. Укажите её абсолютный путь в `GIGAAM_MODEL_DIR` в корневом `.env`. При запуске API на компьютере добавьте `--env-file .env --group speech` перед `python` в команде `uv run` выше. [Версия файлов модели](https://huggingface.co/istupakov/gigaam-v3-onnx/tree/322c3b29492673eb7d0b434bfa9dfb8653e34d02)
+На локальном стенде включите GigaAM v3 E2E CTC через группу `speech`. Скачайте `config.json`, `v3_e2e_ctc_vocab.txt` и `v3_e2e_ctc.int8.onnx` в одну папку. Укажите её абсолютный путь в `GIGAAM_MODEL_DIR` в корневом `.env`. При запуске API на компьютере добавьте `--group speech` перед `python` в команде `uv run` выше. [Версия файлов модели](https://huggingface.co/istupakov/gigaam-v3-onnx/tree/322c3b29492673eb7d0b434bfa9dfb8653e34d02)
 
 Нажмите кнопку с микрофоном и произнесите фразу по-русски. Волна показывает громкость во время записи. Нажмите на квадрат, чтобы закончить, или дождитесь 20 секунд. Текст добавится к черновику. Крестик или Escape отменяют запись и возвращают черновик. При уменьшенном движении волна остаётся статичной. Записи обрабатываются на сервере стенда в памяти. Для доступа к микрофону браузеру нужен HTTPS или локальный адрес.
 
@@ -73,7 +77,7 @@ docker compose run --rm catalog python -m app.catalog_import --seed-customer
 
 В очереди сначала идут обращения, ожидающие ответа, затем диалоги в работе. Внутри группы раньше показаны самые старые. Откройте обращение, нажмите «Подключиться к чату» и ответьте покупателю. На компьютере профиль и покупки видны рядом с перепиской, на телефоне их открывает кнопка покупателя. После завершения нажмите «Закрыть обращение». [Кадры кабинета](images/README.md#кабинет-менеджера)
 
-Для локального показа на синтетических данных установите `MANAGER_DEMO_ACCESS=true`. При запуске API на компьютере добавьте `--env-file .env` перед `python` в команде `uv run` выше. Кнопка «Кабинет менеджера» на витрине откроет очередь в той же вкладке без ключа. Кнопка «К витрине» возвращает к предыдущему поиску. Обычный запуск использует `MANAGER_ACCESS_KEY`.
+Для локального показа на синтетических данных установите `MANAGER_DEMO_ACCESS=true`. Кнопка «Кабинет менеджера» на витрине откроет очередь в той же вкладке без ключа. Кнопка «К витрине» возвращает к предыдущему поиску. Обычный запуск использует `MANAGER_ACCESS_KEY`.
 
 Если покупатель вошёл в демопрофиль и агент передал разговор, переписка остаётся привязана к этой сессии входа. Перезагрузка вкладки восстанавливает переписку с менеджером. После выхода покупатель теряет доступ к этому разговору.
 

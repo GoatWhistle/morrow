@@ -29,7 +29,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-stack-2.dark.png"><img src="docs/readme/badge-stack-2.light.png" alt="API: FastAPI" width="111" height="28"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-stack-3.dark.png"><img src="docs/readme/badge-stack-3.light.png" alt="каталог: PostgreSQL 16" width="185" height="28"></picture>
   <br>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-stack-4.dark.png"><img src="docs/readme/badge-stack-4.light.png" alt="модель: Codex / Responses" width="211" height="28"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-stack-4.dark.png"><img src="docs/readme/badge-stack-4.light.png" alt="модель: DeepSeek Flash" width="191" height="28"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/badge-stack-5.dark.png"><img src="docs/readme/badge-stack-5.light.png" alt="запуск: Docker Compose" width="193" height="28"></picture>
   <!-- /readme:stack -->
 </p>
@@ -88,7 +88,7 @@
 
 | Что проверили | Что подтвердили |
 | --- | --- |
-| Подбор на живой модели | В двух контрольных запросах по MDaemon агент уточнил тип покупки и вернул цену из каталога. Полный набор из 24 диалогов остаётся отдельной проверкой качества подбора. |
+| Проверка предыдущей версии | В двух контрольных запросах по MDaemon агент уточнил тип покупки и вернул цену из каталога. Полный набор из 24 диалогов остаётся отдельной проверкой качества подбора. |
 | Передача обращения | Один сквозной сценарий прошёл в браузере на компьютере и в эмуляции Android и iOS, для русского и английского интерфейсов. Менеджер получил историю, отправил ответ, покупатель увидел его после перезагрузки. |
 | Рабочее место | При очереди из 28 тестовых обращений список прокручивался независимо от диалога. В обеих темах поле ответа оставалось у нижнего края окна. |
 
@@ -105,7 +105,7 @@ docker compose up -d
 
 По умолчанию [магазин](http://localhost:8080/) и [кабинет менеджера](http://localhost:8080/manager) работают на порту 8080. [OpenAPI](http://localhost:8000/openapi.json) доступен на 8000. При первом запуске Compose применяет миграции и импортирует каталог. Без внешнего фида поставляется проверочный срез из 11 позиций.
 
-Поиск и сравнение работают без ключей. Для консультаций подключите Responses API или локальный Codex. Для передачи требуется настроенный доступ менеджера. Русская диктовка доступна при подключённой GigaAM. [Команды и параметры](docs/running.md)
+Поиск и сравнение работают без ключей. Консультант использует DeepSeek Flash. Для запуска чата задайте `DEEPSEEK_API_KEY` в корневом `.env` и пересоздайте сервис `backend`. Для передачи требуется настроенный доступ менеджера. Русская диктовка доступна при подключённой GigaAM. [Команды и параметры](docs/running.md)
 
 ## Устройство
 

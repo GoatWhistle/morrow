@@ -87,9 +87,8 @@ services:
   frontend:
     image: ${COMPOSE_PROJECT_NAME:-app}-frontend:${TAG:-latest}
     pull_policy: never
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://backend:8000}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
     healthcheck:
