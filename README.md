@@ -7,10 +7,9 @@
 
 <p align="center">Помощник по выбору ПО для покупателей Softline Store. Покупатель уточняет условия лицензии в чате, а при передаче менеджер продолжает тот же разговор.</p>
 
-<p align="center"><strong><a href="https://morrow.goatwhistle.ru/">Открыть стенд</a></strong></p>
-
 <p align="center">
   <!-- readme:buttons -->
+  <a href="https://morrow.goatwhistle.ru/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/cta-live.dark.png"><img src="docs/readme/cta-live.light.png" alt="Открыть стенд" width="182" height="44"></picture></a>
   <a href="#запуск"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/cta-run.dark.png"><img src="docs/readme/cta-run.light.png" alt="Запустить локально" width="224" height="44"></picture></a>
   <a href="docs/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/cta-docs.dark.png"><img src="docs/readme/cta-docs.light.png" alt="Документация" width="182" height="44"></picture></a>
   <!-- /readme:buttons -->
