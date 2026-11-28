@@ -1,18 +1,25 @@
 .status {
+  --status-tint: var(--surface-sunken);
   display: inline-flex;
   width: fit-content;
   align-items: center;
   gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--status-tint);
   color: var(--text-secondary);
   font-size: var(--font-size-label);
   font-weight: var(--weight-medium);
   line-height: var(--line-height-label);
+  animation: var(--motion-message-in);
 }
 
 .status[data-status="waiting"] {
+  --status-tint: var(--surface-warning-subtle);
   color: var(--text-warning);
 }
 
 .status[data-status="active"] {
+  --status-tint: var(--surface-accent-subtle);
   color: var(--text-accent);
 }

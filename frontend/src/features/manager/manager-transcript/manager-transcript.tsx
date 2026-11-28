@@ -1,12 +1,14 @@
-import { useEffect, useRef } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { type MessageKey, useFormatters, useTranslation } from "@/shared/i18n"
-import { MessageBubble, ScrollArea } from "@/shared/ui"
+import { useTheme } from "@/shared/theme"
+import { Icon, MessageBubble, ScrollArea } from "@/shared/ui"
 import type { ManagerTicket } from "../manager.queries"
+import { REASON_LABEL } from "../ticket-status/ticket-status"
 import styles from "./manager-transcript.module.css"
 
-type LiveMessage = ManagerTicket["messages"][number]
+type Speaker = ManagerTicket["messages"][number]["role"] | "assistant"
 
-const ROLE_LABEL: Record<LiveMessage["role"] | "assistant", MessageKey> = {
+const ROLE_LABEL: Record<Speaker, MessageKey> = {
   assistant: "manager:people.assistant",
   customer: "manager:people.customer",
   manager: "manager:people.manager",
@@ -30,18 +32,71 @@ function identifyHistory(history: ManagerTicket["context"]["history"]) {
     })
 }
 
+interface TranscriptMessageProps {
+  readonly speaker: Speaker
+  readonly text: string
+  readonly created?: string
+  readonly entering?: boolean
+  readonly continued?: boolean
+}
+
+function TranscriptMessage({
+  speaker: role,
+  text,
+  created,
+  entering,
+  continued,
+}: TranscriptMessageProps) {
+  const { t } = useTranslation()
+  const format = useFormatters()
+  const { theme } = useTheme()
+  return (
+    <article
+      className={styles.message}
+      data-role={role}
+      data-enter={entering || undefined}
+      data-continued={continued || undefined}
+    >
+      <p className={styles.byline}>
+        {role === "customer" && !continued ? <Icon name="customer" size="sm" /> : null}
+        {role === "assistant" ? (
+          <img src={`/brand/agent-${theme}.svg`} alt="" width={20} height={20} />
+        ) : null}
+        <span className={continued ? "visually-hidden" : styles.speaker}>
+          {t(ROLE_LABEL[role])}
+        </span>
+        {created ? (
+          <time dateTime={created} title={format.dateTime(created)}>
+            {format.time(created)}
+          </time>
+        ) : null}
+      </p>
+      {role === "manager" ? (
+        <p className={styles.outgoing}>{text}</p>
+      ) : (
+        <MessageBubble>
+          <p className={styles.text}>{text}</p>
+        </MessageBubble>
+      )}
+    </article>
+  )
+}
+
 export function ManagerTranscript({ ticket }: ManagerTranscriptProps) {
   const { t } = useTranslation()
   const format = useFormatters()
   const viewport = useRef<HTMLDivElement>(null)
   const nearTail = useRef(true)
+  const [initialMessages] = useState(
+    () => new Set(ticket.messages.map(({ message_id }) => message_id)),
+  )
   const history = identifyHistory(ticket.context.history)
   const totalMessages = history.length + ticket.messages.length
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = viewport.current
-    if (totalMessages && element && nearTail.current) element.scrollTop = element.scrollHeight
+    if (element && nearTail.current && totalMessages > 0) element.scrollTop = element.scrollHeight
   }, [totalMessages])
-
+  const started = ticket.summary.created_at
   return (
     <ScrollArea
       className={styles.transcript}
@@ -55,37 +110,33 @@ export function ManagerTranscript({ ticket }: ManagerTranscriptProps) {
     >
       <div role="log" aria-label={t("manager:thread.transcript")} className={styles.log}>
         {history.map(({ key, role, text }) => (
-          <article className={styles.message} key={key} data-role={role}>
-            <p className={styles.from}>
-              {t(role === "assistant" ? ROLE_LABEL.assistant : ROLE_LABEL.customer)}
-            </p>
-            <MessageBubble>
-              <p className={styles.text}>{text}</p>
-            </MessageBubble>
-          </article>
+          <TranscriptMessage
+            key={key}
+            speaker={role === "assistant" ? "assistant" : "customer"}
+            text={text}
+          />
         ))}
         {history.length === 0 ? (
-          <article className={styles.message}>
-            <p className={styles.from}>{t(ROLE_LABEL.customer)}</p>
-            <MessageBubble>
-              <p className={styles.text}>{ticket.summary.request}</p>
-            </MessageBubble>
-          </article>
+          <TranscriptMessage speaker="customer" text={ticket.summary.request} />
         ) : null}
-        {ticket.messages.map((message) => (
-          <article className={styles.message} key={message.message_id} data-role={message.role}>
-            <p className={styles.from}>
-              <span>{t(ROLE_LABEL[message.role])}</span>
-              <time dateTime={message.created_at}>{format.time(message.created_at)}</time>
-            </p>
-            {message.role === "manager" ? (
-              <p className={styles.outgoing}>{message.text}</p>
-            ) : (
-              <MessageBubble>
-                <p className={styles.text}>{message.text}</p>
-              </MessageBubble>
-            )}
-          </article>
+        <div className={styles.transfer}>
+          <p className={styles.transferLabel}>
+            {t("manager:thread.transferred")}
+            <time dateTime={started} title={format.dateTime(started)}>
+              {format.time(started)}
+            </time>
+          </p>
+          <p>{t(REASON_LABEL[ticket.summary.reason])}</p>
+        </div>
+        {ticket.messages.map((message, index) => (
+          <TranscriptMessage
+            key={message.message_id}
+            speaker={message.role}
+            text={message.text}
+            created={message.created_at}
+            entering={!initialMessages.has(message.message_id)}
+            continued={ticket.messages[index - 1]?.role === message.role}
+          />
         ))}
       </div>
     </ScrollArea>

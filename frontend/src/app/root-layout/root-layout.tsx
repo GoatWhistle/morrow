@@ -10,7 +10,10 @@ export function RootLayout() {
   const manager = useMatch("/manager") !== null
   useRouteFocus()
   return (
-    <div className={storefront ? styles.storeShell : styles.shell}>
+    <div
+      className={storefront ? styles.storeShell : styles.shell}
+      data-manager={manager || undefined}
+    >
       <a className={styles.skip} href="#main">
         {t("common:shell.skip")}
       </a>

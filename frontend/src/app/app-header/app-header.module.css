@@ -50,6 +50,18 @@
 }
 
 @media (max-width: 30rem) {
+  .header:has(.sectionTitle) {
+    padding-inline: var(--space-16);
+  }
+
+  .header:has(.sectionTitle) .controls {
+    gap: var(--space-4);
+  }
+
+  .header:has(.sectionTitle) .controls > :first-child {
+    --button-padding: var(--space-12);
+  }
+
   .brand img {
     inline-size: calc(var(--space-64) + var(--space-40));
     block-size: auto;

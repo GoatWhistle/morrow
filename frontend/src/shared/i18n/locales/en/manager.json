@@ -14,6 +14,12 @@
     "empty": "No open conversations",
     "emptyDetail": "Transferred conversations appear here.",
     "select": "Select a conversation",
+    "selectDetail": "The chat history and customer requirements will appear here.",
+    "reference": "Conversation #{{id}}",
+    "referenceShort": "#{{id}}",
+    "waiting": "Awaiting a reply",
+    "active": "In progress",
+    "closed": "Closed",
     "loadError": "The inbox could not load",
     "back": "Back to conversations"
   },
@@ -32,6 +38,7 @@
     "high": "High priority"
   },
   "customer": {
+    "close": "Close customer details",
     "title": "Customer",
     "signedIn": "Signed in",
     "guest": "Guest",
@@ -42,6 +49,7 @@
     "expires": "Expiry date {{date}}"
   },
   "thread": {
+    "transferred": "Handed to manager",
     "title": "Conversation",
     "details": "Customer requirements",
     "transcript": "Conversation history",

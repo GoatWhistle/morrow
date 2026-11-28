@@ -32,9 +32,13 @@
   --text-danger: var(--red-600);
   --text-success: var(--green-700);
   --text-warning: var(--amber-700);
+  --surface-warning-subtle: color-mix(in oklab, var(--text-warning) 10%, var(--surface-raised));
   --action-primary-text: var(--neutral-0);
 
   --action-primary: var(--accent-500);
+  --surface-accent-subtle: color-mix(in oklab, var(--action-primary) 6%, var(--surface-raised));
+  --surface-accent-hover: color-mix(in oklab, var(--action-primary) 9%, var(--surface-raised));
+  --border-accent-subtle: color-mix(in oklab, var(--action-primary) 25%, var(--surface-raised));
   --action-primary-hover: var(--accent-600);
   --action-primary-press: var(--accent-700);
   --action-ghost-hover: color-mix(in oklab, var(--neutral-900) 6%, transparent);
@@ -88,9 +92,13 @@
   --text-danger: var(--red-300);
   --text-success: var(--green-300);
   --text-warning: var(--amber-300);
+  --surface-warning-subtle: color-mix(in oklab, var(--text-warning) 12%, var(--surface-raised));
   --action-primary-text: var(--neutral-950);
 
   --action-primary: var(--accent-300);
+  --surface-accent-subtle: color-mix(in oklab, var(--action-primary) 9%, var(--surface-raised));
+  --surface-accent-hover: color-mix(in oklab, var(--action-primary) 14%, var(--surface-raised));
+  --border-accent-subtle: color-mix(in oklab, var(--action-primary) 32%, var(--surface-raised));
   --action-primary-hover: var(--accent-200);
   --action-primary-press: color-mix(in oklab, var(--accent-300), var(--neutral-950) 12%);
   --action-ghost-hover: color-mix(in oklab, var(--neutral-0) 8%, transparent);

@@ -1,81 +1,160 @@
 .queue {
+  display: flex;
+  flex-direction: column;
   gap: 0;
+  min-block-size: 0;
 }
 
-.queue > :where(header) {
+.queue > header {
+  flex: none;
   align-items: center;
   gap: var(--space-4) var(--space-8);
-  padding-block-end: var(--space-8);
+  min-block-size: var(--space-64);
+  margin-inline: var(--space-20);
+  padding-block: var(--space-12);
   border-block-end: var(--hairline) solid var(--border-subtle);
 }
 
 .queue .title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-8);
+  font-size: var(--font-size-heading-sm);
+  letter-spacing: var(--tracking-tight);
 }
 
-.queue .count {
-  color: var(--text-secondary);
-  font-size: var(--font-size-label);
+.count {
+  composes: mutedCaption from "../../../shared/styles/compose.module.css";
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--space-24);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-sunken);
+  font-weight: var(--weight-medium);
   font-variant-numeric: var(--font-numeric);
 }
 
 .queue .state {
-  padding-block: var(--space-16);
+  padding: var(--space-20);
 }
 
 .queue .scroll {
-  max-block-size: 74dvh;
+  flex: 1;
+  min-block-size: 0;
+  padding: 0 var(--space-12) var(--space-20);
+  scroll-padding-block-start: var(--space-40);
 }
 
-.queue .list > li {
-  border-block-end: var(--hairline) solid var(--border-subtle);
+.queue .group + .group {
+  margin-block-start: var(--space-8);
+}
+
+.queue .groupTitle {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-raised);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-8) var(--space-8);
+  background-color: var(--surface-raised);
+}
+
+.queue .groupTitle::after {
+  content: "";
+  flex: 1;
+  border-block-start: var(--hairline) solid var(--border-subtle);
+}
+
+.queue .list > li + li {
+  border-block-start: var(--hairline) solid var(--border-subtle);
 }
 
 .queue .item {
+  --button-surface-hover: var(--surface-raised-hover);
+  --press-scale: 1;
   place-items: center stretch;
   inline-size: 100%;
-  padding-block: var(--space-12);
-  border-radius: 0;
+  padding: var(--space-12);
+  border: var(--hairline) solid transparent;
+  border-radius: var(--radius-md);
   text-align: start;
 }
 
-.queue .item:focus-visible {
-  outline-offset: calc(-1 * var(--focus-ring-width));
+.queue .item[aria-pressed="true"] {
+  --button-surface-hover: var(--surface-accent-hover);
+  background-color: var(--surface-accent-subtle);
+  border-color: var(--border-accent-subtle);
 }
 
-.queue .item > :where(span) {
+.queue .item > span,
+.queue .item > span > span {
   display: block;
   min-inline-size: 0;
 }
 
-.queue .item > :where(span) > :where(span) {
+.queue .row {
   display: grid;
-  justify-items: start;
-  gap: var(--space-4);
-  min-inline-size: 0;
+  grid-template-columns: var(--control-height-compact) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4) var(--space-8);
+  white-space: normal;
 }
 
-.queue .item[aria-pressed="true"] {
-  background-color: var(--surface-sunken);
+.queue .glyph {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-accent-subtle);
+  color: var(--text-accent);
+  transition: var(--transition-control);
 }
 
-.queue .meta {
+.queue .item[aria-pressed="true"] .glyph {
+  background-color: var(--action-primary);
+  color: var(--action-primary-text);
+}
+
+.time {
+  composes: mutedCaption from "../../../shared/styles/compose.module.css";
+  padding-block-start: var(--space-2);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.byline {
+  composes: mutedCaption from "../../../shared/styles/compose.module.css";
   display: flex;
-  flex-flow: row wrap;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-8);
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-caption);
+  font-variant-numeric: var(--font-numeric);
 }
 
-.queue .request {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow: hidden;
+.queue .reference {
+  font-family: var(--font-mono);
+}
+
+.queue .item[aria-pressed="true"] .reference {
+  color: var(--text-accent);
+}
+
+.request {
+  composes: twoLineClamp from "../../../shared/styles/compose.module.css";
+  font-size: var(--font-size-body);
   font-weight: var(--weight-semibold);
   line-height: var(--line-height-body-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  letter-spacing: var(--tracking-tight);
+}
+
+@media (min-width: 64rem) {
+  .queue .vacant {
+    display: none;
+  }
 }

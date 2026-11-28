@@ -15,6 +15,19 @@
   line-height: var(--line-height-body-sm);
 }
 
+.mutedCaption {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+}
+
+.twoLineClamp {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .subheadingText {
   font-size: var(--font-size-subheading);
   font-weight: var(--weight-semibold);

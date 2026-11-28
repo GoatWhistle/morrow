@@ -1,10 +1,10 @@
 .workspace {
-  --manager-chat-height: max(29rem, calc(100dvh - var(--space-64) * 3));
-
   display: grid;
-  align-items: start;
-  gap: var(--space-16);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-self: stretch;
+  min-block-size: 0;
   min-inline-size: 0;
+  animation: var(--motion-message-in);
 }
 
 .workspace .thread {
@@ -12,46 +12,116 @@
   flex-direction: column;
   gap: 0;
   min-inline-size: 0;
-  block-size: max(24rem, 63dvh);
+  min-block-size: 0;
   overflow: clip;
   border: var(--hairline) solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-block-end: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background-color: var(--surface-base);
 }
 
 .thread > :where(header) {
   flex: none;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-8) var(--space-16);
-  padding: var(--space-12) var(--space-20);
+  flex-wrap: nowrap;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
   border-block-end: var(--hairline) solid var(--border-subtle);
   background-color: var(--surface-raised);
+}
+
+.thread > header > :where(hgroup) {
+  flex: 1;
+  gap: var(--space-4);
 }
 
 .thread .meta {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-8);
-  font-size: var(--font-size-caption);
+  gap: var(--space-4) var(--space-12);
 }
 
-.thread .subject {
-  display: -webkit-box;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.subject {
+  composes: twoLineClamp from "../../../shared/styles/compose.module.css";
   font-size: var(--font-size-subheading);
   line-height: var(--line-height-subheading);
 }
 
 .thread .error {
-  padding-inline: var(--space-20);
+  padding-inline: var(--space-16);
   color: var(--text-danger);
   font-size: var(--font-size-body-sm);
+}
+
+.thread .join {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-12) var(--space-16) max(var(--space-16), env(safe-area-inset-bottom));
+}
+
+.workspace .context {
+  min-block-size: 0;
+}
+
+.customerDialog {
+  position: fixed;
+  inset: auto 0 0;
+  margin-inline: auto;
+  margin-block: 0;
+  padding: 0;
+  inline-size: min(100%, var(--field-max-width));
+  max-block-size: 85dvh;
+  border: var(--hairline) solid var(--border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--surface-raised);
+}
+
+.customerDialog[open] {
+  display: flex;
+}
+
+.customerDialog::backdrop {
+  background-color: var(--overlay-backdrop);
+}
+
+.customerDialog .customerScroll {
+  flex: 1;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+.customerScroll > aside {
+  border: 0;
+}
+
+.customerScroll > aside header {
+  padding-inline-end: var(--target-min);
+}
+
+.customerDialog .dismiss {
+  position: absolute;
+  z-index: var(--layer-raised);
+  inset-block-start: var(--space-8);
+  inset-inline-end: var(--space-8);
+  inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  padding: 0;
+}
+
+@media (max-width: 48rem) {
+  .thread .tool {
+    justify-items: center;
+    inline-size: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .tool > span > span:has(.toolText) {
+    display: none;
+  }
+
+  .thread .join > button {
+    inline-size: 100%;
+  }
 }
 
 @media (min-width: 75rem) {
@@ -60,11 +130,8 @@
     gap: var(--space-20);
   }
 
-  .workspace .thread {
-    block-size: var(--manager-chat-height);
-  }
-
-  .workspace .context {
-    max-block-size: var(--manager-chat-height);
+  .thread > header {
+    gap: var(--space-16);
+    padding: var(--space-16) var(--space-24);
   }
 }

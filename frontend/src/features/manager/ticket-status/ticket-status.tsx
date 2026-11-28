@@ -10,8 +10,8 @@ const LABEL: Record<TicketSummary["status"], MessageKey> = {
 }
 
 const ICON: Record<TicketSummary["status"], IconName> = {
-  waiting: "empty",
-  active: "chat",
+  waiting: "waiting",
+  active: "operator",
   closed: "success",
 }
 
@@ -22,14 +22,15 @@ export const REASON_LABEL: Record<TicketSummary["reason"], MessageKey> = {
 
 interface TicketStatusProps {
   readonly status: TicketSummary["status"]
+  readonly group?: boolean
 }
 
-export function TicketStatus({ status }: TicketStatusProps) {
+export function TicketStatus({ status, group }: TicketStatusProps) {
   const { t } = useTranslation()
   return (
-    <span className={styles.status} data-status={status}>
+    <span key={status} className={styles.status} data-status={status}>
       <Icon name={ICON[status]} size="sm" />
-      {t(LABEL[status])}
+      {t(group ? `manager:queue.${status}` : LABEL[status])}
     </span>
   )
 }

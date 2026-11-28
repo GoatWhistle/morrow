@@ -1,4 +1,5 @@
 import { useRef } from "react"
+import { useMediaQuery } from "@/shared/hooks"
 import { useErrorText, useTranslation } from "@/shared/i18n"
 import { Button, Card, ErrorState, ScrollArea, Skeleton } from "@/shared/ui"
 import {
@@ -12,7 +13,8 @@ import { ManagerReply } from "../manager-reply/manager-reply"
 import { ManagerTranscript } from "../manager-transcript/manager-transcript"
 import { TicketContext } from "../ticket-context/ticket-context"
 import { TicketPriority } from "../ticket-priority/ticket-priority"
-import { REASON_LABEL, TicketStatus } from "../ticket-status/ticket-status"
+import { TicketStatus } from "../ticket-status/ticket-status"
+import { CustomerDetailsButton } from "./customer-details-button"
 import styles from "./manager-thread.module.css"
 
 interface ThreadBodyProps {
@@ -26,7 +28,8 @@ function ThreadBody({ session, ticket, now }: ThreadBodyProps) {
   const errorText = useErrorText()
   const action = useManagerTicketAction(session, ticket.summary.session_id)
   const replyInput = useRef<HTMLTextAreaElement>(null)
-  const { status, reason, request } = ticket.summary
+  const { status, request } = ticket.summary
+  const wide = useMediaQuery("(min-width: 75rem)")
 
   function connect() {
     action.mutate(
@@ -45,35 +48,36 @@ function ThreadBody({ session, ticket, now }: ThreadBodyProps) {
         as="article"
         plain
         className={styles.thread}
-        title={<span className={styles.subject}>{request}</span>}
+        title={
+          <span className={styles.subject} title={request}>
+            {request}
+          </span>
+        }
         description={
           <span className={styles.meta}>
             <TicketStatus status={status} />
             <TicketPriority createdAt={ticket.summary.created_at} now={now} />
-            <span>{t(REASON_LABEL[reason])}</span>
           </span>
         }
         actions={
-          status === "closed" ? undefined : (
-            <>
-              {status === "waiting" ? (
-                <Button icon="chat" pending={action.isPending} onClick={connect}>
-                  {t("manager:thread.join")}
-                </Button>
-              ) : null}
-              {status === "active" ? (
-                <Button
-                  icon="success"
-                  variant="secondary"
-                  disabled={action.isPending}
-                  pending={action.isPending && action.variables?.type === "close"}
-                  onClick={() => action.mutate({ type: "close" })}
-                >
-                  {t("manager:thread.close")}
-                </Button>
-              ) : null}
-            </>
-          )
+          <>
+            {!wide ? <CustomerDetailsButton context={ticket.context} /> : null}
+            {status === "active" ? (
+              <Button
+                className={styles.tool}
+                icon="success"
+                size="compact"
+                variant="secondary"
+                title={t("manager:thread.close")}
+                aria-label={t("manager:thread.close")}
+                disabled={action.isPending}
+                pending={action.isPending && action.variables?.type === "close"}
+                onClick={() => action.mutate({ type: "close" })}
+              >
+                <span className={styles.toolText}>{t("manager:thread.close")}</span>
+              </Button>
+            ) : null}
+          </>
         }
       >
         <ManagerTranscript ticket={ticket} />
@@ -85,10 +89,19 @@ function ThreadBody({ session, ticket, now }: ThreadBodyProps) {
         {status === "active" ? (
           <ManagerReply pending={action.isPending} onSend={send} inputRef={replyInput} />
         ) : null}
+        {status === "waiting" ? (
+          <footer className={styles.join}>
+            <Button icon="chat" pending={action.isPending} onClick={connect}>
+              {t("manager:thread.join")}
+            </Button>
+          </footer>
+        ) : null}
       </Card>
-      <ScrollArea className={styles.context}>
-        <TicketContext context={ticket.context} />
-      </ScrollArea>
+      {wide ? (
+        <ScrollArea className={styles.context}>
+          <TicketContext context={ticket.context} />
+        </ScrollArea>
+      ) : null}
     </div>
   )
 }

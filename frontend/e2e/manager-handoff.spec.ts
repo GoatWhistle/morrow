@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, type Locator, test } from "@playwright/test"
+import { expect, type Locator, type Page, test } from "@playwright/test"
 import enHome from "../src/shared/i18n/locales/en/home.json" with { type: "json" }
 import enManager from "../src/shared/i18n/locales/en/manager.json" with { type: "json" }
 import enStore from "../src/shared/i18n/locales/en/store.json" with { type: "json" }
@@ -18,6 +18,48 @@ test.skip(!process.env.MORROW_MANAGER_E2E, "Needs the manager integration fixtur
 async function activate(control: Locator, touch: boolean) {
   if (touch) await control.tap()
   else await control.click()
+}
+
+async function expectQueueLayout(desk: Page, hasTouch: boolean) {
+  const prompt = desk.getByText(manager.queue.select, { exact: true })
+  if (hasTouch) {
+    await expect(prompt).toBeHidden()
+  } else {
+    const bounds = await desk.getByRole("main").boundingBox()
+    const panel = await desk
+      .getByRole("region", { name: manager.thread.title, exact: true })
+      .boundingBox()
+    const marker = await prompt.locator("..").boundingBox()
+    if (!bounds || !panel || !marker) throw new Error("The manager desk must be visible")
+    expect(Math.abs(panel.height - bounds.height)).toBeLessThan(2)
+    expect(Math.abs(marker.x + marker.width / 2 - panel.x - panel.width / 2)).toBeLessThan(2)
+    expect(Math.abs(marker.y + marker.height / 2 - panel.y - panel.height / 2)).toBeLessThan(2)
+  }
+}
+
+async function expectChatLayout(desk: Page, subject: string, touch: boolean) {
+  const chat = desk.getByRole("article", { name: subject, exact: true })
+  await expect
+    .poll(() =>
+      chat.evaluate((element) => Math.abs(innerHeight - element.getBoundingClientRect().bottom)),
+    )
+    .toBeLessThan(2)
+  const profile = desk.getByRole("button", { name: manager.customer.title, exact: true })
+  if (touch) await activate(profile, true)
+  const customer = desk.getByRole("complementary", { name: manager.customer.title })
+  await expect(customer.getByText(manager.customer.signedIn)).toBeVisible()
+  await expect(customer.getByRole("list", { name: manager.customer.purchases })).toContainText(
+    "Kaspersky",
+  )
+  if (touch) {
+    await activate(desk.getByRole("button", { name: manager.customer.close }), true)
+    await expect(profile).toBeFocused()
+  } else {
+    const conversation = await chat.boundingBox()
+    const sidebar = await customer.boundingBox()
+    if (!conversation || !sidebar) throw new Error("Both conversation panes must be visible")
+    expect(sidebar.x).toBeGreaterThanOrEqual(conversation.x + conversation.width)
+  }
 }
 
 test("a manager joins after an unclear answer and replies in the original chat", async ({
@@ -68,23 +110,25 @@ test("a manager joins after an unclear answer and replies in the original chat",
   await activate(desk.getByRole("button", { name: manager.access.signIn }), hasTouch)
   const ticket = desk.getByRole("button", { name: new RegExp(request) })
   await expect(ticket.getByText(manager.priority.low)).toBeVisible()
+  const waiting = desk.getByRole("list", { name: manager.queue.waiting, exact: true })
+  await expect(waiting.getByRole("button", { name: new RegExp(request) })).toBeVisible()
+  await expectQueueLayout(desk, hasTouch)
   await activate(ticket, hasTouch)
   await expect(desk.getByRole("log").getByText(followup)).toBeVisible()
-  const customer = desk.getByRole("complementary", { name: manager.customer.title })
-  await expect(customer.getByText(manager.customer.signedIn)).toBeVisible()
-  await expect(customer.getByRole("list", { name: manager.customer.purchases })).toContainText(
-    "Kaspersky",
-  )
-  const conversation = await desk.getByRole("log").boundingBox()
-  const sidebar = await customer.boundingBox()
-  expect(conversation).not.toBeNull()
-  expect(sidebar).not.toBeNull()
-  if (conversation && sidebar) {
-    if (hasTouch) expect(sidebar.y).toBeGreaterThan(conversation.y)
-    else expect(sidebar.x).toBeGreaterThan(conversation.x + conversation.width)
-  }
+  await expectChatLayout(desk, request, hasTouch)
   await activate(desk.getByRole("button", { name: manager.thread.join }), hasTouch)
   await expect(log.getByText(home.handoff.active, { exact: true })).toBeVisible()
+  if (hasTouch) {
+    await activate(desk.getByRole("button", { name: manager.queue.back }), true)
+    await expect(ticket).toBeFocused()
+    await activate(ticket, true)
+  } else {
+    await expect(
+      desk
+        .getByRole("list", { name: manager.queue.active })
+        .getByRole("button", { name: new RegExp(request) }),
+    ).toHaveAttribute("aria-pressed", "true")
+  }
 
   await desk.getByLabel(manager.thread.reply).fill(answer)
   await activate(desk.getByRole("button", { name: manager.thread.send }), hasTouch)

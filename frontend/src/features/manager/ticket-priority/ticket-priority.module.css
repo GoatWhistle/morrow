@@ -1,6 +1,9 @@
 .priority {
-  color: var(--text-secondary);
-  font-size: var(--font-size-caption);
+  composes: mutedCaption from "../../../shared/styles/compose.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--weight-regular);
 }
 
 .priority[data-priority="medium"] {

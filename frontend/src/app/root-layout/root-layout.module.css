@@ -44,3 +44,14 @@
     padding: var(--space-page-wide);
   }
 }
+
+.shell[data-manager] {
+  block-size: 100dvh;
+}
+
+.shell[data-manager] .main {
+  display: grid;
+  min-block-size: 0;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+}

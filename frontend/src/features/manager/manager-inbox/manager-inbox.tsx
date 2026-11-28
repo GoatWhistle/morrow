@@ -1,7 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { useErrorText, useTranslation } from "@/shared/i18n"
-import { Button, EmptyState, ErrorState, Skeleton } from "@/shared/ui"
+import { useTheme } from "@/shared/theme"
+import { Button, EmptyState, ErrorState, ScrollArea, Skeleton } from "@/shared/ui"
 import {
   isManagerAccessDenied,
   type ManagerSession,
@@ -42,8 +43,9 @@ interface ManagerDeskProps {
 
 function ManagerDesk({ session, onDenied, onSignOut }: ManagerDeskProps) {
   const { t } = useTranslation()
+  const { theme } = useTheme()
   const [chosen, setChosen] = useState<string | null>(null)
-  const selection = useRef<HTMLButtonElement>(null)
+  const rail = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLElement>(null)
   const queue = useManagerQueue(session)
   const now = queue.dataUpdatedAt
@@ -52,21 +54,22 @@ function ManagerDesk({ session, onDenied, onSignOut }: ManagerDeskProps) {
     if (denied) onDenied()
   }, [denied, onDenied])
 
-  function select(id: string, trigger: HTMLButtonElement) {
-    selection.current = trigger
+  function select(id: string) {
     setChosen(id)
     requestAnimationFrame(() => panel.current?.focus())
   }
 
   function back() {
     setChosen(null)
-    requestAnimationFrame(() => selection.current?.focus())
+    requestAnimationFrame(() =>
+      (document.getElementById(`ticket-${chosen}`) ?? rail.current)?.focus(),
+    )
   }
 
   if (denied) return null
   return (
     <div className={styles.desk} data-chosen={chosen !== null}>
-      <div className={styles.queue}>
+      <div className={styles.queue} ref={rail} tabIndex={-1}>
         <ManagerQueue
           queue={queue}
           chosen={chosen}
@@ -82,9 +85,9 @@ function ManagerDesk({ session, onDenied, onSignOut }: ManagerDeskProps) {
         ref={panel}
       >
         {chosen ? (
-          <>
+          <ScrollArea className={styles.threadView} key={chosen}>
             <div className={styles.back}>
-              <Button icon="empty" variant="ghost" onClick={back}>
+              <Button icon="back" variant="ghost" onClick={back}>
                 {t("manager:queue.back")}
               </Button>
               {onSignOut ? (
@@ -93,11 +96,23 @@ function ManagerDesk({ session, onDenied, onSignOut }: ManagerDeskProps) {
                 </Button>
               ) : null}
             </div>
-            <ManagerThread session={session} id={chosen} now={now} key={chosen} />
-          </>
-        ) : (
-          <EmptyState title={t("manager:queue.select")} icon="chat" />
-        )}
+            <ManagerThread session={session} id={chosen} now={now} />
+          </ScrollArea>
+        ) : queue.data ? (
+          <EmptyState
+            className={styles.placeholder}
+            title={t(queue.data.length ? "manager:queue.select" : "manager:queue.empty")}
+            description={t(
+              queue.data.length ? "manager:queue.selectDetail" : "manager:queue.emptyDetail",
+            )}
+            icon={
+              <span className={styles.exchange} aria-hidden="true">
+                <span className={styles.customerBubble} />
+                <img src={`/brand/agent-${theme}.svg`} alt="" width={64} height={64} />
+              </span>
+            }
+          />
+        ) : null}
       </section>
     </div>
   )
@@ -127,19 +142,21 @@ export function ManagerInbox() {
 
   if (mode.isPending) {
     return (
-      <div role="status" aria-label={t("common:state.loading")}>
+      <div className={styles.gate} role="status" aria-label={t("common:state.loading")}>
         <Skeleton lines={3} />
       </div>
     )
   }
   if (mode.error) {
     return (
-      <ErrorState
-        title={t("manager:queue.loadError")}
-        description={errorText(mode.error)}
-        onRetry={() => void mode.refetch()}
-        retryPending={mode.isFetching}
-      />
+      <div className={styles.gate}>
+        <ErrorState
+          title={t("manager:queue.loadError")}
+          description={errorText(mode.error)}
+          onRetry={() => void mode.refetch()}
+          retryPending={mode.isFetching}
+        />
+      </div>
     )
   }
   if (mode.data?.demo) {
@@ -159,6 +176,8 @@ export function ManagerInbox() {
       key={session.scope}
     />
   ) : (
-    <ManagerAccess rejected={rejected} onSignIn={signIn} />
+    <div className={styles.gate}>
+      <ManagerAccess rejected={rejected} onSignIn={signIn} />
+    </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useTranslation } from "@/shared/i18n"
+import { Icon } from "@/shared/ui"
 import styles from "./ticket-priority.module.css"
 
 interface TicketPriorityProps {
@@ -14,6 +15,7 @@ export function TicketPriority({ createdAt, now }: TicketPriorityProps) {
   const level = age >= 60 ? "high" : age >= 15 ? "medium" : "low"
   return (
     <span className={styles.priority} data-priority={level}>
+      <Icon name="priority" size="sm" />
       {t(`manager:priority.${level}`)}
     </span>
   )
