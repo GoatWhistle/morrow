@@ -16,4 +16,4 @@ The order example is for 20 commercial nodes and one year. In the 20–24-node b
 
 Run `node showcase/media/render.cjs` from the repository root after installing the frontend's Playwright dependency and its Chromium browser. The generator reads the shared SVG masters and the repository's local Inter and JetBrains Mono font files. No network access or account is required during generation.
 
-The generator writes social images and a [machine-readable manifest](../../docs/social/manifest.json) under `docs/social/`. Edit social copy in `src/campaign.cjs` and composition in `src/artwork.css`. The two README banners are rendered from the README template.
+The generator writes the PNGs and a [manifest](../../docs/social/manifest.json). The social copy lives in `src/campaign.cjs` and the layout in `src/artwork.css`. The two transparent README banners use the [Morrow wordmark and symbol](../shared/brand/) and are exported to `docs/readme/`.

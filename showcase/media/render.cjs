@@ -1,6 +1,5 @@
 const fs=require("node:fs")
 const path=require("node:path")
-const {pathToFileURL}=require("node:url")
 const {formats,artwork}=require("./src/campaign.cjs")
 
 const root=path.resolve(__dirname,"../..")
@@ -14,23 +13,23 @@ const manifest=[]
 const faces=[]
 for(const subset of ["latin","cyrillic"]){
   for(const [family,file] of [["Inter","inter"],["Mono","jetbrains-mono"]]){
-    const source="presentation/src/core/css/fonts/"+file+"-"+subset+"-wght-normal.woff2"
+    const source=path.join("frontend","node_modules","@fontsource-variable",file,"files",file+"-"+subset+"-wght-normal.woff2")
     const ranges=subset==="latin"?"U+0000-024F,U+2000-206F":"U+0400-052F,U+20BD"
     faces.push('@font-face{font-family:'+family+';font-weight:100 900;src:url(data:font/woff2;base64,'+read(source).toString("base64")+') format("woff2");unicode-range:'+ranges+'}')
   }
 }
 
 async function renderBanner(browser,theme){
+  const width=880
+  const height=200
   const scale=2
-  const page=await browser.newPage({deviceScaleFactor:scale})
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:scale})
   try{
-    await page.goto(pathToFileURL(path.join(root,"presentation/readme/assets.html")).href)
-    await page.evaluate(value=>{document.documentElement.dataset.theme=value},theme)
-    const banner=page.locator('[data-asset="banner"]')
-    await banner.locator("img:visible").evaluate(img=>img.decode())
-    const {width,height}=await banner.boundingBox()
+    const image=Buffer.from(brand[theme]).toString("base64")
+    await page.setContent(`<!doctype html><style>body{margin:0;height:100vh;display:grid;place-items:center}img{width:480px;height:auto}</style><img alt="Morrow" src="data:image/svg+xml;base64,${image}">`)
+    await page.locator("img").evaluate(img=>img.decode())
     const name="docs/readme/banner."+theme+".png"
-    await banner.screenshot({path:path.join(root,name),omitBackground:true})
+    await page.screenshot({path:path.join(root,name),omitBackground:true})
     return {format:"banner",theme,width:width*scale,height:height*scale,path:name}
   }finally{await page.close()}
 }
