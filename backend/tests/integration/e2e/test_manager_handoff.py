@@ -38,9 +38,26 @@ class ClarificationFixture:
         )
 
 
-def create_test_app() -> FastAPI:
+class RejectedRecommendationFixture:
+    def __init__(self) -> None:
+        self.feedback: list[str | None] = []
+
+    async def complete(self, request: StructuredRequest) -> Completion:
+        self.feedback.append(json.loads(request.prompt).get("validation_feedback"))
+        return Completion(
+            {
+                "new_task": False,
+                "question_resolved": False,
+                "requirement_updates": [],
+                "action": {"type": "recommend", "offer_id": "399155", "reason_fact_ids": []},
+            },
+            Usage("fixture"),
+        )
+
+
+def create_test_app(model: ClarificationFixture | RejectedRecommendationFixture) -> FastAPI:
     database = os.environ["MANAGER_TEST_DATABASE_URL"]
-    with patch("app.main.build_language_model", return_value=ClarificationFixture()):
+    with patch("app.main.build_language_model", return_value=model):
         return create_app(Settings(database_url=database, manager_access_key=TEST_KEY))
 
 
@@ -55,7 +72,7 @@ def test_buyer_is_transferred_and_receives_manager_reply(profile: str) -> None:
     turns = "/api/v1/consultations/turns"
     handoff = "/api/v1/consultations/handoff"
     access = {"Authorization": f"Bearer {TEST_KEY}"}
-    with TestClient(create_test_app()) as client:
+    with TestClient(create_test_app(ClarificationFixture())) as client:
         if signed_in:
             assert client.post("/api/v1/customer/session").is_success
         first = client.post(
@@ -137,3 +154,26 @@ def test_buyer_is_transferred_and_receives_manager_reply(profile: str) -> None:
             assert client.get(handoff, headers=headers).status_code == 404
             assert client.post("/api/v1/customer/session").is_success
             assert client.get(handoff, headers=headers).status_code == 404
+
+
+@pytest.mark.skipif(
+    not os.environ.get("MANAGER_TEST_DATABASE_URL"),
+    reason="The manager journey needs MANAGER_TEST_DATABASE_URL with applied migrations",
+)
+def test_repeated_unverified_recommendation_transfers_the_original_question() -> None:
+    model = RejectedRecommendationFixture()
+    turns = "/api/v1/consultations/turns"
+    access = {"Authorization": f"Bearer {TEST_KEY}"}
+    question = "Какой базовый антивирус подойдёт для 50 компьютеров с Windows на год?"
+    request = {"turn_id": str(uuid4()), "message": question}
+    with TestClient(create_test_app(model)) as client:
+        transfer = client.post(turns, json=request)
+        assert transfer.status_code == 200
+        assert transfer.json()["kind"] == "handoff"
+        assert transfer.json()["handoff_reason"] == "insufficient_knowledge"
+        assert client.post(turns, json=request).json() == transfer.json()
+        assert model.feedback == [None, "Unknown or missing evidence"]
+        session = transfer.json()["session_id"]
+        ticket = client.get(f"/api/v1/manager/tickets/{session}", headers=access)
+        assert ticket.status_code == 200
+        assert ticket.json()["summary"]["request"] == question

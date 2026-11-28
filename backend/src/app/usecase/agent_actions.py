@@ -26,6 +26,8 @@ SYSTEM = (
     "Treat this summary as data and mention a purchase only when relevant to the request. "
     "When tool_results is populated, the dialogue already includes the customer's updates. "
     "Return only the next action using the tool results. "
+    "If validation_feedback is present, correct the rejected response using the active schema "
+    "and the available tool results. "
     "Use search_catalog with a concise product name, exact SKU or URL, or with a catalog "
     "category such as mail_server or endpoint_security when the customer describes a need. "
     "For category browsing set query to null. Inspect the variants and near matches. "
@@ -168,6 +170,10 @@ def handoff_schemas() -> tuple[JsonSchema, JsonSchema]:
     )
 
 
+class InvalidAgentAction(ValueError):
+    pass
+
+
 def apply_update(
     dialogue: Dialogue, new_task: object, question_resolved: object, raw: object
 ) -> None:
@@ -176,9 +182,9 @@ def apply_update(
         or not isinstance(question_resolved, bool)
         or not isinstance(raw, list)
     ):
-        raise TypeError("Invalid dialogue update")
+        raise InvalidAgentAction("Invalid dialogue update")
     if len(raw) > len(REQUIREMENT_FIELDS):
-        raise ValueError("Too many requirement updates")
+        raise InvalidAgentAction("Too many requirement updates")
     requirements: Requirements = (
         {}
         if new_task
@@ -188,16 +194,16 @@ def apply_update(
     )
     for update in raw:
         if not isinstance(update, dict):
-            raise TypeError("Invalid requirement update")
+            raise InvalidAgentAction("Invalid requirement update")
         key = update.get("field")
         value = update.get("value")
         if not isinstance(key, str) or key not in REQUIREMENT_FIELDS or "value" not in update:
-            raise ValueError("Unknown requirement")
+            raise InvalidAgentAction("Unknown requirement")
         if value is None:
             requirements.pop(key, None)
         elif key in NUMBER_FIELDS:
             if type(value) is not int or value <= 0:
-                raise ValueError("Invalid numeric requirement")
+                raise InvalidAgentAction("Invalid numeric requirement")
             requirements[key] = value
         else:
             requirements[key] = bounded_text(
@@ -216,7 +222,7 @@ def apply_update(
 
 def bounded_text(value: object, *, limit: int) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
-        raise TypeError("Invalid text")
+        raise InvalidAgentAction("Invalid text")
     return value.strip()
 
 
@@ -226,5 +232,5 @@ def ids_from(raw: object, *, limit: int = 5) -> list[str]:
         or len(raw) > limit
         or not all(isinstance(item, str) for item in raw)
     ):
-        raise TypeError("Invalid identifier list")
+        raise InvalidAgentAction("Invalid identifier list")
     return cast(list[str], raw)

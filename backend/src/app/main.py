@@ -138,7 +138,9 @@ async def build_catalog_services(
         agent = PydanticConsultationAgent(catalog, model, handoff=handoff)
     elif model is not None:
         agent = AgentTurn(catalog, model, handoff=handoff)
-    consultation = Consultation(PostgresDialogues(pool), agent, logger, customers=customers)
+    consultation = Consultation(
+        PostgresDialogues(pool), agent, logger, customers=customers, handoff=handoff
+    )
     return (
         consultation,
         Storefront(catalog),

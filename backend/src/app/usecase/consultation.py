@@ -5,6 +5,7 @@ from time import monotonic
 from uuid import uuid4
 
 from app.domain.errors import DialogueMissing, ManagedDialogue, ModelFailure
+from app.usecase.agent_actions import InvalidAgentAction
 from app.usecase.consultation_actions import ConsultationAgent, TurnEvidence
 from app.usecase.consultation_types import Dialogue, Dialogues, Locale, Result
 from app.usecase.customer_accounts import CustomerAccounts, CustomerLogin
@@ -19,11 +20,13 @@ class Consultation:
         logger: Logger,
         *,
         customers: CustomerAccounts | None = None,
+        handoff: bool = False,
     ) -> None:
         self._dialogues = dialogues
         self._agent = agent
         self._logger = logger
         self._customers = customers
+        self._handoff = handoff
 
     async def turn(
         self,
@@ -94,7 +97,15 @@ class Consultation:
             evidence.customer_purchases = await self._customers.purchase_summary(customer)
         try:
             result = await self._agent.run(dialogue, message, locale, evidence)
-        except (TimeoutError, TypeError, ValueError) as exc:
-            self._logger.warning("consultation_model_error", reason=type(exc).__name__)
-            raise ModelFailure() from exc
+        except (ModelFailure, TimeoutError, TypeError, ValueError) as exc:
+            self._logger.warning(
+                "consultation_model_error",
+                reason=type(exc).__name__,
+                validation=str(exc) if isinstance(exc, InvalidAgentAction) else None,
+            )
+            if not self._handoff:
+                raise ModelFailure() from exc
+            dialogue.clear_question()
+            dialogue.handoff_reason = "insufficient_knowledge"
+            result = Result("handoff", "", handoff_reason=dialogue.handoff_reason)
         return result, evidence

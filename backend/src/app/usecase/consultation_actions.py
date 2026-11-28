@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 from app.domain.inference import Usage
-from app.usecase.agent_actions import QUESTION_FIELDS, bounded_text, ids_from
+from app.usecase.agent_actions import QUESTION_FIELDS, InvalidAgentAction, bounded_text, ids_from
 from app.usecase.consultation_tools import (
     Offer,
     compatible,
@@ -39,10 +39,12 @@ class TurnEvidence:
     def resolve(self, raw: object) -> list[Evidence]:
         ids = ids_from(raw)
         if not ids or any(key not in self.claims for key in ids):
-            raise ValueError("Unknown or missing evidence")
+            raise InvalidAgentAction("Unknown or missing evidence")
         return [self.claims[key] for key in dict.fromkeys(ids)]
 
-    def prompt(self, dialogue: Dialogue, message: str, locale: Locale) -> str:
+    def prompt(
+        self, dialogue: Dialogue, message: str, locale: Locale, feedback: str | None = None
+    ) -> str:
         payload: dict[str, object] = {
             "locale": locale,
             "message": message,
@@ -51,6 +53,8 @@ class TurnEvidence:
         }
         if self.customer_purchases is not None:
             payload["customer_purchases"] = self.customer_purchases
+        if feedback is not None:
+            payload["validation_feedback"] = feedback
         return json.dumps(payload, ensure_ascii=False)
 
 
@@ -83,7 +87,7 @@ class TurnActions:
                 query = optional_text(action.get("query"), limit=220)
                 category = optional_text(action.get("category"), limit=80)
                 if query is None and category is None:
-                    raise ValueError("Catalog query or category required")
+                    raise InvalidAgentAction("Catalog query or category required")
                 result = await self._catalog.search(query or "", dialogue.requirements, category)
                 dialogue.category = category
                 dialogue.candidate_offer_ids = [identifier(offer) for offer in offers_in(result)]
@@ -114,7 +118,7 @@ class TurnActions:
                     results.append({**fragment, "id": key})
                 return results
             case _:
-                raise ValueError("Unknown tool")
+                raise InvalidAgentAction("Unknown tool")
 
     async def finish(self, action: Action) -> Result:
         dialogue, locale, evidence = self._dialogue, self._locale, self._evidence
@@ -122,7 +126,7 @@ class TurnActions:
             case "ask_question":
                 field = action.get("field")
                 if not isinstance(field, str) or field not in QUESTION_FIELDS:
-                    raise ValueError("Unknown question field")
+                    raise InvalidAgentAction("Unknown question field")
                 options = list(
                     dict.fromkeys(
                         bounded_text(option, limit=70)
@@ -143,7 +147,7 @@ class TurnActions:
                     or not compatible(offer, dialogue)
                     or any(reference.offer_id != offer_id for reference in references)
                 ):
-                    raise ValueError("Unverified recommendation")
+                    raise InvalidAgentAction("Unverified recommendation")
                 return offer_card(dialogue, offer, locale, [ref.claim for ref in references])
             case "answer":
                 references = evidence.resolve(action.get("evidence_ids"))
@@ -161,17 +165,20 @@ class TurnActions:
             case "handoff" if self._handoff:
                 reason = action.get("reason")
                 if reason not in HANDOFF_REASONS:
-                    raise ValueError("Unknown handoff reason")
+                    raise InvalidAgentAction("Unknown handoff reason")
                 dialogue.clear_question()
                 dialogue.handoff_reason = reason
                 return Result("handoff", "", handoff_reason=dialogue.handoff_reason)
             case "no_match":
+                message = bounded_text(action.get("message"), limit=460)
                 dialogue.clear_question()
                 dialogue.selected_offer_id = None
-                return Result("no_match", bounded_text(action.get("message"), limit=460))
+                return Result("no_match", message)
             case _:
-                raise ValueError("Unknown action")
+                raise InvalidAgentAction("Unknown action")
 
 
 def optional_text(value: object, *, limit: int) -> str | None:
-    return None if value is None else bounded_text(value, limit=limit)
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    return bounded_text(value, limit=limit)
