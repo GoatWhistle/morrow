@@ -30,7 +30,6 @@ export function shellLabels(){
  el("vendor-search").placeholder=word("searchSmall");el("vendor-search").setAttribute("aria-label",word("vendor"))
  document.querySelectorAll(".round").forEach(b=>b.setAttribute("aria-label",word(b.classList.contains("prev")?"previous":"next")))
  document.querySelectorAll("[data-brand]").forEach(n=>n.src="../shared/brand/"+n.dataset.brand+"-"+theme()+".svg")
- document.querySelector(".system-link").textContent=t("system")
 }
 let slide=0
 let favourites=[]

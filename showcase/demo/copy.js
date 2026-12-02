@@ -3,7 +3,7 @@ import {lang} from "../shared/site.js"
 const words={
   selectedEdition:["Эта редакция есть в каталоге. Условия указаны в карточке поставщика.","This edition is listed in the catalog. See the supplier page for its terms."],
   conversation:["Переписка с Morrow","Conversation with Morrow"],preferences:["Настройки витрины","Store preferences"],
-  skip:["К каталогу","Skip to catalog"],system:["Дизайн-система","Design system"],language:["Переключить на английский","Switch to Russian"],theme:["Сменить тему","Change theme"],
+  skip:["К каталогу","Skip to catalog"],language:["Переключить на английский","Switch to Russian"],theme:["Сменить тему","Change theme"],
   heading:["Программы для работы","Software for work"],intro:["Сравните редакции или расскажите Morrow, для каких задач нужна лицензия.","Compare editions or tell Morrow what you need a licence for."],ask:["Спросить Morrow","Ask Morrow"],ticket:["Лицензия на продление","Renewal licence"],
   seats:["20–24 узла","20–24 endpoints"],term:["12 месяцев","12 months"],
   catalog:["Каталог ПО","Software catalog"],search:["Продукт, производитель или артикул","Product, publisher or SKU"],categories:["Категории","Categories"],all:["Все продукты","All products"],office:["Офисное ПО","Office software"],security:["Безопасность","Security"],products:["Продуктов","Products"],

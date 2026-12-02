@@ -2,14 +2,14 @@ import {lang,theme,setLang,setTheme} from "../shared/site.js"
 
 const words={
   ru:{
-    title:"Материалы для публикаций",system:"Дизайн-система",market:"Демо",formats:"Формат публикации",
+    title:"Материалы для публикаций",market:"Демо",formats:"Формат публикации",
     og:"Превью ссылки",square:"Квадратный пост",portrait:"Вертикальный пост",story:"История",
     themeLight:"Светлая тема",themeDark:"Тёмная тема",download:"Скачать PNG",original:"Открыть оригинал",
     covers:"Обложки README",manifest:"Список файлов (JSON)",light:"Светлая обложка",dark:"Тёмная обложка",
     language:"Switch to English",nav:"Навигация"
   },
   en:{
-    title:"Publication assets",system:"Design system",market:"Demo",formats:"Publication format",
+    title:"Publication assets",market:"Demo",formats:"Publication format",
     og:"Link preview",square:"Square post",portrait:"Portrait post",story:"Story",
     themeLight:"Light theme",themeDark:"Dark theme",download:"Download PNG",original:"Open original",
     covers:"README covers",manifest:"Asset list (JSON)",light:"Light cover",dark:"Dark cover",
@@ -81,7 +81,7 @@ function refresh(){
   byId("format-title").textContent=copy.formats
   document.querySelector("nav").setAttribute("aria-label",copy.nav)
   document.title=copy.title+" | Morrow"
-  for(const id of ["title","system","market","download","original","covers","manifest"])byId(id).textContent=copy[id]
+  for(const id of ["title","market","download","original","covers","manifest"])byId(id).textContent=copy[id]
   for(const button of document.querySelectorAll(".format")){
     const id=button.dataset.format
     button.setAttribute("aria-pressed",String(current===id))

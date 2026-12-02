@@ -1,6 +1,6 @@
 # Morrow publication assets
 
-Open `showcase/media/` through the showcase server. Select a format and language to preview or download the exported PNG. The README previews show the transparent Morrow logo on light and dark page colours.
+From the repository root run `python -m http.server 4187 --bind 127.0.0.1` and open the [publication gallery](http://127.0.0.1:4187/showcase/media/). Select a format and language to preview or download the exported PNG. The README previews show the transparent Morrow logo on light and dark page colours.
 
 | Asset | Pixels | Composition |
 |---|---|---|
